@@ -7,16 +7,12 @@
  *   node scripts/update-data.mjs --report da-rivedere.md
  *
  * Un prezzo che non si trova o non è credibile non entra: resta quello di prima e finisce nell'elenco da rivedere.
- * I PDF si leggono con pdftotext (poppler-utils).
  */
-import { execFile } from "node:child_process";
-import { appendFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import path from "node:path";
-import { promisify } from "node:util";
+import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { linesOf } from "../src/server/openings/html.ts";
 import { deadLinks } from "./lib/dead-links.mjs";
 import { mergeOpenings, readOpenings } from "./lib/opening-dates.mjs";
+import { readPdf } from "./lib/pdf-text.mjs";
 import { applyPrices, priceAt, seasonIn, seasonOn } from "./lib/price-reader.mjs";
 import { RECIPES, WATCHED } from "./lib/price-recipes.mjs";
 
@@ -37,7 +33,6 @@ const LISTS_OUT = "11-01";
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
-const run = promisify(execFile);
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
 const daysSince = (day) => Math.round((Date.parse(today) - Date.parse(day)) / 86_400_000);
 const reasonOf = (error) => error.cause?.code ?? error.message;
@@ -73,17 +68,7 @@ function pageOf(url) {
 }
 const htmlOf = async (url) => (await pageOf(url)).toString("utf8");
 
-async function pdfText(url) {
-  const folder = await mkdtemp(path.join(tmpdir(), "listino-"));
-  try {
-    const file = path.join(folder, "listino.pdf");
-    await writeFile(file, await pageOf(url));
-    const { stdout } = await run("pdftotext", ["-layout", "-enc", "UTF-8", file, "-"], { timeout: 30_000, maxBuffer: MAX_BYTES });
-    return stdout.replaceAll(/[^\S\n]+/g, " ");
-  } finally {
-    await rm(folder, { recursive: true, force: true });
-  }
-}
+const pdfText = async (url) => readPdf(await pageOf(url));
 
 /** Il PDF collegato alla pagina, solo se sta sullo stesso sito. */
 function findPdf(html, page, pattern) {

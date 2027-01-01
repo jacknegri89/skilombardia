@@ -3,6 +3,7 @@ import openings from "@/data/openings.json";
 import { resorts } from "@/data/resorts";
 import { getSkipass } from "@/data/skipass";
 import { mergeOpenings, readOpenings } from "../scripts/lib/opening-dates.mjs";
+import { readPdf } from "../scripts/lib/pdf-text.mjs";
 import { applyPrices, priceAt, pricesIn, seasonIn, seasonOn, toEuro, undated, undatedNote } from "../scripts/lib/price-reader.mjs";
 import { RECIPES, WATCHED } from "../scripts/lib/price-recipes.mjs";
 
@@ -111,6 +112,29 @@ describe("date di apertura", () => {
     const few = mergeOpenings(before, readOpenings(page("2026/27", row("2026-12-05", "livigno"))), TODAY);
     expect(few).toMatchObject({ openings: before, problems: [expect.any(String)] });
     expect(mergeOpenings(before, readOpenings(page("2027/28")), TODAY)).toEqual({ openings: before, problems: [] });
+  });
+});
+
+/** Un PDF di una pagina con le scritte nei punti dati; l'indice interno manca e il lettore lo ricostruisce. */
+function pdfWith(words: [text: string, x: number, y: number][]): Uint8Array {
+  const drawing = words.map(([text, x, y]) => `BT /F1 10 Tf ${x} ${y} Td (${text}) Tj ET`).join("\n");
+  return new TextEncoder().encode(`%PDF-1.4
+1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj
+2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj
+3 0 obj <</Type/Page/Parent 2 0 R/MediaBox[0 0 400 400]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>> endobj
+4 0 obj <</Length ${drawing.length}>> stream
+${drawing}
+endstream endobj
+5 0 obj <</Type/Font/Subtype/Type1/BaseFont/Helvetica>> endobj
+trailer <</Root 1 0 R>>
+%%EOF`);
+}
+
+describe("listini in PDF", () => {
+  it("rimette le colonne in ordine, anche se il file le scrive sparse", async () => {
+    const text = await readPdf(pdfWith([["74,50", 300, 199], ["Adulto", 300, 300], ["1", 20, 200], ["Junior", 150, 301], ["37,00", 150, 200]]));
+    expect(text).toBe("Junior Adulto\n1 37,00 74,50");
+    expect(priceAt(text, { path: [/Adulto$/, /^1/], nth: 2 }, true)).toBe(74.5);
   });
 });
 

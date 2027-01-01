@@ -37,8 +37,6 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - name: Lettore di PDF
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
       - name: Listini e date di apertura
         id: listini
