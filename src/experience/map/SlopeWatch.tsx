@@ -22,7 +22,7 @@ export function SlopeWatch({ rig }: { rig: Rig }) {
   useEffect(() => () => useExperience.getState().setSlopesShown(false), []);
 
   useFrame(({ size }) => {
-    const { phase, selected, slopesShown, setSlopesShown } = useExperience.getState();
+    const { phase, selected, tour, slopesShown, setSlopesShown } = useExperience.getState();
     const opacity = 1 - MathUtils.smoothstep(rig.distance, FADE.full, FADE.none);
     slopeStyle.uScreen.value.set(size.width, size.height);
     slopeStyle.uOpacity.value = opacity;
@@ -30,7 +30,9 @@ export function SlopeWatch({ rig }: { rig: Rig }) {
     slopeStyle.uWidth.value = MathUtils.lerp(WIDTH_PX.near, WIDTH_PX.far, away);
     slopeStyle.uEdge.value = MathUtils.lerp(EDGE_PX.near, EDGE_PX.far, away);
 
-    const near = phase === "map" && opacity > 0.4 && (selected !== null || closeView);
+    // Il volo d'apertura parte da vicino: finché la camera vola da sola non è uno zoom di chi guarda.
+    const chosen = selected !== null || (closeView && (tour !== null || !rig.locked));
+    const near = phase === "map" && opacity > 0.4 && chosen;
     const state = request.current;
     if (near && !state.ready && performance.now() > state.next) {
       state.next = performance.now() + RETRY_MS;
