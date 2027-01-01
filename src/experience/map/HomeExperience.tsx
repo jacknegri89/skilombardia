@@ -128,6 +128,7 @@ export function HomeExperience({ covers }: { covers: Record<string, ResortPhoto 
               </div>
             )}
           </div>
+          {selected && <div className={styles.resortZoom}><ZoomControls rig={rig} /></div>}
           <SlopeKey />
           <StopPanel covers={covers} />
         </>

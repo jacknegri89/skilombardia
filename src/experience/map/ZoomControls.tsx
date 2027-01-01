@@ -1,12 +1,13 @@
 "use client";
 
 import styles from "./Map.module.css";
-import { DISTANCE, type Rig } from "./rig";
+import { clampDistance, type Rig } from "./rig";
 
 export function ZoomControls({ rig }: { rig: Rig }) {
   const zoom = (factor: number) => {
     if (!rig.locked) {
-      rig.distance = Math.min(Math.max(rig.distance * factor, DISTANCE.min), DISTANCE.max);
+      rig.handled = true;
+      rig.distance = clampDistance(rig, rig.distance * factor);
     }
   };
   return (

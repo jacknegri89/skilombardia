@@ -20,7 +20,7 @@ Il lavoro [`dati.yml`](../.github/workflows/dati.yml) rilegge le fonti, prova il
 | Prezzi di 22 comprensori | Listini dei gestori, pagine e PDF | Ogni giorno |
 | Date di apertura | [panoramamontagna.com](https://panoramamontagna.com/sci/regioni/lombardia) | Ogni giorno |
 | Collegamenti non più validi | Siti dei gestori | Ogni lunedì |
-| Piste e impianti sulla mappa, tempi di guida | OpenStreetMap, OSRM | Il 2 del mese |
+| Piste e impianti sulla mappa, case e piloni in 3D, tempi di guida | OpenStreetMap, OSRM | Il 2 del mese |
 | Foto recenti dal satellite | Copernicus Sentinel-2 | Il 2 del mese, da dicembre ad aprile |
 
 Per ogni prezzo `scripts/lib/price-recipes.mjs` dice dove si trova nella pagina. Un listino entra tutto o niente: se manca un prezzo, se un importo salta troppo o non torna con gli altri, resta quello di prima. In quel caso il lavoro apre una segnalazione con etichetta `dati`, la aggiorna e la chiude quando tutto si legge di nuovo.
@@ -49,6 +49,7 @@ Dopo aver aggiunto un comprensorio o spostato una coordinata: `npm run data:terr
 | `npm run data:satellite:recent` | Solo le foto recenti ormai superate |
 | `npm run data:map` | Foto di base della mappa e riquadri ravvicinati mancanti in `public/mappa` |
 | `npm run data:slopes` | Piste e impianti in `public/mappa/piste.json` |
+| `npm run data:villages` | Case, piloni e funi in `public/sat/*-paese.json`; con `-- --mancanti` solo i file assenti. Una richiesta alla volta, con pause: Overpass è un servizio condiviso |
 | `npm run data:photos` | Foto da Wikimedia Commons |
 | `npm run data:drive` | Tempi di guida in `src/data/drive-times.json` |
 | `npm run data:brand` | Icone e favicon da `src/data/brand.json` |
@@ -62,7 +63,7 @@ La licenza MIT copre il codice, non questi materiali.
 | --- | --- |
 | Foto in `public/photos` e anteprime in `public/share` | Autori di Wikimedia Commons, ognuna con la sua licenza (in gran parte CC BY e CC BY-SA): autore, licenza e pagina originale sono in `src/data/photos.json` |
 | Foto dal satellite in `public/sat`, `public/mappa` e `public/intro` | Contengono dati Copernicus Sentinel modificati (2026) |
-| Piste, impianti e tempi di guida | © collaboratori di [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL |
+| Piste, impianti, edifici (`public/sat/*-paese.json`) e tempi di guida | © collaboratori di [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL |
 | Boschi in `public/sat/*-bosco.webp` | [ESA WorldCover 2021](https://registry.opendata.aws/esa-worldcover-vito/), CC BY 4.0. © ESA WorldCover project, contiene dati Copernicus Sentinel modificati (2021) elaborati dal consorzio ESA WorldCover |
 | Rilievi | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen); EU-DEM, prodotto con dati Copernicus finanziati dall'Unione europea; SRTM e GMTED2010, U.S. Geological Survey |
 | Confini | [openpolis geojson-italy](https://github.com/openpolis/geojson-italy) (ISTAT) |

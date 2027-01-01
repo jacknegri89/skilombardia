@@ -114,7 +114,7 @@ function Scene({ rig, quality }: { rig: Rig; quality: Quality }) {
 
   return (
     <>
-      <CameraRig rig={rig} stops={stops} track={track} />
+      <CameraRig rig={rig} stops={stops} track={track} heightAt={data.heightAt} />
       <Sky rig={rig} />
       <RegionTerrain data={data} photo={photo} weather={weather} rig={rig} segments={quality.segments} closeTiles={quality.closeTiles} />
       <ResortPatch data={data} />

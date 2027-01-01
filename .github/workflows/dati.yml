@@ -1,6 +1,6 @@
 name: Dati
 
-# Ogni giorno rilegge listini e date di apertura; il 2 del mese anche piste, tempi di guida e foto dal satellite.
+# Ogni giorno rilegge listini e date di apertura; il 2 del mese anche piste, paesi, tempi di guida e foto dal satellite.
 # Se qualcosa è cambiato e i controlli passano, salva su main: Vercel pubblica da solo.
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tutto:
-        description: Rileggi anche piste, tempi di guida e foto dal satellite
+        description: Rileggi anche piste, paesi, tempi di guida e foto dal satellite
         type: boolean
         default: false
 
@@ -50,6 +50,11 @@ jobs:
         if: env.MENSILE == 'true'
         continue-on-error: true
         run: node scripts/build-slopes.mjs
+      - name: Case e piloni
+        if: env.MENSILE == 'true'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/build-villages.mjs
       - name: Tempi di guida
         if: env.MENSILE == 'true'
         continue-on-error: true
@@ -79,7 +84,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$MENSILE" = true ]; then TITOLO="$TITOLO; controllo mensile di piste, strade e foto"; fi
+          if [ "$MENSILE" = true ]; then TITOLO="$TITOLO; controllo mensile di piste, paesi, strade e foto"; fi
           git commit -m "$TITOLO"
           git restore .
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"

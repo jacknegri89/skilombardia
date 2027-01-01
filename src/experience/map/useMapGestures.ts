@@ -13,8 +13,8 @@ const KEYS: Record<string, [x: number, z: number]> = {
 };
 
 function canMove(rig: Rig): boolean {
-  const { phase, selected, menuOpen, collectionOpen } = useExperience.getState();
-  return phase === "map" && !selected && !menuOpen && !collectionOpen && !rig.locked;
+  const { phase, menuOpen, collectionOpen } = useExperience.getState();
+  return phase === "map" && !menuOpen && !collectionOpen && !rig.locked;
 }
 
 /** Chi prende in mano la mappa esce dal giro guidato; il tremolio di un tocco non conta. */
@@ -37,6 +37,11 @@ export function useMapGestures(ref: RefObject<HTMLElement | null>, rig: Rig) {
     let pinch = 0;
 
     const unitsPerPixel = () => (2 * rig.distance * Math.tan((FOV * Math.PI) / 360)) / element.clientHeight;
+    /** Da destra e basso dello schermo agli assi della mappa, che in un comprensorio è ruotata. */
+    const turn = (right: number, down: number): [number, number] => [
+      right * Math.cos(rig.yaw) + down * Math.sin(rig.yaw),
+      down * Math.cos(rig.yaw) - right * Math.sin(rig.yaw),
+    ];
     const spread = () => {
       const [a, b] = [...pointers.values()];
       if (!a || !b) {
@@ -65,6 +70,7 @@ export function useMapGestures(ref: RefObject<HTMLElement | null>, rig: Rig) {
       const dx = event.clientX - last.x;
       const dy = event.clientY - last.y;
       endTour(Math.hypot(dx, dy));
+      rig.handled = true;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size > 1) {
         const next = spread();
@@ -75,8 +81,7 @@ export function useMapGestures(ref: RefObject<HTMLElement | null>, rig: Rig) {
         return;
       }
       const scale = unitsPerPixel();
-      const moveX = -dx * scale;
-      const moveZ = (-dy * scale) / Math.sin(rig.pitch);
+      const [moveX, moveZ] = turn(-dx * scale, (-dy * scale) / Math.sin(rig.pitch));
       rig.focus.x += moveX;
       rig.focus.z += moveZ;
       const seconds = Math.max((event.timeStamp - lastTime) / 1000, 0.008);
@@ -102,6 +107,7 @@ export function useMapGestures(ref: RefObject<HTMLElement | null>, rig: Rig) {
         return;
       }
       event.preventDefault();
+      rig.handled = true;
       rig.distance *= Math.exp(event.deltaY * 0.0009);
     };
     const onKey = (event: KeyboardEvent) => {
@@ -111,8 +117,10 @@ export function useMapGestures(ref: RefObject<HTMLElement | null>, rig: Rig) {
       }
       event.preventDefault();
       endTour(Infinity);
-      rig.velocity.x = step[0] * KEY_STEP;
-      rig.velocity.z = step[1] * KEY_STEP;
+      rig.handled = true;
+      const [x, z] = turn(step[0] * KEY_STEP, step[1] * KEY_STEP);
+      rig.velocity.x = x;
+      rig.velocity.z = z;
     };
 
     element.addEventListener("pointerdown", onDown);

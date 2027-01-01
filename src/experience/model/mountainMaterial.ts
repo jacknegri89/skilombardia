@@ -167,7 +167,7 @@ export interface Inks {
   accent: string;
 }
 
-const DEFAULT_INKS: Inks = { paper: "#eef3f4", ink: "#10262f", tint: "#2a7391", accent: "#f3b33d" };
+export const DEFAULT_INKS: Inks = { paper: "#eef3f4", ink: "#10262f", tint: "#2a7391", accent: "#f3b33d" };
 
 export interface MountainMaterialOptions {
   now: Texture;
