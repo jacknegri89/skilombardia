@@ -24,6 +24,14 @@ export function metersPerPixel(lat, zoom) {
   return (EARTH * Math.cos((lat * Math.PI) / 180)) / (TILE * 2 ** zoom);
 }
 
+/** Riquadro di un modello in pixel mercatore: centro fra base e cima, lato `extent` in metri. Lo condividono foto, rilievo, boschi e paesi. */
+export function modelFrame({ base, top }, extent, zoom) {
+  const lat = (base[0] + top[0]) / 2;
+  const [x, y] = toPixel(lat, (base[1] + top[1]) / 2, zoom);
+  const half = extent / metersPerPixel(lat, zoom) / 2;
+  return { west: x - half, north: y - half, side: half * 2 };
+}
+
 async function readTile(zoom, x, y) {
   await mkdir(CACHE, { recursive: true });
   const file = path.join(CACHE, `${zoom}-${x}-${y}.png`);

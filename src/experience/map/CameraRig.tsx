@@ -7,8 +7,8 @@ import { LOW_LANDSCAPE, useMediaQuery } from "@/components/ui/useMediaQuery";
 import { gsap, MOTION_REDUCED } from "@/lib/gsap";
 import { useExperience } from "@/store/experience";
 import { mapRelief } from "./RegionTerrain";
-import { toWorld, type Stop } from "./region";
-import { clampFocus, DISTANCE, INTRO_VIEW, MAP_HEIGHT, MAP_PITCH, mapView, type Rig } from "./rig";
+import { toWorld, type RegionData, type Stop } from "./region";
+import { clampDistance, clampFocus, INTRO_VIEW, MAP_HEIGHT, MAP_PITCH, mapView, type Rig } from "./rig";
 import { pointAt, trip, type Track } from "./trip";
 
 interface View {
@@ -26,6 +26,10 @@ const STOP_VIEW = { distance: 9.6, pitch: 0.6 };
 const STOP_ORBIT = 0.045;
 const STOP_RELIEF = 0.68;
 const PANEL_SHIFT = 0.17;
+/** Quanto la camera resta sopra il terreno di un comprensorio. */
+const CLEARANCE = 0.45;
+/** Avvicinandosi lo sguardo si alza, o i dossi davanti coprirebbero il paese. */
+const STEEP = { pitch: 1, from: 9, to: 3.5 };
 /** La scheda sta di lato: stesse condizioni di `.stop` in Controls.module.css. */
 const PANEL_BESIDE = `(min-width: 56.2rem), ${LOW_LANDSCAPE}`;
 /** Inquadratura del giro guidato: abbastanza vicina da vedere il veicolo salire. */
@@ -64,7 +68,7 @@ function headingOf({ resort }: Stop): number {
   return MathUtils.clamp(yaw, -1.5, 1.5);
 }
 
-export function CameraRig({ rig, stops, track }: { rig: Rig; stops: Stop[]; track: Track }) {
+export function CameraRig({ rig, stops, track, heightAt }: { rig: Rig; stops: Stop[]; track: Track; heightAt: RegionData["heightAt"] }) {
   const camera = useThree((state) => state.camera);
   const phase = useExperience((state) => state.phase);
   const selected = useExperience((state) => state.selected);
@@ -100,8 +104,11 @@ export function CameraRig({ rig, stops, track }: { rig: Rig; stops: Stop[]; trac
     const before = previousSelected.current;
     previousSelected.current = selected;
     const stop = stops.find((item) => item.resort.slug === selected);
+    rig.anchor = null;
+    rig.handled = false;
     if (stop) {
       const { x, z } = stop.centre;
+      rig.anchor = { x, z };
       const y = stop.centre.y * STOP_RELIEF;
       flyTo(rig, { x, y, z, ...STOP_VIEW, yaw: headingOf(stop) }, 2.4, "neve");
       return;
@@ -143,17 +150,22 @@ export function CameraRig({ rig, stops, track }: { rig: Rig; stops: Stop[]; trac
     } else if (phase === "map" && !selected && !rig.locked) {
       rig.focus.y = MathUtils.damp(rig.focus.y, MAP_HEIGHT, 2.5, dt);
       rig.pitch = MathUtils.damp(rig.pitch, MAP_PITCH, 2.5, dt);
+    } else if (selected && rig.handled && !rig.locked) {
+      // Lo sguardo segue il terreno, o spostandosi si finirebbe dentro un versante.
+      rig.focus.y = MathUtils.damp(rig.focus.y, heightAt(rig.focus.x, rig.focus.z) * mapRelief.value, 3, dt);
+      const close = 1 - MathUtils.smoothstep(rig.distance, STEEP.to, STEEP.from);
+      rig.pitch = MathUtils.damp(rig.pitch, MathUtils.lerp(STOP_VIEW.pitch, STEEP.pitch, close), 3, dt);
     }
     if (!rig.locked) {
       clampFocus(rig);
-      rig.distance = MathUtils.clamp(rig.distance, DISTANCE.min, DISTANCE.max);
+      rig.distance = clampDistance(rig, rig.distance);
     }
     let yaw = rig.yaw;
     if (phase !== "map") {
       yaw = INTRO_VIEW.yaw + Math.sin(clock.elapsedTime * 0.07) * 0.14;
       rig.yaw = yaw;
     }
-    if (selected && !rig.locked && !window.matchMedia(MOTION_REDUCED).matches) {
+    if (selected && !rig.locked && !rig.handled && !window.matchMedia(MOTION_REDUCED).matches) {
       rig.yaw += STOP_ORBIT * dt;
     }
     let relief = 1;
@@ -171,6 +183,10 @@ export function CameraRig({ rig, stops, track }: { rig: Rig; stops: Stop[]; trac
       rig.focus.y + Math.sin(pitch) * rig.distance,
       rig.focus.z + Math.cos(yaw) * flat,
     );
+    if (selected && !rig.locked) {
+      const ground = heightAt(position.current.x, position.current.z) * mapRelief.value;
+      position.current.y = Math.max(position.current.y, ground + CLEARANCE);
+    }
     camera.position.copy(position.current);
     camera.lookAt(look.current.copy(rig.focus));
     let shiftX = 0;

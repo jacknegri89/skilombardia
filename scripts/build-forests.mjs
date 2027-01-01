@@ -10,7 +10,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { resorts } from "../src/data/resorts.ts";
-import { metersPerPixel, toLatLon, toPixel } from "./lib/elevation.mjs";
+import { modelFrame, toLatLon } from "./lib/elevation.mjs";
 import { readWindow } from "./lib/sentinel.mjs";
 
 const SOURCE = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map";
@@ -27,14 +27,6 @@ const WORKERS = 4;
 
 const cornerOf = (degrees) => Math.floor(degrees / FILE_DEGREES) * FILE_DEGREES;
 const fileAt = (lat, lon) => `${SOURCE}/ESA_WorldCover_10m_2021_v200_N${String(cornerOf(lat)).padStart(2, "0")}E${String(cornerOf(lon)).padStart(3, "0")}_Map.tif`;
-
-/** Lo stesso riquadro di foto e rilievo: centro fra base e cima, lato `extent` in metri. */
-function frameOf({ base, top }, extent) {
-  const lat = (base[0] + top[0]) / 2;
-  const [x, y] = toPixel(lat, (base[1] + top[1]) / 2, ZOOM);
-  const half = extent / metersPerPixel(lat, ZOOM) / 2;
-  return { west: x - half, north: y - half, side: half * 2 };
-}
 
 async function loadCover({ west, north, side }) {
   const [topLat, leftLon] = toLatLon(west, north, ZOOM);
@@ -53,7 +45,7 @@ async function loadCover({ west, north, side }) {
 }
 
 async function build(resort, { extent }) {
-  const frame = frameOf(resort, extent);
+  const frame = modelFrame(resort, extent, ZOOM);
   const coverAt = await loadCover(frame);
   const mask = Buffer.alloc(SIZE * SIZE);
   const fine = SIZE * PROBES;

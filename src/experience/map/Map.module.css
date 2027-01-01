@@ -25,6 +25,8 @@
 .zoom { display: grid; min-width: 0; margin: 0; padding: 0; border: 0; background: var(--neve); border-radius: 0.9rem; overflow: clip; }
 .zoom button { width: 2.75rem; height: 2.75rem; font-weight: 700; font-size: 1.9rem; line-height: 1; transition: background 0.25s; }
 .zoom button:hover { background: var(--larice); }
+/* Con un comprensorio aperto: in basso a sinistra, oppure sotto la legenda se la scheda occupa il fondo. */
+.resortZoom { position: absolute; z-index: 3; bottom: clamp(1rem, 2.4vw, 2rem); left: clamp(1rem, 2.4vw, 2.25rem); }
 
 .vehicles { position: relative; width: 17.5rem; }
 .vehicles ul { position: absolute; inset: auto 0 100%; padding-bottom: 2.4rem; margin-bottom: -2.4rem; background: var(--neve); border-radius: var(--radius) var(--radius) 0 0; overflow: clip; clip-path: inset(100% 0 0 0 round 1.25rem); transition: clip-path 0.6s var(--ease); }
@@ -52,6 +54,7 @@
 
 @media (max-width: 47.5rem), (max-height: 32.5rem) and (orientation: landscape) {
   .hud { padding: 0 0.75rem calc(var(--tab-h) + 0.6rem); }
+  .resortZoom { bottom: auto; top: calc(var(--header-h) + 5.25rem); left: 0.75rem; }
   .hudLeft { width: 100%; gap: 0.6rem; }
   .hint { width: 100%; }
 }
@@ -60,6 +63,8 @@
 @media (max-height: 32.5rem) and (orientation: landscape) {
   .hudLeft { width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .hint { grid-column: 1 / -1; width: min(34rem, 100%); }
+  .resortZoom { top: auto; bottom: calc(var(--tab-h) + 0.6rem); }
+  .resortZoom .zoom { grid-auto-flow: column; }
 }
 
 /* Testo ingrandito: i pannelli crescono fin dove la montagna resta visibile. */

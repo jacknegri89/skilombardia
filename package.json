@@ -29,6 +29,7 @@
     "data:forests": "node scripts/build-forests.mjs",
     "data:map": "node scripts/build-satellite.mjs --map && node scripts/build-satellite.mjs --detail 1/1 && node scripts/build-satellite.mjs --detail-index",
     "data:slopes": "node scripts/build-slopes.mjs",
+    "data:villages": "node scripts/build-villages.mjs",
     "data:photos": "node scripts/fetch-photos.mjs",
     "data:brand": "node scripts/build-brand.mjs",
     "data:share": "node scripts/build-share-images.mjs",

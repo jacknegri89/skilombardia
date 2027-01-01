@@ -4,6 +4,7 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { distanceKm, resorts } from "../src/data/resorts.ts";
+import { askOverpass } from "./lib/overpass.mjs";
 
 const OUTPUT = new URL("../public/mappa/piste.json", import.meta.url);
 const LIFTS = "^(cable_car|gondola|mixed_lift|chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet)$";
@@ -30,19 +31,7 @@ const MIN_SHARE = 0.9;
 /** Un decimillesimo di grado diviso dieci: circa un metro. */
 const UNITS = 1e5;
 
-const response = await fetch("https://overpass-api.de/api/interpreter", {
-  method: "POST",
-  body: new URLSearchParams({ data: QUERY }),
-  headers: { "user-agent": "SkiLombardia-build-script" },
-  signal: AbortSignal.timeout(100_000),
-});
-if (!response.ok) {
-  throw new Error(`Overpass: HTTP ${response.status}`);
-}
-const { elements, osm3s, remark } = await response.json();
-if (remark) {
-  throw new Error(`Overpass: ${remark}`);
-}
+const { elements, updated } = await askOverpass(QUERY);
 
 const routeTags = new Map();
 for (const { type, tags, members } of elements) {
@@ -130,7 +119,7 @@ const published = JSON.parse(await readFile(OUTPUT, "utf8")).lines.length;
 if (lines.length < published * MIN_SHARE) {
   throw new Error(`Solo ${lines.length} tracciati su ${published}: la risposta non è completa, il file resta com'era`);
 }
-await writeFile(OUTPUT, JSON.stringify({ source: "© OpenStreetMap contributors, ODbL 1.0", updated: osm3s.timestamp_osm_base.slice(0, 10), units: UNITS, lines }));
+await writeFile(OUTPUT, JSON.stringify({ source: "© OpenStreetMap contributors, ODbL 1.0", updated, units: UNITS, lines }));
 const tally = [0, 0, 0, 0, 0];
 for (const [kind] of lines) {
   tally[kind] += 1;

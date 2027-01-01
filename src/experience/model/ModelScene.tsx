@@ -12,6 +12,8 @@ import { formatNumber } from "@/lib/format";
 import { skyOf } from "@/lib/meteo";
 import { useMeteo } from "@/store/meteo";
 import { Forest } from "./Forest";
+import type { Village as VillageData } from "./houses";
+import { Village } from "./Village";
 import { flightPose, flightWeight, restLevel, runAt, sceneHeight, SLAB, verticalScale, type Pose } from "./flight";
 import { buildRun, buildSkirt, buildSurface, type Mountain } from "./mountain";
 import { createMountainMaterial, type Inks, type Look } from "./mountainMaterial";
@@ -39,6 +41,8 @@ export interface ModelSceneProps {
   before: Texture | null;
   /** Dove crescono gli alberi: c'è solo nella resa satellitare. */
   wood: Texture | null;
+  /** Case e impianti; null se il file non si legge. */
+  village: VillageData | null;
   view: View;
   look: Look;
   inks: Inks;
@@ -54,6 +58,8 @@ const SPHERE_RADIUS = 0.36;
 const GLASS_RADIUS = SLAB * SPHERE_RADIUS * 1.22;
 const ORBIT_SPEED = 0.07;
 const NIGHT_FLOOR = 0.42;
+/** A misura vera, dalla camera del volo, una casa è pochi pixel e un palo nessuno. */
+const VILLAGE_SWELL = { houses: 1.25, lifts: 1.7 };
 
 const SKIRT_VERTEX = /* glsl */ `
 attribute float aDepth;
@@ -326,7 +332,7 @@ function CameraMan({ mountain, run, view, controls, still, readout }: Pick<Model
   return null;
 }
 
-export function ModelScene({ slug, mountain, now, before, wood, view, look, inks, controls, small, still, readout }: ModelSceneProps) {
+export function ModelScene({ slug, mountain, now, before, wood, village, view, look, inks, controls, small, still, readout }: ModelSceneProps) {
   const { min, max } = mountain.model;
   const floor = sceneHeight(mountain, min - (max - min) * 0.12);
   let round = 0;
@@ -340,11 +346,13 @@ export function ModelScene({ slug, mountain, now, before, wood, view, look, inks
   let segments = 287;
   let trees = 32_000;
   let tiers = 4;
+  let houses = 6000;
   let flakes = 900;
   if (small) {
     segments = 191;
     trees = 11_000;
     tiers = 3;
+    houses = 2500;
     flakes = 420;
   }
 
@@ -400,6 +408,7 @@ export function ModelScene({ slug, mountain, now, before, wood, view, look, inks
         <Slab mountain={mountain} inks={inks} look={look} round={round} />
       </group>
       {wood && view !== "sfera" && <Forest mountain={mountain} wood={wood} count={trees} dense={650} tiers={tiers} width={SLAB} rise={scale} groundAt={groundAt} day={parts.uniforms.uDay} />}
+      {village && <Village slug={slug} mountain={mountain} village={village} count={houses} swell={VILLAGE_SWELL} width={SLAB} rise={scale} groundAt={groundAt} day={parts.uniforms.uDay} look={look} inks={inks} round={round} still={still} />}
       <Run run={parts.run} color={runColor} thickness={thickness} view={view} controls={controls} />
       {view === "orbita" && <EndLabels run={parts.run} mountain={mountain} />}
       {view === "sfera" && <SnowGlobe floor={floor} inks={inks} />}
