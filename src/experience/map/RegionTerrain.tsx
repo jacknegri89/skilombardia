@@ -20,7 +20,7 @@ export const mapDay = { value: 1 };
 export const mapRelief = { value: 1 };
 
 /** La foto è scritta più scura per non bruciare la neve al sole: vedi scripts/build-satellite.mjs. */
-export const PHOTO_GAIN = 1.25;
+const PHOTO_GAIN = 1.25;
 
 /** Fin dove, dal centro al bordo, il dettaglio del comprensorio è del tutto opaco: lì sotto la mappa regionale non serve. */
 const COVERED = 0.72;

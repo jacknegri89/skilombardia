@@ -12,7 +12,7 @@ import { loadWood } from "@/experience/model/trees";
 import { loadPhoto } from "@/experience/shared/photoTexture";
 import { useExperience } from "@/store/experience";
 import { loadSlopes, patchSlopes, slopeMaterials, type SlopeLine } from "./slopes";
-import { mapDay, mapRelief, patchHole, PHOTO_GAIN } from "./RegionTerrain";
+import { mapDay, mapRelief, patchHole } from "./RegionTerrain";
 import { toWorld, VERTICAL_SCALE, worldPerMeter, type RegionData } from "./region";
 
 const SEGMENTS = 287;
@@ -53,7 +53,7 @@ function Patch({ slug, mountain, photo, wood, lines, data }: Loaded & { data: Re
       return MathUtils.lerp(region, elevation, edgeWeight(u, v)) + LIFT;
     };
     const surface = buildSurface(mountain, SEGMENTS, settle);
-    const { material, uniforms } = createMountainMaterial(mountain, { now: photo, wood, feather: FEATHER, rim: PHOTO_GAIN * 0.9, detail: 7 });
+    const { material, uniforms } = createMountainMaterial(mountain, { now: photo, wood, feather: FEATHER, rim: 0.92, detail: 7 });
     uniforms.uFade.value = 0;
     const run: CatmullRomCurve3 = buildRun(mountain, 0, 160, settle);
     for (const point of run.points) {
