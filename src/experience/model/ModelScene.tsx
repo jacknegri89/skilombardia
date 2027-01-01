@@ -2,15 +2,16 @@
 
 import { Html } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, type RefObject } from "react";
 import {
-  BackSide, BufferAttribute, BufferGeometry, Color, ConeGeometry, InstancedMesh, MathUtils, MeshBasicMaterial, MeshLambertMaterial, Object3D,
-  PerspectiveCamera, ShaderMaterial, TubeGeometry, Vector3, type CatmullRomCurve3, type Mesh, type Texture,
+  BackSide, BufferAttribute, BufferGeometry, Color, MathUtils, MeshBasicMaterial, PerspectiveCamera, ShaderMaterial, TubeGeometry, Vector3,
+  type CatmullRomCurve3, type Mesh, type Texture,
 } from "three";
 import { daylightAt } from "@/experience/map/daylight";
 import { formatNumber } from "@/lib/format";
 import { skyOf } from "@/lib/meteo";
 import { useMeteo } from "@/store/meteo";
+import { Forest } from "./Forest";
 import { flightPose, flightWeight, restLevel, runAt, sceneHeight, SLAB, verticalScale, type Pose } from "./flight";
 import { buildRun, buildSkirt, buildSurface, type Mountain } from "./mountain";
 import { createMountainMaterial, type Inks, type Look } from "./mountainMaterial";
@@ -36,6 +37,8 @@ export interface ModelSceneProps {
   mountain: Mountain;
   now: Texture;
   before: Texture | null;
+  /** Dove crescono gli alberi: c'è solo nella resa satellitare. */
+  wood: Texture | null;
   view: View;
   look: Look;
   inks: Inks;
@@ -105,76 +108,6 @@ function Slab({ mountain, inks, look, round }: { mountain: Mountain; inks: Inks;
     [parts],
   );
   return <mesh geometry={parts.geometry} material={parts.material} />;
-}
-
-function readPixels(texture: Texture, size: number): Uint8ClampedArray | null {
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) {
-    return null;
-  }
-  context.drawImage(texture.image as ImageBitmap, 0, 0, size, size);
-  return context.getImageData(0, 0, size, size).data;
-}
-
-const FOREST_SAMPLE = 512;
-
-/** Conifere dove la fotografia mostra bosco: scuro e più verde che blu. */
-function Forest({ mountain, photo, count }: { mountain: Mountain; photo: Texture; count: number }) {
-  const mesh = useMemo(() => {
-    const pixels = readPixels(photo, FOREST_SAMPLE);
-    const geometry = new ConeGeometry(0.36, 1, 5, 1);
-    geometry.translate(0, 0.5, 0);
-    const trees = new InstancedMesh(geometry, new MeshLambertMaterial({ color: "#ffffff" }), count);
-    const dummy = new Object3D();
-    const tone = new Color();
-    let seed = 7;
-    const random = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    let placed = 0;
-    for (let attempt = 0; attempt < count * 14 && placed < count && pixels; attempt++) {
-      const [px, py] = mountain.model.path[Math.floor(random() * mountain.model.path.length)]!;
-      const spread = 0.02 + random() ** 1.6 * 0.42;
-      const angle = random() * Math.PI * 2;
-      const u = px + Math.cos(angle) * spread;
-      const v = py + Math.sin(angle) * spread;
-      if (u < 0.01 || u > 0.99 || v < 0.01 || v > 0.99) {
-        continue;
-      }
-      const i = (Math.floor(v * FOREST_SAMPLE) * FOREST_SAMPLE + Math.floor(u * FOREST_SAMPLE)) * 4;
-      const red = pixels[i]!;
-      const green = pixels[i + 1]!;
-      const blue = pixels[i + 2]!;
-      const elevation = mountain.elevationAt(u, v);
-      if (red + green + blue > 210 || green < blue * 0.72 || elevation > 2250) {
-        continue;
-      }
-      const size = 0.032 + random() * 0.03;
-      dummy.position.set((u - 0.5) * SLAB, sceneHeight(mountain, elevation) - 0.004, (v - 0.5) * SLAB);
-      dummy.scale.set(size, size * (1.4 + random() * 0.7), size);
-      dummy.rotation.y = random() * 6;
-      dummy.updateMatrix();
-      trees.setMatrixAt(placed, dummy.matrix);
-      trees.setColorAt(placed, tone.setHSL(0.38 + random() * 0.08, 0.26, 0.13 + random() * 0.12));
-      placed += 1;
-    }
-    trees.count = placed;
-    trees.frustumCulled = false;
-    return trees;
-  }, [mountain, photo, count]);
-  useEffect(
-    () => () => {
-      mesh.geometry.dispose();
-      (mesh.material as MeshLambertMaterial).dispose();
-      mesh.dispose();
-    },
-    [mesh],
-  );
-  return <primitive object={mesh} />;
 }
 
 const FLAKE_VERTEX = /* glsl */ `
@@ -324,6 +257,8 @@ function Run({ run, color, thickness, view, controls }: { run: CatmullRomCurve3;
       at = runAt(controls.current.progress);
     }
     run.getPointAt(at, skier.current.position);
+    // Poggiata sulla traccia, non infilata dentro.
+    skier.current.position.y += thickness * 2.6;
   });
   return (
     <>
@@ -331,8 +266,9 @@ function Run({ run, color, thickness, view, controls }: { run: CatmullRomCurve3;
         <meshBasicMaterial color={color} polygonOffset polygonOffsetFactor={-6} polygonOffsetUnits={-60} />
       </mesh>
       <mesh ref={skier} renderOrder={3}>
-        <sphereGeometry args={[thickness * 2.4, 20, 14]} />
-        <meshBasicMaterial color="#ffffff" />
+        <sphereGeometry args={[thickness * 1.9, 24, 16]} />
+        {/* Sta sopra la traccia: la profondità anticipata evita che si taglino a vicenda. */}
+        <meshBasicMaterial color="#ffffff" polygonOffset polygonOffsetFactor={-40} polygonOffsetUnits={-400} />
       </mesh>
     </>
   );
@@ -390,7 +326,7 @@ function CameraMan({ mountain, run, view, controls, still, readout }: Pick<Model
   return null;
 }
 
-export function ModelScene({ slug, mountain, now, before, view, look, inks, controls, small, still, readout }: ModelSceneProps) {
+export function ModelScene({ slug, mountain, now, before, wood, view, look, inks, controls, small, still, readout }: ModelSceneProps) {
   const { min, max } = mountain.model;
   const floor = sceneHeight(mountain, min - (max - min) * 0.12);
   let round = 0;
@@ -402,17 +338,19 @@ export function ModelScene({ slug, mountain, now, before, view, look, inks, cont
   const scale = verticalScale(mountain);
   const rest = restLevel(mountain);
   let segments = 287;
-  let trees = 6500;
+  let trees = 32_000;
+  let tiers = 4;
   let flakes = 900;
   if (small) {
     segments = 191;
-    trees = 2200;
+    trees = 11_000;
+    tiers = 3;
     flakes = 420;
   }
 
   const parts = useMemo(() => {
     const surface = buildSurface(mountain, segments);
-    const { material, uniforms } = createMountainMaterial(mountain, { now, before: before ?? now, detail: 9, look, inks, round });
+    const { material, uniforms } = createMountainMaterial(mountain, { now, before: before ?? now, wood, detail: 9, look, inks, round });
     uniforms.uClouds.value = Number(look === "satellite") * 0.7;
     const run = buildRun(mountain, SURFACE_LIFT, 260);
     for (const point of run.points) {
@@ -420,7 +358,7 @@ export function ModelScene({ slug, mountain, now, before, view, look, inks, cont
     }
     run.updateArcLengths();
     return { surface, material, uniforms, run };
-  }, [mountain, now, before, segments, look, inks, round, rest, scale]);
+  }, [mountain, now, before, wood, segments, look, inks, round, rest, scale]);
 
   useEffect(
     () => () => {
@@ -438,6 +376,8 @@ export function ModelScene({ slug, mountain, now, before, view, look, inks, cont
       parts.uniforms.uDay.value = MathUtils.lerp(NIGHT_FLOOR, 1, daylightAt(hours[0]));
     }
   });
+
+  const groundAt = useCallback((_u: number, _v: number, elevation: number) => (elevation - rest) * scale, [rest, scale]);
 
   let runColor = "#ff4a2f";
   let thickness = 0.034;
@@ -459,7 +399,7 @@ export function ModelScene({ slug, mountain, now, before, view, look, inks, cont
         <mesh geometry={parts.surface} material={parts.material} />
         <Slab mountain={mountain} inks={inks} look={look} round={round} />
       </group>
-      {look === "satellite" && view !== "sfera" && <Forest mountain={mountain} photo={now} count={trees} />}
+      {wood && view !== "sfera" && <Forest mountain={mountain} wood={wood} count={trees} dense={650} tiers={tiers} width={SLAB} rise={scale} groundAt={groundAt} day={parts.uniforms.uDay} />}
       <Run run={parts.run} color={runColor} thickness={thickness} view={view} controls={controls} />
       {view === "orbita" && <EndLabels run={parts.run} mountain={mountain} />}
       {view === "sfera" && <SnowGlobe floor={floor} inks={inks} />}

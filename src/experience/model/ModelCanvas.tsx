@@ -4,10 +4,11 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, use, useMemo } from "react";
 import { getModel } from "@/data/satellite";
 import { loadPhoto } from "@/experience/shared/photoTexture";
+import { loadWood } from "./trees";
 import { ModelScene, type ModelSceneProps } from "./ModelScene";
 import { loadMountain } from "./mountain";
 
-type Props = Omit<ModelSceneProps, "mountain" | "now" | "before" | "small"> & {
+type Props = Omit<ModelSceneProps, "mountain" | "now" | "before" | "wood" | "small"> & {
   running: boolean;
   onReady: () => void;
 };
@@ -17,13 +18,15 @@ function Loaded(props: Omit<Props, "running" | "onReady"> & { small: boolean }) 
   const model = getModel(props.slug);
   const requests = useMemo(() => {
     let before: Promise<Awaited<ReturnType<typeof loadPhoto>> | null> = Promise.resolve(null);
+    let wood: ReturnType<typeof loadWood> = Promise.resolve(null);
     if (props.look === "satellite") {
       before = loadPhoto(model.before.src);
+      wood = loadWood(props.slug);
     }
-    return Promise.all([loadMountain(model), loadPhoto(model.now.src), before]);
-  }, [model, props.look]);
-  const [mountain, now, before] = use(requests);
-  return <ModelScene {...props} mountain={mountain} now={now} before={before} />;
+    return Promise.all([loadMountain(model), loadPhoto(model.now.src), before, wood]);
+  }, [model, props.look, props.slug]);
+  const [mountain, now, before, wood] = use(requests);
+  return <ModelScene {...props} mountain={mountain} now={now} before={before} wood={wood} />;
 }
 
 export default function ModelCanvas({ running, onReady, ...scene }: Props) {

@@ -45,6 +45,7 @@ Dopo aver aggiunto un comprensorio o spostato una coordinata: `npm run data:terr
 | `npm run data:update` | Prezzi e date di apertura in `src/data` |
 | `npm run data:terrain` | Rilievi in `public/terrain` |
 | `npm run data:satellite` | Foto Sentinel-2 in `public/sat` |
+| `npm run data:forests` | Maschere dei boschi in `public/sat/*-bosco.webp`, da rifare se cambia il riquadro di un comprensorio |
 | `npm run data:satellite:recent` | Solo le foto recenti ormai superate |
 | `npm run data:map` | Foto di base della mappa e riquadri ravvicinati mancanti in `public/mappa` |
 | `npm run data:slopes` | Piste e impianti in `public/mappa/piste.json` |
@@ -62,6 +63,7 @@ La licenza MIT copre il codice, non questi materiali.
 | Foto in `public/photos` e anteprime in `public/share` | Autori di Wikimedia Commons, ognuna con la sua licenza (in gran parte CC BY e CC BY-SA): autore, licenza e pagina originale sono in `src/data/photos.json` |
 | Foto dal satellite in `public/sat`, `public/mappa` e `public/intro` | Contengono dati Copernicus Sentinel modificati (2026) |
 | Piste, impianti e tempi di guida | © collaboratori di [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL |
+| Boschi in `public/sat/*-bosco.webp` | [ESA WorldCover 2021](https://registry.opendata.aws/esa-worldcover-vito/), CC BY 4.0. © ESA WorldCover project, contiene dati Copernicus Sentinel modificati (2021) elaborati dal consorzio ESA WorldCover |
 | Rilievi | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen); EU-DEM, prodotto con dati Copernicus finanziati dall'Unione europea; SRTM e GMTED2010, U.S. Geological Survey |
 | Confini | [openpolis geojson-italy](https://github.com/openpolis/geojson-italy) (ISTAT) |
 | Meteo | [Open-Meteo](https://open-meteo.com/), CC BY 4.0 |
