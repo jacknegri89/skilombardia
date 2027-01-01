@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { measureEm } from "@/components/resort/shared/fit";
+import { cssVars } from "@/components/resort/shared/theme";
 import { useReducedMotion } from "@/components/ui/useMediaQuery";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { mainResorts } from "@/data/resorts";
@@ -77,7 +79,7 @@ export function TourCard({ stop }: { stop: number }) {
     <section className={styles.tour} aria-label="Giro guidato">
       <div aria-live="polite">
         <p className={styles.step}>{status} {stop + 1} di {mainResorts.length}</p>
-        <h2 className="display">{resort.short}</h2>
+        <h2 className="display" style={cssVars({ "--em": measureEm(resort.short, 125) })}>{resort.short}</h2>
       </div>
       <button type="button" className={styles.end} onClick={() => setTour(null)} aria-label="Esci dal giro">×</button>
       <Facts slug={resort.slug} />

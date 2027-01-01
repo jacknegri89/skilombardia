@@ -28,7 +28,9 @@
 .photo img { object-fit: cover; }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgb(10 26 33 / 0.86)); }
 .photo header { position: absolute; z-index: 1; inset: auto 1.25rem 1rem; color: var(--neve); }
-.photo h2 { font-size: min(calc(24rem / var(--chars) * 1.25), 3.3rem); }
+/* Il nome sta sempre intero su una riga: `--em` è la sua larghezza vera. */
+.photo header, .plain header { container-type: inline-size; }
+.photo h2, .plain h2 { --massimo: 3.3rem; font-size: min(calc(96cqi / var(--em)), var(--massimo)); white-space: nowrap; }
 .photo p { margin-top: 0.45rem; font-weight: 600; font-size: 0.92rem; line-height: 1.3; }
 .close { position: absolute; z-index: 2; top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--larice); color: var(--inchiostro); font-size: 1.6rem; line-height: 1; transition: scale 0.4s var(--ease); }
 .close:hover { scale: 1.1; }
@@ -52,7 +54,7 @@
 .explore { gap: 0.28em; background: var(--larice); }
 .explore:hover { background: var(--inchiostro); color: var(--neve); }
 .plain { position: relative; padding: 0.9rem 6.9rem 0.1rem 1rem; }
-.plain h2 { font-size: min(calc(52vw / var(--chars) * 1.25), 1.75rem); }
+.plain h2 { --massimo: 1.75rem; }
 .plain p { margin-top: 0.3rem; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
 .plain .close, .plain .star { top: 0.6rem; }
 .plain .close { right: 0.6rem; }
@@ -75,7 +77,7 @@
   .sheet { min-height: 0; margin: 0; }
   .photo { height: 7.75rem; }
   .photo header { inset: auto 1rem 0.75rem; }
-  .photo h2 { font-size: min(calc(64vw / var(--chars) * 1.25), 2rem); }
+  .photo h2 { --massimo: 2rem; }
   .now { padding: 0.6rem 1rem; }
   .now strong { font-size: 1.4rem; }
   .depth { padding: 0.55rem 1rem; }
@@ -103,7 +105,6 @@
   .dangers { gap: 0.1rem 0.7rem; font-size: 0.8rem; }
 }
 @media (max-width: 22.5rem) {
-  .photo { height: 9rem; }
   .now { gap: 0.6rem; }
   .now strong { font-size: 1.15rem; }
   .depth { grid-template-columns: repeat(3, auto); justify-content: space-between; }
@@ -113,14 +114,12 @@
 @media (max-height: 32.5rem) and (orientation: landscape) {
   .panel { grid-area: 2 / 1; max-width: 26rem; }
   .stop { inset: calc(var(--header-h) + 0.4rem) 0.6rem calc(var(--tab-h) + 0.4rem) auto; width: min(22rem, 54vw); max-height: none; }
-  .photo { height: 5.75rem; }
-  .photo header { inset: auto 6.9rem 0.6rem 1rem; }
-  .photo h2 { font-size: min(calc(14.5rem / var(--chars)), calc(34vw / var(--chars)), 1.5rem); }
-  .photo p { margin-top: 0.3rem; font-size: 0.8rem; }
   .now strong { font-size: 1.15rem; }
 }
 
 @media (max-width: 19.9rem) {
+  /* Testo ingrandito: il nome sta sotto i due pulsanti e prende tutta la larghezza. */
+  .plain { padding: 3.6rem 1rem 0.1rem; }
   .layers button { font-size: min(0.84rem, 5.2vw); }
   .time label { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stop { max-height: 72svh; }
@@ -131,5 +130,5 @@
   .actions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 14rem) { .sheet { zoom: 0.72; } }
-@media (max-height: 16rem) and (orientation: landscape) { .sheet { zoom: 0.62; } .photo img, .photo p { display: none; } .photo { height: 3.9rem; } }
+@media (max-height: 16rem) and (orientation: landscape) { .sheet { zoom: 0.62; } }
 @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }

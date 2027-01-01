@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { measureEm, trackingFor, widestWord } from "@/components/resort/shared/fit";
 
@@ -26,5 +27,17 @@ describe("spazio fra le lettere", () => {
 
   it("misura la parola più lunga e non tutta la frase", () => {
     expect(widestWord("La Superpanoramica accesa")).toBe(measureEm("Superpanoramica", 125));
+  });
+});
+
+describe("nomi interi", () => {
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".css")).map((name) => readFileSync(join("src", name), "utf8"));
+
+  it("il browser non divide mai le parole con il trattino", () => {
+    expect(files.filter((css) => /hyphens:\s*auto/.test(css))).toEqual([]);
+  });
+
+  it("sulla mappa il nome si misura sulla larghezza vera e resta su una riga", () => {
+    expect(files.filter((css) => /(?:\.plain|\.tour) h2 \{[^}]*var\(--em\)[^}]*white-space: nowrap/.test(css))).toHaveLength(2);
   });
 });

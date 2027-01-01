@@ -6,6 +6,8 @@ import { FavouriteButton } from "@/components/favourites/FavouriteButton";
 import { TransitionLink } from "@/components/shell/TransitionLink";
 import { cx } from "@/components/ui/cx";
 import { useNarrow } from "@/components/ui/useMediaQuery";
+import { measureEm } from "@/components/resort/shared/fit";
+import { cssVars } from "@/components/resort/shared/theme";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { getNeighbours, getResort } from "@/data/resorts";
 import { buyLink, dayPrice, formatEuro, getSkipass } from "@/data/skipass";
@@ -154,7 +156,7 @@ function Panel({ resort, cover }: { resort: Resort; cover: ResortPhoto | null })
         <div className={cx(narrow && styles.plain, !narrow && styles.photo)}>
           {cover && !narrow && <Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 56.19rem) 100vw, 27rem" priority />}
           <header>
-            <h2 className="display" style={{ "--chars": Math.max(resort.short.length, 8) } as React.CSSProperties}>{resort.short}</h2>
+            <h2 className="display" style={cssVars({ "--em": measureEm(resort.short, 125) })}>{resort.short}</h2>
             {narrow && <p>{resort.area}, {kindLabel(resort)}</p>}
             {!narrow && <p>{resort.area}, {formatNumber(resort.min)}–{formatNumber(resort.max)} m, {kindLabel(resort)}</p>}
           </header>

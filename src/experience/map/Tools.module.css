@@ -27,8 +27,9 @@
 .about li { display: flex; align-items: center; gap: 0.35rem; }
 .about i { width: 0.8rem; height: 0.8rem; border-radius: 50%; }
 
-.tour { position: relative; width: min(25rem, calc(100vw - 2rem)); padding: 1rem 1.1rem 1.1rem; overflow: clip; border-radius: var(--radius); background: var(--neve); color: var(--inchiostro); animation: rise 0.7s var(--ease) both; }
-.tour h2 { padding-right: 2.5rem; font-size: 1.75rem; }
+.tour { container-type: inline-size; position: relative; width: min(25rem, calc(100vw - 2rem)); padding: 1rem 1.1rem 1.1rem; overflow: clip; border-radius: var(--radius); background: var(--neve); color: var(--inchiostro); animation: rise 0.7s var(--ease) both; }
+/* Come nella scheda: il nome intero su una riga, accanto alla chiusura. */
+.tour h2 { padding-right: 2.5rem; font-size: min(calc((97cqi - 2.5rem) / var(--em)), 1.75rem); white-space: nowrap; }
 .step { margin-bottom: 0.3rem; font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
 .end { position: absolute; top: 0.25rem; right: 0.25rem; width: 2.75rem; height: 2.75rem; font-size: 1.6rem; line-height: 1; }
 .facts { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; min-height: 2rem; margin-top: 0.4rem; font-size: 0.9rem; }

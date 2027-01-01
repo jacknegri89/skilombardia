@@ -43,8 +43,7 @@
    Punti di svolta in rem, così il testo grande porta da solo all'impaginato più stretto. */
 @media (max-width: 19.9rem) {
   :root { --gutter: 5vw; }
-  body { hyphens: auto; overflow-wrap: break-word; }
-  :is(h1, h2, h3, .display, button) { hyphens: manual; }
+  body { overflow-wrap: break-word; }
 }
 /* Oltre questa misura le righe conterrebbero una parola sola: il testo si ferma dove la pagina si legge ancora. */
 @media (max-width: 12rem) { html { font-size: calc(100vw / 12); } }
