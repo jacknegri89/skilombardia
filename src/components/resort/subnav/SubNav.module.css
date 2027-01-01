@@ -82,6 +82,18 @@
   .node[aria-current="location"] { background: var(--larice); color: var(--inchiostro); }
 }
 
+.short { display: none; }
+/* Sul telefono le voci stanno tutte nella barra; la stella è già in cima alla pagina. */
+@media (max-width: 47.5rem) {
+  .long, .nav .star { display: none; }
+  .short { display: inline; }
+  .nodes { justify-content: space-between; }
+}
+@media (max-width: 22.5rem) {
+  .nodes { gap: 0; padding-inline: 0.5rem; }
+  .node { padding-inline: 0.65em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav[data-visible="true"], .dot { transition: none; }
 }

@@ -34,7 +34,7 @@ const SOURCES = [
   { name: "Stato delle letture", url: "/stato", text: "Quali gestori il sito riesce a leggere adesso e quali no." },
   { name: "OSRM e OpenStreetMap", url: "https://www.openstreetmap.org/copyright", text: "Tempi di guida di “Dove scio?”, calcolati con OSRM sui dati dei collaboratori di OpenStreetMap (licenza ODbL): senza traffico e senza i valichi chiusi d'inverno." },
   { name: "OpenStreetMap", url: "https://www.openstreetmap.org/copyright", text: "Tracciati di piste e impianti sulla mappa 3D, © collaboratori di OpenStreetMap, licenza ODbL: semplificati e riletti ogni mese. Mostrano dove passano, non se oggi sono aperti." },
-  { name: "Case e impianti in 3D", url: "https://www.openstreetmap.org/copyright", text: "Posizione e sagoma degli edifici, piloni e linee degli impianti, © collaboratori di OpenStreetMap, licenza ODbL: riletti ogni mese e semplificati. Altezze mancanti, tetti, colori, piloni non segnati e movimento delle cabine sono indicativi; sulla mappa le case sono ingrandite e diradate." },
+  { name: "Case e impianti in 3D", url: "https://www.openstreetmap.org/copyright", text: "Posizione e sagoma degli edifici, piloni e linee degli impianti, © collaboratori di OpenStreetMap, licenza ODbL: riletti ogni mese e semplificati. Altezze mancanti, tetti, colori, luci notturne, piloni non segnati e movimento delle cabine sono indicativi; sulla mappa le case sono ingrandite e diradate." },
   { name: "openpolis geojson-italy (ISTAT)", url: "https://github.com/openpolis/geojson-italy", text: "Confini della regione e delle province." },
 ];
 

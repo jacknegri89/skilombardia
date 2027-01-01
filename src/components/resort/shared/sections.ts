@@ -7,4 +7,13 @@ export const SECTIONS = {
   storie: "Storie",
 } as const;
 
+/** Sul telefono: così le voci stanno tutte nella barra. */
+export const SHORT_SECTIONS: Record<keyof typeof SECTIONS, string> = {
+  benvenuti: "Inizio",
+  modello: "3D",
+  neve: "Neve",
+  skipass: "Skipass",
+  storie: "Storie",
+};
+
 export type SectionId = keyof typeof SECTIONS;

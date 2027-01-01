@@ -55,8 +55,13 @@
 @media (max-width: 47.5rem), (max-height: 32.5rem) and (orientation: landscape) {
   .hud { padding: 0 0.75rem calc(var(--tab-h) + 0.6rem); }
   .resortZoom { bottom: auto; top: calc(var(--header-h) + 5.25rem); left: 0.75rem; }
+  .resortZoom .zoom { grid-auto-flow: column; }
   .hudLeft { width: 100%; gap: 0.6rem; }
   .hint { width: 100%; }
+}
+/* In piedi il suggerimento sta in alto, lontano dai comandi. */
+@media (max-width: 47.5rem) and (orientation: portrait) {
+  .hint { position: fixed; inset: calc(var(--header-h) + 0.6rem) 0.75rem auto; width: auto; }
 }
 
 /* Coricato: suggerimento sopra, sotto i livelli a sinistra e i due pulsanti a destra. */
@@ -64,7 +69,6 @@
   .hudLeft { width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .hint { grid-column: 1 / -1; width: min(34rem, 100%); }
   .resortZoom { top: auto; bottom: calc(var(--tab-h) + 0.6rem); }
-  .resortZoom .zoom { grid-auto-flow: column; }
 }
 
 /* Testo ingrandito: i pannelli crescono fin dove la montagna resta visibile. */

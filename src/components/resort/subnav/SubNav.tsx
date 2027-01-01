@@ -6,7 +6,7 @@ import { FavouriteButton } from "@/components/favourites/FavouriteButton";
 import { TransitionLink } from "@/components/shell/TransitionLink";
 import type { ResortPhoto } from "@/data/types";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { SECTIONS, type SectionId } from "../shared/sections";
+import { SECTIONS, SHORT_SECTIONS, type SectionId } from "../shared/sections";
 import styles from "./SubNav.module.css";
 
 interface SubNavProps {
@@ -110,7 +110,8 @@ export function SubNav({ slug, name, photo, sections }: SubNavProps) {
                 aria-current={index === active && "location"}
               >
                 <span className={styles.dot} />
-                {SECTIONS[id]}
+                <span className={styles.long}>{SECTIONS[id]}</span>
+                <span className={styles.short}>{SHORT_SECTIONS[id]}</span>
               </a>
             </li>
           ))}

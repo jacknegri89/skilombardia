@@ -44,7 +44,7 @@ export function Legend({ layer }: { layer: Layer }) {
   );
 }
 
-function TimeSlider() {
+export function TimeSlider() {
   const data = useMeteo((state) => state.data);
   const hour = useExperience((state) => state.hour);
   const setHour = useExperience((state) => state.setHour);
@@ -102,7 +102,8 @@ function TimeSlider() {
   );
 }
 
-export function LayerSwitch() {
+/** `brief`: sul telefono restano le cinque voci, l'ora sta nelle opzioni. */
+export function LayerSwitch({ brief }: { brief: boolean }) {
   const layer = useExperience((state) => state.layer);
   const setLayer = useExperience((state) => state.setLayer);
   const status = useMeteo((state) => state.status);
@@ -118,7 +119,7 @@ export function LayerSwitch() {
           </button>
         ))}
       </fieldset>
-      {layer === "meteo" && <TimeSlider />}
+      {layer === "meteo" && !brief && <TimeSlider />}
       <div className={styles.legend}>
         {needsMeteo && status === "error" && <output>Il servizio meteo non risponde. Riprova fra qualche minuto.</output>}
         {!(needsMeteo && status === "error") && <Legend layer={layer} />}

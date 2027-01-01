@@ -24,6 +24,10 @@
   .title { bottom: calc(var(--tab-h) + 1.25rem); }
   .chapter { bottom: calc(var(--tab-h) + 1rem); }
 }
+/* Finito il volo resta solo cielo: la sezione dopo sale a coprirlo mentre il modello si allontana. */
+@media (max-width: 47.5rem) and (prefers-reduced-motion: no-preference) {
+  .flight + * { position: relative; z-index: 1; margin-top: -30svh; }
+}
 @media (prefers-reduced-motion: reduce) {
   .flight { height: auto; }
   .screen { position: relative; height: auto; }

@@ -49,8 +49,20 @@
 .buy, .explore { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.1rem; padding: 0 1.25rem; border-radius: 3rem; font-weight: 800; text-align: center; transition: background 0.3s, color 0.3s; }
 .buy { background: var(--segnale-scuro); color: #fff; }
 .buy:hover { background: var(--inchiostro); }
-.explore { background: var(--larice); }
+.explore { gap: 0.28em; background: var(--larice); }
 .explore:hover { background: var(--inchiostro); color: var(--neve); }
+.plain { position: relative; padding: 0.9rem 6.9rem 0.1rem 1rem; }
+.plain h2 { font-size: min(calc(52vw / var(--chars) * 1.25), 1.75rem); }
+.plain p { margin-top: 0.3rem; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.plain .close, .plain .star { top: 0.6rem; }
+.plain .close { right: 0.6rem; }
+.plain .star { right: 3.7rem; background: var(--neve-ombra); }
+.brief { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.9rem; padding: 0.3rem 1rem 0; font-size: 0.95rem; line-height: 1.5; }
+.brief li { display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+.brief svg { width: 1.8rem; height: 1.8rem; }
+.stops[data-brief="true"] { grid-template-columns: 3.5rem 1fr 3.5rem; }
+.stops[data-brief="true"] button { padding-inline: 0; text-align: center; }
+.stops[data-brief="true"] button:not([aria-expanded]) { font-size: 1.5rem; line-height: 1; }
 .stops { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--neve-ombra); }
 .stops button { min-height: 3.4rem; padding: 0.4rem 1.25rem; font-weight: 700; text-align: left; line-height: 1.2; transition: background 0.3s; }
 .stops button + button { text-align: right; border-left: 1px solid var(--neve-ombra); }
@@ -78,7 +90,7 @@
   .buy, .explore { min-height: 2.75rem; padding: 0.3rem 0.75rem; font-size: 0.95rem; line-height: 1.15; }
   .stops button { min-height: 2.75rem; padding: 0.3rem 1rem; font-size: 0.92rem; }
 }
-/* Sul telefono restano le cinque voci e, per il meteo, l'ora: la legenda sta nelle opzioni. */
+/* Sul telefono restano le cinque voci: ora e legenda stanno nelle opzioni. */
 @media (max-width: 47.5rem), (max-height: 32.5rem) and (orientation: landscape) {
   .panel { width: 100%; padding: 0.3rem; }
   .layers { gap: 0.1rem; }

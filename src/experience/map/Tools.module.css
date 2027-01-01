@@ -8,6 +8,13 @@
 
 .options { position: relative; margin-left: auto; }
 .sheet { position: absolute; right: 0; bottom: calc(100% + 0.6rem); width: min(21rem, calc(100vw - 1.5rem)); max-height: 60svh; overflow: auto; padding: 0.9rem 1rem 1rem; border-radius: var(--radius); background: var(--neve); animation: rise 0.45s var(--ease) both; }
+.pill small { font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+.hours { margin-bottom: 0.4rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--neve-ombra); }
+.hours button { background: var(--inchiostro); color: var(--neve); }
+.hours input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--larice) var(--fill), var(--neve-ombra) var(--fill)); }
+.hours input::-moz-range-track { background: linear-gradient(90deg, var(--larice) var(--fill), var(--neve-ombra) var(--fill)); }
+.hours input::-webkit-slider-thumb { background: var(--inchiostro); }
+.hours input::-moz-range-thumb { background: var(--inchiostro); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; font-weight: 700; }
 .row fieldset { grid-auto-flow: column; gap: 0.4rem; background: none; }
 .row fieldset button { border-radius: 50%; background: var(--neve-ombra); }
@@ -45,6 +52,9 @@
   .tour { width: 100%; }
 }
 @media (max-width: 22.5rem) {
+  .pill { white-space: nowrap; }
+  .options .pill:has(small) { padding-left: 1.1rem; }
+  .options .pill:has(small) svg { display: none; }
   .controls { gap: 0.35rem; }
   .controls .open { padding: 0 0.35rem; font-size: 0.92rem; white-space: nowrap; }
 }
