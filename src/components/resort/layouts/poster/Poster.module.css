@@ -1,0 +1,74 @@
+.poster { --p-raggio: 0; background: var(--p-carta); color: var(--p-inchiostro); }
+
+.hero { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: 100svh; padding: calc(var(--header-h) + 1.5rem) var(--gutter) 2rem; }
+.sheet { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: min(86svh, 58rem); overflow: clip; border: clamp(0.7rem, 1.4vw, 1.25rem) solid #fff; outline: 1px solid var(--p-linea); background: var(--p-accento); }
+.sun { position: absolute; top: 9%; left: 50%; width: 62%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--p-carta); }
+.model { position: absolute; inset: 4% -34% 18%; --rientro: calc(34% / 1.68); --strumenti-su: 0; --strumenti-giu: auto; }
+.name { position: relative; z-index: 2; padding: 1.1rem 1.25rem 0.5rem; background: var(--p-inchiostro); color: var(--p-carta); pointer-events: none; }
+.legend { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 1.25rem 0.9rem; background: var(--p-inchiostro); color: var(--p-carta); font-weight: 700; font-size: 1.05rem; }
+
+.pitch { container-type: inline-size; display: grid; gap: 1.5rem; }
+.kicker { font-size: clamp(min(2rem, 13vw), 3.4vw, 3.2rem); line-height: 1.15; color: var(--p-tinta); }
+/* La parola più lunga decide il corpo: nessun manifesto esce dalla colonna. */
+.manifesto { font-size: min(clamp(min(2.6rem, 13vw), 5.6vw, 6rem), calc(112cqi / var(--lunga))); }
+.lead { max-width: 36rem; font-size: 1.15rem; }
+
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); overflow: clip; }
+.numbers p { padding: clamp(1.5rem, 3vw, 3rem) var(--gutter); font-weight: 700; font-size: 1.15rem; background: var(--p-tinta); color: var(--p-su-tinta); }
+.numbers p:nth-child(2) { background: var(--p-accento); color: var(--p-su-accento); }
+.numbers p:nth-child(3) { background: var(--p-inchiostro); color: var(--p-carta); }
+.numbers p:nth-child(4) { background: color-mix(in oklab, var(--p-accento) 35%, var(--p-carta)); color: var(--p-inchiostro); }
+.numbers b { display: block; font-size: clamp(min(3.2rem, 16vw), 6vw, 6.5rem); font-stretch: 85%; letter-spacing: var(--lettere-medie); white-space: nowrap; }
+.numbers small { margin-left: 0.12em; font-size: 0.4em; }
+
+.stories { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+.storiesHead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; }
+.storiesHead h2, .snow h2, .compare h2 { font-size: min(clamp(min(2.6rem, 13vw), 6.5vw, 6.5rem), 11vw); }
+.storiesHead p { max-width: 38rem; }
+.prints { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 2vw, 2rem); }
+.print { position: relative; display: flex; flex-direction: column; gap: 1rem; min-height: 30rem; padding: clamp(1.5rem, 2.6vw, 2.5rem) clamp(1.5rem, 2.6vw, 2.5rem) 11rem; overflow: clip; background: var(--p-tinta); color: var(--p-su-tinta); --r0: transparent; --r1: color-mix(in oklab, var(--p-inchiostro) 55%, var(--p-tinta)); --r2: var(--p-inchiostro); --r3: var(--p-accento); }
+.print:nth-child(3n + 2) { background: var(--p-accento); color: var(--p-su-accento); --r3: var(--p-carta); --r2: var(--p-tinta); --r1: var(--p-inchiostro); }
+.print:nth-child(3n + 3) { background: var(--p-inchiostro); color: var(--p-carta); --r3: var(--p-tinta); --r2: var(--p-accento); --r1: color-mix(in oklab, var(--p-carta) 40%, var(--p-inchiostro)); }
+.print h3 { font-family: var(--font-display); font-weight: 900; font-size: clamp(min(1.7rem, 11vw), 2.6vw, 2.7rem); font-stretch: 90%; line-height: 1; letter-spacing: var(--lettere-medie); text-wrap: balance; }
+.print p { font-size: 1.08rem; }
+.ridges { position: absolute; inset: auto 0 0; height: 10rem; }
+
+.snow { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(4rem, 9vw, 8rem) var(--gutter); background: color-mix(in oklab, var(--p-accento) 26%, var(--p-carta)); }
+.snowGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+
+.compare { position: relative; background: var(--p-tinta); color: var(--p-su-tinta); }
+.compare h2 { padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0; }
+.compareModel { height: min(86svh, 52rem); }
+
+.ticketWrap { padding: clamp(4rem, 9vw, 8rem) var(--gutter); background: var(--p-accento); }
+.ticket { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--p-carta); -webkit-mask: radial-gradient(circle at 0 50%, transparent 1.6rem, #000 1.65rem) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 1.6rem, #000 1.65rem) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, transparent 1.6rem, #000 1.65rem) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 1.6rem, #000 1.65rem) right / 51% 100% no-repeat; }
+.ticket > div { padding: clamp(2rem, 4vw, 4rem) clamp(2.25rem, 4vw, 4rem); }
+.ticketWrap :global(a[class*="buy"]) { background: var(--p-inchiostro); color: var(--p-carta); }
+.stub { padding: clamp(2rem, 4vw, 4rem); font-size: clamp(min(2.6rem, 13vw), 6vw, 6rem); border-bottom: 3px dashed var(--p-linea); }
+
+@media (min-width: 48rem) {
+  .prints[data-count="2"], .prints[data-count="4"] { grid-template-columns: 1fr 1fr; }
+  .prints[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+  .prints[data-count="5"] { grid-template-columns: repeat(6, 1fr); }
+  .prints[data-count="5"] .print { grid-column: span 2; }
+  .prints[data-count="5"] .print:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .storiesHead { grid-template-columns: 7fr 5fr; }
+  .snowGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .ticket { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .stub { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; rotate: 180deg; border-bottom: 0; border-left: 3px dashed var(--p-linea); }
+}
+
+@media (max-width: 47.5rem) {
+  .compareModel { height: 60svh; }
+}
+@media (max-width: 19.9rem) {
+  .sheet { height: auto; min-height: 86svh; padding-top: 60svh; }
+  .legend { flex-wrap: wrap; gap: 0 1rem; }
+  .print { min-height: 0; }
+  .ticket > div { padding-inline: 9vw 5vw; }
+  .stub { font-size: 9vw; }
+  .print h3 { font-size: 8vw; }
+}

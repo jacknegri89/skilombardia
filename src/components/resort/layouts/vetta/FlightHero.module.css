@@ -1,0 +1,35 @@
+:where(.flight) { position: relative; height: 620svh; background: var(--cielo-basso); color: var(--p-carta); }
+.screen { position: sticky; top: 0; height: 100svh; overflow: clip; background: linear-gradient(var(--cielo-alto), var(--cielo-basso) 78%); }
+.model { position: absolute; inset: 0; }
+/* La neve al sole è quasi bianca: i testi chiari hanno bisogno di un fondo loro. */
+.scrim { position: absolute; inset: 0; background: linear-gradient(75deg, color-mix(in oklab, var(--p-inchiostro) 88%, transparent) 12%, transparent 58%); pointer-events: none; }
+.title { position: absolute; inset: auto var(--gutter) clamp(1.5rem, 4svh, 3rem); }
+
+.chapters { position: absolute; inset: 0; pointer-events: none; }
+.chapter { position: absolute; inset: auto auto clamp(2rem, 8svh, 6rem) var(--gutter); width: min(34rem, 44vw); pointer-events: auto; }
+
+.gauge { position: absolute; right: var(--gutter); top: 50%; height: min(58svh, 32rem); translate: 0 -46%; display: grid; grid-template-rows: auto 1fr auto; justify-items: end; gap: 0.6rem; font-weight: 700; }
+.end { font-size: 0.95rem; line-height: 1; }
+.scale { position: relative; width: 1.1rem; background: repeating-linear-gradient(currentcolor 0 2px, transparent 2px 5%); }
+.needle { position: absolute; top: 0; right: 0; }
+.needle > span { position: absolute; right: 1.6rem; top: 0; translate: 0 -50%; padding: 0.35rem 1rem; border-radius: 2rem; background: var(--p-accento); color: var(--p-su-accento); font-family: var(--font-display); font-weight: 900; font-size: clamp(min(1.4rem, 9.1vw), 2.6vw, 2.4rem); line-height: 1.1; letter-spacing: var(--lettere-normali); white-space: nowrap; }
+.needle > span::after { content: ""; position: absolute; left: 100%; top: 50%; width: 1.6rem; height: 3px; translate: 0 -50%; background: var(--p-accento); }
+
+@media (max-width: 56rem) {
+  .chapter { width: calc(100vw - 2 * var(--gutter)); bottom: 1.25rem; }
+  .gauge { top: 30%; height: 34svh; }
+}
+@media (max-width: 47.5rem) {
+  :where(.flight) { height: 400svh; }
+  .title { bottom: calc(var(--tab-h) + 1.25rem); }
+  .chapter { bottom: calc(var(--tab-h) + 1rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight { height: auto; }
+  .screen { position: relative; height: auto; }
+  .model { position: relative; height: 92svh; }
+  .title { inset: 0 var(--gutter) auto; display: flex; flex-direction: column; justify-content: flex-end; height: 92svh; padding-bottom: 2rem; pointer-events: none; }
+  .gauge, .scrim { display: none; }
+  .chapters { position: static; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding: 4rem var(--gutter); }
+  .chapter { position: static; width: auto; max-width: 44rem; }
+}

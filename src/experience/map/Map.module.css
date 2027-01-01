@@ -1,0 +1,75 @@
+.home { position: fixed; inset: 0; background: var(--inchiostro); overflow: clip; }
+.stage { position: absolute; inset: 0; touch-action: none; user-select: none; cursor: grab; }
+.stage[data-dragging] { cursor: grabbing; }
+/* Moltiplicato sulla scena: la neve diventa blu e il titolo bianco dell'intro resta leggibile. */
+.stage:focus-visible { outline-offset: -6px; }
+
+
+/* Elenco per tastiera e screen reader: appare quando riceve il focus. */
+.jump { position: absolute; top: calc(var(--header-h) + 1rem); left: var(--gutter); z-index: 5; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.jump:focus-within { width: auto; height: auto; max-height: 50svh; overflow: auto; clip-path: none; background: var(--neve); border-radius: var(--radius); padding: 0.75rem; }
+.jump button { display: block; width: 100%; min-height: 2.75rem; padding: 0 0.75rem; text-align: left; font-weight: 600; }
+
+.hud { position: absolute; inset: auto 0 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 2.4vw, 2.25rem) clamp(1rem, 2.4vw, 2rem); pointer-events: none; transition: transform 0.7s var(--ease), opacity 0.4s; }
+.hud > * > * { pointer-events: auto; }
+.hud[data-hidden="true"] { transform: translateY(40%); opacity: 0; }
+.hud[data-hidden="true"] * { pointer-events: none; }
+.hudLeft { display: grid; gap: 1rem; justify-items: start; }
+.hudRight { display: grid; gap: 0.75rem; justify-items: end; }
+
+.hint { position: relative; width: min(25rem, calc(100vw - 2rem)); padding: 0.85rem 2.9rem 1.1rem 1.1rem; background: var(--neve); border-radius: var(--radius); overflow: clip; animation: rise 0.9s var(--ease) both; }
+.hint p { line-height: 1.4; font-size: 0.97rem; }
+.hint button { position: absolute; top: 0; right: 0; width: 2.75rem; height: 2.75rem; font-size: 1.5rem; line-height: 1; }
+.hintBar { position: absolute; inset: auto 0 0; height: 4px; background: var(--larice); transform-origin: left; animation: fill var(--hint-time) linear both; }
+
+.zoom { display: grid; min-width: 0; margin: 0; padding: 0; border: 0; background: var(--neve); border-radius: 0.9rem; overflow: clip; }
+.zoom button { width: 2.75rem; height: 2.75rem; font-weight: 700; font-size: 1.9rem; line-height: 1; transition: background 0.25s; }
+.zoom button:hover { background: var(--larice); }
+
+.vehicles { position: relative; width: 17.5rem; }
+.vehicles ul { position: absolute; inset: auto 0 100%; padding-bottom: 2.4rem; margin-bottom: -2.4rem; background: var(--neve); border-radius: var(--radius) var(--radius) 0 0; overflow: clip; clip-path: inset(100% 0 0 0 round 1.25rem); transition: clip-path 0.6s var(--ease); }
+.vehicles[data-open="true"] ul { clip-path: inset(0 0 0 0 round 1.25rem); }
+.vehicles li button { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 3.75rem; padding: 0.5rem 1rem; font-weight: 700; text-align: left; transition: background 0.25s, color 0.25s; }
+.vehicles li button:hover { background: var(--neve-ombra); }
+.vehicles li button[aria-pressed="true"] { background: var(--inchiostro); color: var(--neve); }
+.vehicles li svg { width: 2.75rem; height: 2.75rem; }
+.vehicleToggle { position: relative; display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: 0.4rem 1rem 0.4rem 0.4rem; background: var(--neve); border-radius: 3rem; text-align: left; }
+.vehicleToggle > svg:first-child { width: 3.6rem; height: 3.6rem; flex: none; }
+.vehicleToggle span { flex: 1; font-size: 1.1rem; line-height: 0.95; }
+.chevron { width: 2rem; height: 2rem; padding: 0.45rem; border-radius: 50%; background: var(--larice); transition: rotate 0.5s var(--ease); }
+.vehicles[data-open="true"] .chevron { rotate: 180deg; }
+
+
+.explore { display: inline-grid; place-items: center; min-height: 3.4rem; padding: 0 2rem; border-radius: 3rem; background: var(--larice); color: var(--inchiostro); font-weight: 800; box-shadow: 0 0 0 4px rgb(16 38 47 / 0.55), 0 0 0 5.5px var(--larice); transition: scale 0.4s var(--ease), background 0.3s; }
+.explore:hover { scale: 1.04; background: #ffc85f; }
+
+
+.fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem; padding: var(--gutter); text-align: center; color: var(--neve); }
+.fallback .display, .fallback p:first-child { font-size: clamp(min(2rem, 13vw), 6vw, 4rem); }
+
+@keyframes rise { from { transform: translateY(2.5rem); opacity: 0; } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+@media (max-width: 47.5rem), (max-height: 32.5rem) and (orientation: landscape) {
+  .hud { padding: 0 0.75rem calc(var(--tab-h) + 0.6rem); }
+  .hudLeft { width: 100%; gap: 0.6rem; }
+  .hint { width: 100%; }
+}
+
+/* Coricato: suggerimento sopra, sotto i livelli a sinistra e i due pulsanti a destra. */
+@media (max-height: 32.5rem) and (orientation: landscape) {
+  .hudLeft { width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .hint { grid-column: 1 / -1; width: min(34rem, 100%); }
+}
+
+/* Testo ingrandito: i pannelli crescono fin dove la montagna resta visibile. */
+@media (max-width: 19.9rem) {
+  .hudLeft { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 14rem) { .hudLeft { zoom: 0.72; } }
+@media (max-height: 16rem) and (orientation: landscape) { .hudLeft { zoom: 0.62; } }
+@media (prefers-reduced-motion: reduce) {
+  .hint { animation: none; }
+  .hintBar { animation-timing-function: steps(1); }
+  .hud, .vehicles ul { transition: none; }
+}

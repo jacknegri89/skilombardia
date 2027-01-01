@@ -1,0 +1,7 @@
+/* Classe piena e non :where: il ripristino globale dei pulsanti toglierebbe il fondo. */
+.star { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 3rem; background: var(--neve); color: var(--inchiostro); font-weight: 700; }
+.star svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: fill 0.25s, scale 0.45s var(--ease); }
+.star:hover svg { scale: 1.15; }
+.star[aria-pressed="true"] svg { fill: var(--larice); scale: 1.1; }
+.labelled { width: auto; padding: 0 1.1rem 0 0.9rem; }
+@media (prefers-reduced-motion: reduce) { .star svg { transition: none; } }

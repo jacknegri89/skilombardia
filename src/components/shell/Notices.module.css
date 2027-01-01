@@ -1,0 +1,18 @@
+.offline { position: fixed; z-index: 39; bottom: calc(var(--tab-h) + 0.9rem); left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 1.5rem); padding: 0.45rem 1.1rem; border-radius: 2rem; background: var(--larice); color: var(--inchiostro); font-size: 0.95rem; font-weight: 700; line-height: 1.35; text-align: center; }
+/* Sulla mappa il fondo è dei comandi: l'avviso sta sotto l'intestazione. */
+.offline[data-map] { top: calc(var(--header-h) + 0.75rem); bottom: auto; }
+.offline:empty { display: none; }
+
+.snow { position: relative; pointer-events: auto; padding: 0.9rem 1.1rem 0.4rem; border-radius: var(--radius); background: var(--larice); color: var(--inchiostro); animation: arriva 0.6s var(--ease) both; }
+.snow h2 { padding-right: 2.5rem; font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+.snow li a, .all { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; min-height: 2.75rem; line-height: 1.3; }
+.snow li + li { border-top: 1.5px solid color-mix(in srgb, var(--inchiostro) 30%, transparent); }
+.snow li a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.problems li { padding-block: 0.4rem; line-height: 1.35; }
+.all { width: fit-content; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.snow :focus-visible { outline-color: var(--inchiostro); }
+.close { position: absolute; top: 0.35rem; right: 0.35rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.close svg { width: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+
+@keyframes arriva { from { opacity: 0; transform: translateY(-1rem); } }
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; } }

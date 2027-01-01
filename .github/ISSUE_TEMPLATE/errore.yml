@@ -1,0 +1,12 @@
+name: Errore nel sito
+description: Qualcosa non funziona o si vede male
+labels: [bug]
+body:
+  - type: textarea
+    id: errore
+    attributes: { label: Cosa succede, description: "Pagina, passi per arrivarci, cosa ti aspettavi. Una schermata aiuta." }
+    validations: { required: true }
+  - type: input
+    id: dispositivo
+    attributes: { label: Dispositivo e browser, placeholder: "iPhone 15, Safari" }
+    validations: { required: true }

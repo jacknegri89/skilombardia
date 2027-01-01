@@ -1,0 +1,25 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; background: var(--larice); }
+.photo { position: relative; min-height: 15rem; background: var(--abete); }
+.photo img { object-fit: cover; }
+.text { display: grid; align-content: center; justify-items: start; gap: 1.1rem; min-height: 34rem; padding: calc(var(--header-h) + 1.5rem) var(--gutter) clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 4.5rem); }
+.title { font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 800; line-height: 1.2; }
+.date { max-width: 100%; font-size: clamp(min(2.6rem, 13vw), 6.4vw, 7rem); font-stretch: 100%; letter-spacing: var(--lettere-normali); line-height: 0.9; }
+.meeting { max-width: 34rem; font-size: 1.3rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.closed { max-width: 34rem; padding: 0.6rem 0.9rem; border-radius: 0.6rem; background: var(--inchiostro); color: var(--neve); font-weight: 700; line-height: 1.4; }
+.weather { display: flex; align-items: center; gap: 0.9rem; max-width: 36rem; min-height: 3.5rem; padding-top: 1rem; border-top: 3px solid var(--inchiostro); line-height: 1.4; }
+.icon { flex: none; width: 3.5rem; height: 3.5rem; --sole: var(--neve); }
+.price { max-width: 36rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; margin-top: 0.5rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.actions .main { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.4rem; padding: 0.4rem 1.6rem; border-radius: 3rem; background: var(--inchiostro); color: var(--neve); font-size: 1.1rem; font-weight: 800; line-height: 1.2; text-decoration: none; transition: background 0.3s; }
+.actions .main:hover { background: var(--abete); }
+.text :focus-visible { outline-color: var(--inchiostro); }
+
+@media (max-width: 64rem) {
+  .page { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .photo { height: 38svh; }
+  .text { padding: 1.5rem var(--gutter) 2.5rem; }
+}
+@media (max-width: 19.9rem) {
+  .weather { flex-wrap: wrap; }
+}

@@ -1,0 +1,13 @@
+.pin { display: block; overflow: visible; }
+.name, .province, .summit { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; }
+.name { font-stretch: 115%; letter-spacing: var(--lettere-normali); }
+.province { font-stretch: 100%; letter-spacing: var(--lettere-normali); font-weight: 800; }
+.summit { font-stretch: 85%; letter-spacing: var(--lettere-medie); text-transform: none; }
+
+/* Sagoma non ancora smaltata: due tracciati sfalsati simulano il rilievo a secco. */
+.blank { fill: none; stroke-width: 2.5; }
+.blankText { stroke: none; }
+.shade { color: rgb(16 38 47 / 0.55); transform: translate(1.2px, 1.6px); }
+.light { color: rgb(238 243 244 / 0.62); }
+.blank path, .blank circle { stroke: currentColor; }
+.blank text { fill: currentColor; stroke: none; }

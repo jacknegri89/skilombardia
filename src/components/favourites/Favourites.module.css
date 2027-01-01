@@ -1,0 +1,41 @@
+.page { min-height: 100svh; padding: calc(var(--header-h) + clamp(1.5rem, 5vw, 4.5rem)) var(--gutter) clamp(3rem, 7vw, 7rem); }
+.title { font-size: min(12vw, 11rem); line-height: 0.82; }
+.empty { display: grid; justify-items: start; gap: 1rem; max-width: 38rem; margin-top: 2rem; font-size: 1.2rem; line-height: 1.5; }
+.empty a:not(.main) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.main { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0 1.6rem; border-radius: 3rem; background: var(--larice); font-weight: 800; transition: background 0.3s, color 0.3s; }
+.main:hover { background: var(--inchiostro); color: var(--neve); }
+
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); margin-top: clamp(1.5rem, 4vw, 3.5rem); border-top: 2px solid var(--inchiostro); }
+.card { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem 0; border-bottom: 2px solid var(--inchiostro); }
+.photo { position: relative; overflow: clip; border-radius: 0.9rem; background: var(--neve-ombra); }
+.photo img { object-fit: cover; }
+/* L'altezza minima tiene il posto di meteo e aperture, che arrivano dopo. */
+.text { display: grid; align-content: start; gap: 0.1rem; min-height: 12.5rem; line-height: 1.35; }
+.text h2 { padding-right: 3rem; font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1.05; letter-spacing: var(--lettere-normali); }
+.text h2 a { display: flex; align-items: center; min-height: 2.75rem; }
+.text h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+.area, .coming { font-size: 0.95rem; }
+/* L'evidenziatore giallo segna l'unica riga che richiede una decisione. */
+.alert { width: fit-content; padding: 0.1rem 0.6rem; border-radius: 0.5rem; background: var(--larice); font-size: 0.95rem; font-weight: 700; }
+.now { display: flex; align-items: center; gap: 0.5rem; }
+.now b { font-size: 1.15rem; }
+.icon { width: 2rem; height: 2rem; }
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.price b { font-size: 1.15rem; }
+.price a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--segnale); text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+.star { position: absolute; top: 1.1rem; right: 0; }
+.foot p { max-width: 44rem; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.75rem; }
+
+@media (max-width: 47.5rem) {
+  .card { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.9rem; }
+  .text { min-height: 13.5rem; }
+  .text h2 { font-size: 1.2rem; }
+}
+@media (max-width: 19.9rem) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .photo { height: 40vw; }
+  .star { top: 2rem; right: 0.75rem; }
+  .text h2 { padding-right: 0; }
+  .main { padding: 0.4rem 1.25rem; line-height: 1.2; }
+}

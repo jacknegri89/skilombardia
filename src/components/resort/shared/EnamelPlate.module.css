@@ -1,0 +1,27 @@
+.plate { position: relative; container-type: inline-size; aspect-ratio: 1; color: var(--smalto-testo); }
+.plate svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.plate[data-tone="lago"] { --smalto: var(--lago); --smalto-testo: var(--neve); }
+.plate[data-tone="inchiostro"] { --smalto: var(--inchiostro); --smalto-testo: var(--larice); }
+.plate[data-tone="larice"] { --smalto: var(--larice); --smalto-testo: var(--inchiostro); }
+.plate[data-tone="neve"] { --smalto: #fff; --smalto-testo: var(--inchiostro); }
+
+.body { fill: var(--smalto); stroke: var(--inchiostro); stroke-width: 3; }
+.rule { fill: none; stroke: var(--smalto-testo); stroke-width: 3.5; }
+
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  height: 100%;
+  padding-inline: 14%;
+  text-align: center;
+}
+.plate[data-shape="freccia"] .text { padding-bottom: 18%; }
+
+.value { font-size: 27cqw; font-stretch: 90%; letter-spacing: var(--lettere-medie); line-height: 0.95; white-space: nowrap; }
+.value[data-long="true"] { font-size: 20cqw; font-stretch: 80%; letter-spacing: var(--lettere-medie); }
+.label { font-size: max(0.8125rem, 8.5cqw); font-weight: 700; line-height: 1.1; }

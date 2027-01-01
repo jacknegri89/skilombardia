@@ -1,0 +1,16 @@
+/* :where azzera la specificità: chi usa il componente può sempre sovrascrivere, qualunque sia l'ordine dei fogli nella build. */
+:where(.icon) { --sole: #f3b33d; --luna: #e9dcae; --nuvola: #b9cbd4; --fiocco: #7fbede; --goccia: #2a8fbd; width: 3rem; height: 3rem; overflow: visible; }
+.rays { animation: spin 14s linear infinite; }
+.cloud { animation: drift 5s ease-in-out infinite alternate; }
+.flake { animation: snow 2.2s linear infinite; }
+.drop { animation: rain 0.9s linear infinite; }
+.bolt { animation: flash 2.6s steps(1) infinite; }
+.fog { animation: drift 3.4s ease-in-out infinite alternate; }
+@keyframes spin { to { rotate: 1turn; } }
+@keyframes drift { from { translate: -1.5px 0; } to { translate: 1.5px 0; } }
+@keyframes snow { from { translate: 0 -3px; opacity: 0; } 25% { opacity: 1; } to { translate: 2px 11px; opacity: 0; } }
+@keyframes rain { from { translate: 1px -4px; opacity: 0; } 30% { opacity: 1; } to { translate: -2px 7px; opacity: 0; } }
+@keyframes flash { 0%, 8% { opacity: 1; } 9%, 14% { opacity: 0.2; } 15%, 30% { opacity: 1; } 31% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .rays, .cloud, .flake, .drop, .bolt, .fog { animation: none; }
+}

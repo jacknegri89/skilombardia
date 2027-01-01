@@ -1,0 +1,16 @@
+name: Dato sbagliato
+description: Prezzo, apertura, webcam o altra informazione da correggere
+labels: [dati]
+body:
+  - type: input
+    id: comprensorio
+    attributes: { label: Comprensorio, placeholder: Madesimo }
+    validations: { required: true }
+  - type: textarea
+    id: dato
+    attributes: { label: Cosa c'è scritto e cosa dovrebbe esserci }
+    validations: { required: true }
+  - type: input
+    id: fonte
+    attributes: { label: Pagina che lo conferma, placeholder: "https://" }
+    validations: { required: true }

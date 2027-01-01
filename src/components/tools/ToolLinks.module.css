@@ -1,0 +1,7 @@
+.tools { padding: clamp(1.5rem, 4vw, 3rem) var(--gutter); background: var(--neve-ombra); color: var(--inchiostro); }
+.tools ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
+.tools a { display: grid; align-content: start; gap: 0.2rem; height: 100%; padding: 0.9rem 0 1.1rem; border-top: 3px solid var(--inchiostro); line-height: 1.35; transition: border-color 0.2s; }
+.tools b { font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; line-height: 1.1; letter-spacing: var(--lettere-normali); }
+.tools a:hover { border-color: var(--segnale); }
+.tools a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.tools a:focus-visible { outline-color: var(--inchiostro); }

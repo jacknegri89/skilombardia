@@ -1,0 +1,113 @@
+/* Servito da public/ perché l'indirizzo sia stabile e il layout possa precaricarlo: senza, i titoli condensati spostano la pagina. */
+@font-face {
+  font-family: 'Anybody Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  src: url("/fonts/anybody-latin-wdth-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  /* Anybody stringe anche gli spazi: più il carattere è stretto, più aria serve fra le lettere. Valori uguali in fit.ts. */
+  --lettere-strette: 0.02em; /* fino al 70% */
+  --lettere-medie: 0.01em; /* 80–95% */
+  --lettere-normali: -0.005em; /* 100–115% */
+  --lettere-larghe: -0.015em; /* da 125% */
+  --neve: #eef3f4;
+  --neve-ombra: #d6e1e5;
+  --inchiostro: #10262f;
+  --abete: #17404a;
+  --lago: #2a7391;
+  --segnale: #e8412c;
+  /* Per testo bianco sopra il rosso: contrasto 5,6:1. */
+  --segnale-scuro: #c22c19;
+  --larice: #f3b33d;
+  --font-display: "Anybody Variable", "Arial Black", sans-serif;
+  --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-script: "Molle", cursive;
+  --header-h: 4.5rem;
+  /* Barra di navigazione in basso, solo sul telefono. */
+  --tab-h: 0px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --radius: 1.25rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Livelli: canvas 0, contenuto 1, header 40, overlay 60, transizione 80, loader 90 */
+}
+
+@media (max-width: 47.5rem) {
+  :root { --header-h: min(3.5rem, 17.5vw); --tab-h: calc(min(3.75rem, 19vw) + env(safe-area-inset-bottom)); }
+}
+/* Sotto i 20rem ci si arriva solo ingrandendo il testo: il telefono più stretto a grandezza normale è 320px.
+   Punti di svolta in rem, così il testo grande porta da solo all'impaginato più stretto. */
+@media (max-width: 19.9rem) {
+  :root { --gutter: 5vw; }
+  body { hyphens: auto; overflow-wrap: break-word; }
+  :is(h1, h2, h3, .display, button) { hyphens: manual; }
+}
+/* Oltre questa misura le righe conterrebbero una parola sola: il testo si ferma dove la pagina si legge ancora. */
+@media (max-width: 12rem) { html { font-size: calc(100vw / 12); } }
+@media (max-height: 11rem) and (orientation: landscape) { html { font-size: calc(100svh / 11); } }
+/* Telefono coricato: le barre cedono altezza al contenuto. */
+@media (max-height: 32.5rem) and (orientation: landscape) {
+  :root { --header-h: min(3.25rem, 16.25svh); }
+}
+@media (max-height: 32.5rem) and (orientation: landscape) and (max-width: 47.5rem) {
+  :root { --tab-h: calc(min(3.1rem, 15.5svh) + env(safe-area-inset-bottom)); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Senza questo Android e iOS coprono di un velo azzurro ogni elemento toccato. */
+html { background: var(--inchiostro); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  margin: 0;
+  color: var(--inchiostro);
+  background: var(--neve);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; user-select: none; }
+/* Il tocco si vede comunque: l'elemento cede un poco sotto il dito. */
+:is(button, a, summary):active { opacity: 0.72; }
+:focus-visible { outline: 3px solid var(--larice); outline-offset: 3px; }
+::selection { background: var(--larice); color: var(--inchiostro); }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.88;
+  letter-spacing: var(--lettere-larghe);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Quote sul plastico 3D: il testo sta sopra il canvas, quindi lo stile non può essere un modulo. */
+.model-label { pointer-events: none; }
+.model-label span { display: block; padding: 0.15rem 0.6rem; border-radius: 1rem; background: var(--inchiostro); color: var(--neve); font-weight: 800; font-size: 0.9rem; white-space: nowrap; translate: -50% -110%; }
+.model-label span[data-sotto] { translate: -50% 25%; }

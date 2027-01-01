@@ -1,0 +1,3 @@
+.page { --p-raggio: 1rem; overflow-x: clip; background: var(--p-carta); color: var(--p-inchiostro); }
+/* La barra delle sezioni copre la cima: il titolo raggiunto da un collegamento deve restare visibile. */
+.page [id] { scroll-margin-top: calc(var(--header-h) - 1rem); }

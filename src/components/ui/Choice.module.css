@@ -1,0 +1,9 @@
+.choice { display: inline-block; max-width: 100%; }
+.choice select { max-width: 100%; min-height: 2.75rem; padding: 0 0.15em; border: 0; border-bottom: 0.1em solid var(--segnale); border-radius: 0; background: none; color: inherit; font: inherit; font-weight: 900; letter-spacing: inherit; cursor: pointer; field-sizing: content; appearance: none; transition: background 0.25s; }
+.choice select:hover { background: rgb(255 255 255 / 0.45); }
+.choice option { font-family: var(--font-body); font-size: 1.1rem; font-weight: 500; letter-spacing: 0; color: var(--inchiostro); background: #fff; }
+.choice select:focus-visible { outline-color: var(--inchiostro); }
+
+@media (max-width: 47.5rem) {
+  .choice select { min-height: 2.2rem; }
+}

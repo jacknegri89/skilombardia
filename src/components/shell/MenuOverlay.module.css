@@ -1,0 +1,49 @@
+.panel { color: var(--neve); background: var(--abete); }
+
+.covers { position: sticky; top: 0; height: 0; }
+.cover { position: absolute; inset: 0 0 auto; height: 100dvh; animation: appear 0.6s linear both; }
+.cover img { object-fit: cover; }
+/* Tinta piatta: garantisce il contrasto dei nomi su qualunque foto. */
+.cover::after { content: ""; position: absolute; inset: 0; background: rgb(16 38 47 / 0.66); }
+
+@keyframes appear { from { opacity: 0; } }
+
+.content { position: relative; padding: calc(var(--header-h) + 1rem) var(--gutter) var(--gutter); }
+
+.main { display: grid; }
+
+.mainLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 0.16em;
+  font-size: clamp(min(1.65rem, 10.7vw), 7.2vw, 6.75rem);
+  border-bottom: 2px solid rgb(238 243 244 / 0.35);
+  transition: color 0.2s;
+}
+
+.name { display: block; font-stretch: 112%; letter-spacing: var(--lettere-normali); line-height: 0.95; white-space: nowrap; }
+.nameInner { display: block; transition: transform 0.5s var(--ease); }
+.meta { flex: none; font-size: 1.0625rem; font-weight: 600; text-align: right; }
+.mainLink:hover, .mainLink:focus-visible { color: var(--larice); }
+.mainLink:hover .nameInner, .mainLink:focus-visible .nameInner { transform: translateX(0.18em); }
+
+.heading { margin: clamp(3rem, 8vh, 6rem) 0 1.5rem; font-size: clamp(min(1.75rem, 11.4vw), 3.2vw, 3rem); }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem var(--gutter); }
+.province { padding-bottom: 0.5rem; font-size: 1.0625rem; font-weight: 700; color: var(--larice); border-bottom: 2px solid var(--larice); }
+.detour { display: flex; align-items: center; min-height: 2.75rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.25; }
+.detour:hover { color: var(--larice); text-decoration: underline; text-underline-offset: 0.25em; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2.5rem, 6vh, 5rem); }
+.foot a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (max-width: 48rem) {
+  .mainLink { display: block; padding-block: 0.4em; }
+  .meta { display: block; margin-top: 0.25rem; font-size: 1rem; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { animation: none; }
+  .nameInner { transition: none; }
+}

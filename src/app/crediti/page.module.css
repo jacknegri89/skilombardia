@@ -1,0 +1,28 @@
+.page { padding: calc(var(--header-h) + clamp(2rem, 6vw, 5rem)) var(--gutter) clamp(4rem, 8vw, 8rem); }
+.title { font-size: clamp(min(2.4rem, 12vw), 10.4vw, 12rem); line-height: 0.82; }
+.notice { max-width: 46rem; margin-top: 2rem; padding: 1.5rem 1.75rem; font-size: 1.25rem; font-weight: 600; line-height: 1.45; background: var(--larice); border: 3px solid var(--inchiostro); }
+.heading { margin-top: clamp(3rem, 7vw, 6rem); font-size: clamp(min(1.75rem, 11.4vw), 4vw, 3.75rem); }
+
+.sources { margin-top: 1.5rem; border-top: 2px solid var(--inchiostro); }
+.source { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 0.25rem 2rem; align-items: baseline; padding-block: 1rem; border-bottom: 2px solid var(--inchiostro); }
+.source dt { font-weight: 700; }
+.source dd { max-width: 44rem; }
+
+.page a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.page a:hover { background: var(--larice); }
+.page a:focus-visible { outline-color: var(--segnale); }
+.note { max-width: 44rem; margin-top: 1rem; }
+
+.photos { columns: 22rem; column-gap: var(--gutter); margin-top: 1.5rem; }
+.resort { margin-bottom: 1.75rem; break-inside: avoid; }
+.resort h3 { padding-bottom: 0.35rem; font-size: 1.125rem; border-bottom: 2px solid var(--inchiostro); }
+.photo { padding-block: 0.6rem; font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+@media (max-width: 44rem) {
+  .source { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 19.9rem) {
+  .notice { padding: 1rem; }
+  .photos { columns: auto; }
+  .heading { font-size: 9vw; }
+}

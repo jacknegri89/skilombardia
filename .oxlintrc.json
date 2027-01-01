@@ -1,0 +1,12 @@
+{
+  "plugins": ["typescript", "react", "nextjs", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "rules": { "no-ternary": "error", "no-unused-vars": "error" },
+  "overrides": [
+    {
+      // In React Three Fiber il ciclo di rendering modifica uniform, camera e rig senza passare da React.
+      "files": ["src/experience/**"],
+      "rules": { "react/immutability": "off" }
+    }
+  ]
+}

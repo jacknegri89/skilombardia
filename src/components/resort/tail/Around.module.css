@@ -1,0 +1,57 @@
+.section { padding: clamp(4rem, 9vw, 8rem) var(--gutter); background: var(--p-carta); color: var(--p-inchiostro); }
+.heading { font-size: clamp(min(2.5rem, 12.5vw), 7vw, 6.5rem); }
+.list { display: grid; gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 4rem); }
+.stop { display: grid; align-content: start; gap: 1rem; }
+.media { position: relative; aspect-ratio: 4 / 3; overflow: clip; border-radius: var(--p-raggio, 1rem); background: var(--p-tinta); }
+.media img { object-fit: cover; transition: scale 0.9s var(--ease); }
+.stop:hover img { scale: 1.06; }
+.stop:focus-visible { outline-color: var(--p-inchiostro); }
+.text { container-type: inline-size; display: grid; gap: 0.1rem; line-height: 1.4; }
+.text strong { font-family: var(--font-display); font-weight: 900; font-size: min(clamp(min(1.6rem, 10.4vw), 2.6vw, 2.5rem), calc(104cqi / var(--parola))); line-height: 1.05; letter-spacing: var(--lettere-normali); }
+.stop:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+
+@media (min-width: 48rem) { .list { grid-template-columns: repeat(3, 1fr); } }
+
+/* Giornale: notizie brevi separate da filetti, foto in bianco e nero. */
+:global([data-layout="giornale"]) .section { padding-block: 3rem 5rem; }
+:global([data-layout="giornale"]) .heading { padding-top: 1.25rem; border-top: 6px double currentcolor; font-size: clamp(min(2.4rem, 12vw), 5vw, 5rem); font-weight: 800; font-stretch: 62%; letter-spacing: var(--lettere-strette); text-transform: none; }
+:global([data-layout="giornale"]) .media { aspect-ratio: 16 / 9; border-radius: 0; }
+:global([data-layout="giornale"]) .media img { filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
+:global([data-layout="giornale"]) .media { background: none; }
+
+/* Topografia: elenco di quote, una riga per cima. */
+:global([data-layout="topografia"]) .list { display: block; border-top: 1px solid var(--p-linea); }
+:global([data-layout="topografia"]) .stop { grid-template-columns: clamp(4.5rem, 22vw, 7rem) minmax(0, 1fr); align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--p-linea); }
+:global([data-layout="topografia"]) .media { aspect-ratio: 1; border-radius: 50%; }
+:global([data-layout="topografia"]) .heading { font-size: clamp(min(2rem, 13vw), 4.5vw, 4rem); font-stretch: 90%; letter-spacing: var(--lettere-medie); }
+
+/* Gara: griglia di partenza su fondo scuro. */
+:global([data-layout="gara"]) .section { background: var(--p-inchiostro); color: var(--p-carta); }
+:global([data-layout="gara"]) .media { border-radius: 0; aspect-ratio: 16 / 10; }
+:global([data-layout="gara"]) .stop { padding-top: 1rem; border-top: 6px solid var(--p-accento); }
+
+/* Poster: tre fogli stampati in tinta. */
+:global([data-layout="poster"]) .stop { gap: 0; height: 100%; background: var(--p-tinta); color: var(--p-su-tinta); }
+:global([data-layout="poster"]) .media { aspect-ratio: 1; border-radius: 0; }
+:global([data-layout="poster"]) .media img { filter: grayscale(1) contrast(1.2); mix-blend-mode: luminosity; }
+:global([data-layout="poster"]) .text { padding: 1.5rem; }
+
+/* Cartolina: foto col bordo bianco, appoggiate storte. */
+:global([data-layout="cartolina"]) .section { background: var(--p-tinta); color: var(--p-su-tinta); }
+:global([data-layout="cartolina"]) .stop { padding: 0.9rem 0.9rem 1.25rem; background: #fff; color: var(--p-inchiostro); rotate: -1.6deg; transition: rotate 0.5s var(--ease); }
+:global([data-layout="cartolina"]) li:nth-child(2) .stop { rotate: 1.2deg; translate: 0 1.5rem; }
+:global([data-layout="cartolina"]) .stop:hover { rotate: 0deg; }
+:global([data-layout="cartolina"]) .media { border-radius: 0; }
+
+@media (max-width: 47.5rem) {
+  .section { padding-block: 3rem; }
+  :global([data-layout]:not([data-layout="topografia"])) .list { grid-auto-flow: column; grid-auto-columns: min(66vw, 18rem); gap: 1rem; margin: 1.25rem calc(-1 * var(--gutter)) 0; padding: 0.5rem var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+  .list > li { scroll-snap-align: start; }
+  :global([data-layout="cartolina"]) li:nth-child(2) .stop { translate: 0; }
+}
+
+@media (max-width: 19.9rem) {
+  :global([data-layout="topografia"]) .stop { grid-template-columns: 18vw minmax(0, 1fr); }
+  :global([data-layout="poster"]) .text { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .media img, .stop { transition: none; } }

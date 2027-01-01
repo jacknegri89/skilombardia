@@ -1,0 +1,65 @@
+.race { --p-raggio: 0; background: var(--p-inchiostro); color: var(--p-carta); }
+.night { --cielo-alto: var(--p-inchiostro); --cielo-basso: color-mix(in oklab, var(--p-tinta) 60%, var(--p-inchiostro)); }
+
+.start { display: grid; gap: 1.25rem; justify-items: start; }
+.bib { display: grid; justify-items: center; padding: 0.6rem 1.5rem 0.75rem; border-top: 0.75rem solid var(--p-accento); background: #fff; color: #0b0c10; font-weight: 700; line-height: 1.1; }
+.bib b { font-size: clamp(min(3rem, 15vw), 7vw, 6rem); }
+.name { font-size: min(calc(118vw / var(--lettere)), 22rem, 40svh); font-stretch: 100%; letter-spacing: var(--lettere-normali); line-height: 0.82; transform: skewX(-9deg); transform-origin: left bottom; }
+.line { font-size: 1.15rem; }
+.manifesto { font-size: min(clamp(min(2.6rem, 13vw), 6.4vw, 6.5rem), calc((97vw - 2 * var(--gutter)) / var(--parola))); transform: skewX(-9deg); }
+.board { width: 100%; border-collapse: collapse; background: var(--p-inchiostro); font-size: 1.1rem; }
+.board caption { padding: 0.9rem 1.25rem; background: var(--p-accento); color: var(--p-su-accento); font-size: 1.8rem; text-align: left; }
+.board :is(th, td) { padding: 0.75rem 1.25rem; border-bottom: 1px solid color-mix(in oklab, var(--p-carta) 22%, transparent); text-align: right; font-variant-numeric: tabular-nums; }
+.board :is(th, td):first-child { text-align: left; }
+.board thead th { font-size: 0.95rem; font-weight: 600; }
+.board tbody tr:last-child { background: var(--p-carta); color: var(--p-inchiostro); font-weight: 800; }
+.note { padding: clamp(1.25rem, 2.4vw, 2.25rem); border-left: 0.75rem solid var(--p-accento); background: var(--p-inchiostro); font-size: 1.1rem; }
+.note h2 { margin-bottom: 0.75rem; font-family: var(--font-display); font-weight: 900; font-size: clamp(min(1.6rem, 10.4vw), 2.6vw, 2.4rem); line-height: 1; letter-spacing: var(--lettere-normali); }
+
+.stats { display: grid; gap: 0 clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
+.stats > p:not(.caveat) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 0.75rem 0; border-top: 2px solid color-mix(in oklab, var(--p-carta) 25%, transparent); font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+.stats b { font-size: clamp(min(4rem, 20vw), 13vw, 13rem); color: var(--p-accento); font-variant-numeric: tabular-nums; }
+.stats small { font-size: 0.4em; }
+.caveat { margin-top: 1.5rem; max-width: 60ch; font-size: 0.95rem; }
+
+.heading { font-size: min(clamp(min(2.8rem, 14vw), 8.5vw, 8.5rem), 10.8vw); transform: skewX(-9deg); transform-origin: left; }
+.snow { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: var(--p-carta); color: var(--p-inchiostro); }
+.snowGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+
+.strip { overflow: clip; padding: 1.25rem 0; background: var(--p-accento); color: var(--p-su-accento); }
+.strip p { width: max-content; font-size: clamp(min(3rem, 15vw), 8vw, 8rem); white-space: pre; transform: skewX(-9deg); text-wrap: nowrap; }
+
+.stories { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
+.photo { width: 100%; height: auto; object-fit: cover; filter: grayscale(1) contrast(1.2); }
+.second { padding-bottom: 2rem; font-size: 1.15rem; }
+.story { padding: 1.75rem 0; border-top: 2px solid color-mix(in oklab, var(--p-carta) 25%, transparent); transition: border-color 0.3s; }
+.story:hover { border-color: var(--p-accento); }
+.story h3 { margin-bottom: 0.75rem; font-size: clamp(min(1.6rem, 10.4vw), 2.9vw, 2.9rem); font-stretch: 105%; letter-spacing: var(--lettere-normali); line-height: 0.98; }
+.story p { max-width: 60ch; }
+
+.pass { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: var(--p-carta); color: var(--p-inchiostro); }
+/* «Skipass» è larga 5,8 em: così resta nella colonna anche accanto al prezzo. */
+.pass > div:first-child { container-type: inline-size; }
+.pass .heading { font-size: min(clamp(min(2.8rem, 14vw), 8.5vw, 8.5rem), 16.8cqi); }
+.slopes { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.slopes li { font-size: 1.1rem; }
+.slopes li::after { content: ""; display: block; width: calc(var(--quota) * 100%); min-width: 0.75rem; height: 1.75rem; margin-top: 0.35rem; background: #2f7fc1; transform: skewX(-22deg); transform-origin: left bottom; }
+.slopes li[data-level="medium"]::after { background: #d63a26; }
+.slopes li[data-level="hard"]::after { background: #15181c; }
+
+@media (min-width: 64rem) {
+  .snowGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .stories { grid-template-columns: 1fr 1fr; align-items: start; }
+  .photo { position: sticky; top: calc(var(--header-h) + 1.5rem); height: calc(100svh - var(--header-h) - 3rem); }
+  .pass { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+@media (max-width: 19.9rem) {
+  .board, .board tbody { display: block; }
+  .board caption { display: block; }
+  .board caption { font-size: min(1.8rem, 9vw); }
+  .board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .board tr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.5rem 1rem; border-bottom: 1px solid color-mix(in oklab, var(--p-carta) 22%, transparent); }
+  .board :is(th, td) { padding: 0; border: 0; }
+  .board :is(th, td):first-child { flex-basis: 100%; }
+}
+@media (max-height: 32.5rem) and (orientation: landscape) { .bib { padding-block: 0.3rem; } .bib b { font-size: min(3rem, 11svh); } }

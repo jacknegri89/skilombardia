@@ -1,0 +1,502 @@
+{
+  "piani-di-bobbio": [
+    {
+      "src": "/photos/piani-di-bobbio-1.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Piste innevate ai Piani di Bobbio, con un rifugio fra gli abeti e le rocce dei Campelli sullo sfondo",
+      "author": "MatthewGhera",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piani_di_bobbio_piste.jpg"
+    },
+    {
+      "src": "/photos/piani-di-bobbio-2.webp",
+      "width": 1920,
+      "height": 1275,
+      "alt": "Le pareti dello Zuccone Campelli sopra i pendii innevati dei Piani di Bobbio",
+      "author": "MatthewGhera",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zuccone_Campelli.jpg"
+    }
+  ],
+  "foppolo-carona": [
+    {
+      "src": "/photos/foppolo-carona-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Foppolo d'inverno visto dall'alto, con le case sparse nella valle coperta di neve",
+      "author": "Gabriele Bellotti",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foppolo_winter.JPG"
+    }
+  ],
+  "madesimo": [
+    {
+      "src": "/photos/madesimo-1.webp",
+      "width": 1920,
+      "height": 1437,
+      "alt": "Il Pizzo Groppera e il Canalone di Madesimo coperti di neve sotto un cielo sereno",
+      "author": "Pier B.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Groppera_e_Canalone_di_Madesimo_-_panoramio.jpg"
+    },
+    {
+      "src": "/photos/madesimo-2.webp",
+      "width": 1920,
+      "height": 1386,
+      "alt": "I versanti innevati del Groppera visti da Madesimo, dietro un cumulo di neve e arbusti spogli",
+      "author": "Sandra Grampa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Groppera_da_Madesimo_02.jpg"
+    }
+  ],
+  "valmalenco": [
+    {
+      "src": "/photos/valmalenco-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Seggiovia e pista innevata a Cima Motta, in Valmalenco",
+      "author": "Zbigniew Rutkowski",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valmalenco_-_Cima_Motta_-_panoramio.jpg"
+    },
+    {
+      "src": "/photos/valmalenco-2.webp",
+      "width": 1920,
+      "height": 1240,
+      "alt": "Il lago Palù fra i boschi di conifere, con le montagne della Valmalenco sullo sfondo",
+      "author": "MatthewGhera",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_lago_pal%C3%B9.jpg"
+    }
+  ],
+  "livigno": [
+    {
+      "src": "/photos/livigno-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "La piana di Livigno coperta di neve, con il paese in fondo fra due versanti",
+      "author": "Mira Bozhko miroslava",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alpine_village_landscape_(Unsplash).jpg"
+    },
+    {
+      "src": "/photos/livigno-2.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "I salti dello snowpark del Carosello 3000, a Livigno, davanti a una cresta innevata",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snow_park_Carosello_3000_-_panoramio.jpg"
+    }
+  ],
+  "bormio": [
+    {
+      "src": "/photos/bormio-1.webp",
+      "width": 1920,
+      "height": 1123,
+      "alt": "La conca di Bormio e il Monte Vallecetta, con le piste innevate che scendono fra i boschi",
+      "author": "Maurizio Moro5153",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bormio_da_lontano.jpg"
+    },
+    {
+      "src": "/photos/bormio-2.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Il traguardo della pista Stelvio a Bormio con le tribune piene, il 7 febbraio 2026",
+      "author": "Dispe",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bormio_Stelvio_Ski_Centre_-_Stelvio_(ski_course)_-_Discesa_ibera_di_Milano_Cortina_2026_-_7_febbraio_2026.jpg"
+    }
+  ],
+  "santa-caterina": [
+    {
+      "src": "/photos/santa-caterina-1.webp",
+      "width": 1920,
+      "height": 1079,
+      "alt": "Una cabina arriva alla stazione sulla Cresta Sobretta, sopra Santa Caterina Valfurva innevata",
+      "author": "GeXeS",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cresta_Sobretta_with_a_cablecar.jpg"
+    },
+    {
+      "src": "/photos/santa-caterina-2.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Il centro di Santa Caterina Valfurva di sera, con i tetti coperti di neve e le finestre accese",
+      "author": "Andrij Bulba",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Caterina_Valfurva.jpg"
+    }
+  ],
+  "ponte-di-legno-tonale": [
+    {
+      "src": "/photos/ponte-di-legno-tonale-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Il ghiacciaio Presena coperto di neve sotto una cresta di roccia",
+      "author": "Francesco Zanardini",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghiacciao_Presena_1_-_panoramio.jpg"
+    },
+    {
+      "src": "/photos/ponte-di-legno-tonale-2.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "L'arrivo di una seggiovia sopra Ponte di Legno, con le montagne innevate oltre la valle",
+      "author": "Jaroslav Jelínek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_di_Legno_sjezdovka.jpg"
+    }
+  ],
+  "aprica": [
+    {
+      "src": "/photos/aprica-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Aprica vista dall'alto, con le piste che scendono fra i boschi fino al paese",
+      "author": "Noperation",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprica_e_le_sue_piste_da_sci.jpg"
+    }
+  ],
+  "colere": [
+    {
+      "src": "/photos/colere-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Il Rifugio Albani ai piedi della parete nord della Presolana, senza neve",
+      "author": "Annamondi18",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_parete_nord_della_Presolana_e_il_Rifugio_Albani_(2).jpg"
+    },
+    {
+      "src": "/photos/colere-2.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Vecchi vagoncini arrugginiti davanti a un edificio della miniera di Polzone, a Colere",
+      "author": "Ago76",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colere_miniera_Polzone.JPG"
+    }
+  ],
+  "monte-pora": [
+    {
+      "src": "/photos/monte-pora-1.webp",
+      "width": 1920,
+      "height": 963,
+      "alt": "La cima arrotondata del Monte Pora imbiancata di neve, sopra il bosco in ombra",
+      "author": "Ago76",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monte_Pora_01.JPG"
+    }
+  ],
+  "montecampione": [
+    {
+      "src": "/photos/montecampione-1.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Le case di Montecampione fra i boschi innevati, viste da lontano",
+      "author": "Paolo Grossi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montecampione.JPG"
+    }
+  ],
+  "cima-piazzi": [
+    {
+      "src": "/photos/cima-piazzi-1.webp",
+      "width": 1920,
+      "height": 1275,
+      "alt": "Il paese di Isolaccia, in Valdidentro, visto dall'alto fra prati e boschi in estate",
+      "author": "Gior167",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isolaccia.jpg"
+    }
+  ],
+  "passo-stelvio": [
+    {
+      "src": "/photos/passo-stelvio-1.webp",
+      "width": 1900,
+      "height": 1069,
+      "alt": "Il versante roccioso del Passo dello Stelvio con chiazze di neve estiva e i ghiacciai fra le nuvole",
+      "author": "Steffs88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Passo_dello_Stelvio_-_Stilfser_Joch_(2).jpg"
+    }
+  ],
+  "lizzola": [
+    {
+      "src": "/photos/lizzola-1.webp",
+      "width": 1920,
+      "height": 1279,
+      "alt": "La cresta innevata del Monte Sasna, sopra Lizzola",
+      "author": "Francesco Zanardini",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monte_Sasna_-_panoramio.jpg"
+    }
+  ],
+  "borno": [
+    {
+      "src": "/photos/borno-1.webp",
+      "width": 1920,
+      "height": 1081,
+      "alt": "Il lago di Lova fra i boschi di abeti sopra Borno, in estate",
+      "author": "Desmodromico",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lago_di_lova_borno_06.jpg"
+    }
+  ],
+  "piazzatorre": [
+    {
+      "src": "/photos/piazzatorre-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Il Rifugio Gremei fra i prati estivi sopra Piazzatorre, con le Orobie sullo sfondo",
+      "author": "Gb89.2",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210825_Gremei.jpg"
+    }
+  ],
+  "teglio": [
+    {
+      "src": "/photos/teglio-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Il paese di Teglio ai piedi del colle boscoso con la torre, davanti alle montagne della Valtellina",
+      "author": "Maurizio Moro5153",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_di_giorno_Teglio.jpg"
+    }
+  ],
+  "bagolino": [
+    {
+      "src": "/photos/bagolino-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Neve e larici sulle montagne di Bagolino, con Crocedomini sullo sfondo",
+      "author": "Francesco Zanardini",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crocedomini_sullo_sfondo_-_panoramio.jpg"
+    }
+  ],
+  "maniva": [
+    {
+      "src": "/photos/maniva-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "La cima del Monte Maniva innevata, con i cannoni da neve allineati ai suoi piedi",
+      "author": "Sistoiv",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monte_Maniva.jpg"
+    }
+  ],
+  "pescegallo": [
+    {
+      "src": "/photos/pescegallo-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Gli impianti di Pescegallo fermi su un pendio innevato, in bianco e nero",
+      "author": "StefanoPorta67",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pescegallo.jpg"
+    }
+  ],
+  "spiazzi-di-gromo": [
+    {
+      "src": "/photos/spiazzi-di-gromo-1.webp",
+      "width": 1920,
+      "height": 1441,
+      "alt": "Gromo e la frazione di Spiazzi visti dall'alto, fra i versanti della Val Seriana",
+      "author": "Ago76",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gromo_e_frazioni.JPG"
+    }
+  ],
+  "san-simone": [
+    {
+      "src": "/photos/san-simone-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "La cresta innevata del Monte Pegherolo, sopra Valleve",
+      "author": "Orobicon, uploaded by Giorces",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montepegherolo1.jpg"
+    }
+  ],
+  "pian-del-poggio": [
+    {
+      "src": "/photos/pian-del-poggio-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Il Monte Chiappo con il rifugio in cima, sopra i boschi dell'Appennino",
+      "author": "Terensky",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rifugio_Monte_Chiappo_-_panoramio.jpg"
+    }
+  ],
+  "val-palot": [
+    {
+      "src": "/photos/val-palot-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Abeti carichi di neve in Val Palot, sopra Pisogne",
+      "author": "pacj",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nevicata_in_val_Palot_(Pisogne)_-_panoramio.jpg"
+    }
+  ],
+  "pian-delle-betulle": [
+    {
+      "src": "/photos/pian-delle-betulle-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Il pianoro innevato del Pian delle Betulle visto dall'alto",
+      "author": "Federicodella",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pian_delle_Betulle,_Margno.jpg"
+    }
+  ],
+  "monte-poieto": [
+    {
+      "src": "/photos/monte-poieto-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Le cabine rosse che salgono da Aviatico al Monte Poieto, in estate",
+      "author": "Ago76 & Andrea",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aviatico_bidovia_01.jpg"
+    }
+  ],
+  "presolana": [
+    {
+      "src": "/photos/presolana-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "La Malga Presolana nella neve, con le cime della Presolana sullo sfondo",
+      "author": "Ago76",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castione_Presolana_Malga_Presolana_02.JPG"
+    }
+  ],
+  "selvino": [
+    {
+      "src": "/photos/selvino-1.webp",
+      "width": 1920,
+      "height": 1440,
+      "alt": "Selvino visto dal pendio del Monte Purito, in estate",
+      "author": "Ysogo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selvino_-_visto_dalla_discesa_del_Monte_Purito_-_20220730_142920.jpg"
+    }
+  ],
+  "passo-forcora": [
+    {
+      "src": "/photos/passo-forcora-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "I versanti boscosi della Val Veddasca",
+      "author": "CristianNX",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Val_Veddasca_-_Panorama_(1).jpg"
+    }
+  ],
+  "schilpario": [
+    {
+      "src": "/photos/schilpario-1.webp",
+      "width": 1920,
+      "height": 1279,
+      "alt": "Tracce di sci sulla neve nell'alta Val di Scalve, vicino a Schilpario",
+      "author": "Francesco Zanardini",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Val_di_Scalve_-_fondovalle_-_panoramio.jpg"
+    }
+  ],
+  "lanzo-intelvi": [
+    {
+      "src": "/photos/lanzo-intelvi-1.webp",
+      "width": 1920,
+      "height": 1280,
+      "alt": "Il Lago di Lugano e la città visti dalla cima della Sighignola",
+      "author": "Uwelino",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_vom_Monte_Sighignola.jpg"
+    }
+  ],
+  "alpe-cainallo": [
+    {
+      "src": "/photos/alpe-cainallo-1.webp",
+      "width": 1920,
+      "height": 1285,
+      "alt": "Sciatori e skilift sulla pista del Cainallo, in una foto del febbraio 2009",
+      "author": "Manulela85",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Impianti_sciistici_di_Cainallo.JPG"
+    }
+  ],
+  "conca-dell-alben": [
+    {
+      "src": "/photos/conca-dell-alben-1.webp",
+      "width": 1920,
+      "height": 1268,
+      "alt": "Le pareti del Monte Alben sopra i prati e gli impianti della Conca dell'Alben, in estate",
+      "author": "MatthewGhera",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conca_Alben.jpg"
+    }
+  ],
+  "piani-di-artavaggio": [
+    {
+      "src": "/photos/piani-di-artavaggio-1.webp",
+      "width": 1920,
+      "height": 1078,
+      "alt": "Escursionisti sulla neve ai Piani di Artavaggio, con il Monte Sodadura sullo sfondo",
+      "author": "Mænsard vokser",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vista_su_Monte_Sodadura_e_Piani_di_Artavaggio_(Lecco,_Lombardia,_Italia)_1649_m.s.l.m._innevati,_con_escursionisti_-_2016-03-19.jpg"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": [
+    "fra1"
+  ],
+  "schedules": {
+    "avvisi-neve": {
+      "schedule": "0 7,18 * * *",
+      "timezone": "Europe/Rome",
+      "path": "/api/avvisi/controllo",
+      "requestMethod": "GET"
+    },
+    "ogni-giorno": {
+      "schedule": "30 10 * * *",
+      "timezone": "Europe/Rome",
+      "path": "/api/ogni-giorno",
+      "requestMethod": "GET"
+    }
+  }
+}

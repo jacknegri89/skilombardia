@@ -1,0 +1,79 @@
+.entrance { position: fixed; inset: 0; z-index: 40; overflow: clip; color: var(--inchiostro); }
+.entrance[data-leaving="true"] { pointer-events: none; }
+
+/* La stessa inquadratura della scena 3D, che poi prende il suo posto. */
+.poster { position: absolute; inset: 0; transition: opacity 1s; }
+.poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.entrance[data-ready="true"] .poster { opacity: 0; }
+
+.bank { position: absolute; inset: auto 0 0; background: var(--neve); }
+.edge { position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: clamp(2.25rem, 5vw, 5rem); fill: var(--neve); }
+
+.content {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 20rem) minmax(20.5rem, auto);
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem clamp(1.75rem, 4vw, 4.5rem);
+  padding: 0.5rem var(--gutter) max(var(--gutter), env(safe-area-inset-bottom));
+}
+
+/* La cima spunta dal cumulo: la base del marchio sta nella neve, sulla stessa riga del nome. */
+.lockup { --size: clamp(0.8rem, 2.2vw - 0.9rem, 1.5rem); display: flex; align-items: flex-end; gap: calc(var(--size) * 0.7); margin-top: calc(var(--size) * -7.5); font-size: var(--size); }
+.mark { flex: none; width: 16em; overflow: visible; }
+.halo { fill: var(--neve); stroke: var(--neve); stroke-width: 5; stroke-linejoin: round; }
+.slope { fill: var(--segnale); }
+.shade { fill: var(--inchiostro); }
+.entrance[data-ready="true"] [data-untouched] { display: none; }
+
+.name { display: grid; padding-bottom: 0.75em; font-family: var(--font-display); font-weight: 900; line-height: 0.78; text-transform: uppercase; }
+.ski { font-size: 6.6em; font-stretch: 150%; letter-spacing: var(--lettere-larghe); color: var(--segnale); }
+.region { margin-top: 0.3em; font-size: 3.06em; font-stretch: 88%; letter-spacing: var(--lettere-medie); }
+
+.snowTitle { font-size: 1.125rem; font-weight: 800; line-height: 1.3; }
+.snowNote { min-height: 8.6rem; margin-top: 0.5rem; }
+.rows { margin-top: 0.35rem; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem; font-size: 1.0625rem; font-weight: 600; text-align: left; border-bottom: 2px solid color-mix(in srgb, var(--inchiostro) 18%, transparent); transition: border-color 0.2s; }
+.rows li:last-child .row { border-bottom-color: transparent; }
+.row strong { flex: none; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.row:hover:enabled { border-bottom-color: var(--segnale); }
+
+.actions { display: grid; gap: 0.75rem; }
+.open { position: relative; display: grid; place-items: center; min-height: 4rem; padding-inline: 1.5rem; overflow: clip; font-size: 1.25rem; font-weight: 800; color: var(--inchiostro); background: #dbe4e6; border-radius: 99rem; transition: background-color 0.2s; }
+.bar { position: absolute; inset: 0; background: var(--larice); transform: scaleX(0); transform-origin: left; }
+.label { position: relative; font-variant-numeric: tabular-nums; }
+.entrance[data-ready="true"] .bar { transform: none !important; }
+.open:hover:enabled .bar { background: #ffc552; }
+.list { justify-self: center; display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+@media (max-width: 67.5rem) {
+  .content { grid-template-columns: 1fr 1fr; }
+  .lockup { grid-column: 1 / -1; --size: clamp(0.8rem, 2.6vw, 1.5rem); }
+}
+
+@media (max-width: 47.5rem) {
+  .content { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .lockup { --size: min(2.6vw, 1.1rem); margin-top: calc(var(--size) * -5); }
+  .row { min-height: 2.75rem; }
+  .actions { gap: 0.5rem; }
+  .open { min-height: 3.5rem; }
+}
+
+/* Schermi bassi (telefono in orizzontale): resta solo ciò che serve a entrare. */
+@media (max-height: 32.5rem) and (min-width: 20rem) {
+  .lockup { --size: min(1.75vw, 0.8rem); grid-column: auto; margin-top: -2rem; }
+  .content { grid-template-columns: auto minmax(0, 24rem); gap: 1.5rem; }
+  .open { min-height: 3.25rem; padding-inline: 0.75rem; font-size: min(1.1rem, 2.8vw); white-space: nowrap; }
+  .snow { display: none; }
+}
+
+/* Testo molto ingrandito: la schermata non scorre, quindi restano marchio e pulsanti. */
+@media (max-width: 19.9rem) {
+  .open { font-size: min(1.25rem, 7.5vw); }
+  .list { font-size: min(1rem, 6vw); }
+}
+@media (max-width: 19.9rem) and (max-height: 34rem) { .snow { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .poster { transition: none; }
+}

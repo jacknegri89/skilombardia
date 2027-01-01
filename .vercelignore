@@ -1,0 +1,10 @@
+.env*
+.cache
+.claude
+.next
+node_modules
+scripts
+tests
+*.tsbuildinfo
+docs
+.github

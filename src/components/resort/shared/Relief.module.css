@@ -1,0 +1,10 @@
+.sprite { position: absolute; width: 0; height: 0; }
+
+:where(.contours) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+:where(.ridges) { width: 100%; }
+/* Tinte piatte: più vicino, più chiaro. Una sezione può sostituirle con --r0 ... --r3. */
+.ridge { fill: var(--r3, var(--neve)); }
+.ridge[data-layer="0"] { fill: var(--r0, color-mix(in oklab, var(--campo) 80%, var(--inchiostro))); }
+.ridge[data-layer="1"] { fill: var(--r1, color-mix(in oklab, var(--campo) 45%, var(--inchiostro))); }
+.ridge[data-layer="2"] { fill: var(--r2, color-mix(in oklab, var(--campo) 40%, var(--neve))); }

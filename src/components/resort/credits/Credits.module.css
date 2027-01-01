@@ -1,0 +1,8 @@
+.credits { padding: 2.5rem var(--gutter); background: var(--p-carta); color: var(--p-inchiostro); font-size: 0.9375rem; }
+.credits summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.credits summary:focus-visible, .credits a:focus-visible { outline-color: var(--p-inchiostro); }
+.columns { display: grid; gap: 1.5rem 3rem; padding-top: 1rem; overflow-wrap: anywhere; }
+.columns ul { display: grid; align-content: start; gap: 0.5rem; }
+.columns a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (min-width: 56rem) { .columns { grid-template-columns: 1fr 1fr; } }

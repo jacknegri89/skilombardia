@@ -1,0 +1,5 @@
+.install { margin-top: 1.5rem; }
+.install p { margin-top: 0.6rem; }
+.button { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0 1.6rem; border-radius: 3rem; background: var(--larice); color: var(--inchiostro); font-weight: 800; cursor: pointer; transition: background 0.3s; }
+.button:hover { background: var(--neve); }
+.button::-webkit-details-marker { display: none; }

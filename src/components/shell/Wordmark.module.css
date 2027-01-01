@@ -1,0 +1,11 @@
+.wordmark { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 1rem; }
+.mark { width: 3.1em; flex: none; }
+.slope { fill: var(--segnale); }
+
+/* Le due righe hanno la stessa larghezza: il marchio resta un blocco compatto. */
+.type { display: grid; font-family: var(--font-display); font-weight: 900; line-height: 0.8; text-transform: uppercase; }
+.ski { font-size: 2.05em; font-stretch: 150%; letter-spacing: var(--lettere-larghe); color: var(--segnale); }
+.region { margin-top: 0.32em; font-size: 0.95em; font-stretch: 88%; letter-spacing: var(--lettere-medie); }
+.onDark { color: var(--neve); }
+
+@media (max-width: 47.5rem) { .wordmark { font-size: min(0.86rem, 4.3vw, 4.3svh); } }

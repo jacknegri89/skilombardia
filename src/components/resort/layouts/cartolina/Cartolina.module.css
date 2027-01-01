@@ -1,0 +1,77 @@
+.table { --p-raggio: 0.35rem; background: var(--p-tinta); color: var(--p-su-tinta); }
+.title { font-family: var(--font-display); font-weight: 900; font-stretch: 100%; font-size: clamp(min(2.2rem, 11vw), 5vw, 4.8rem); line-height: 0.98; letter-spacing: var(--lettere-normali); text-wrap: balance; }
+
+.hero { display: grid; align-content: center; justify-items: center; gap: 1.5rem; min-height: 100svh; padding: calc(var(--header-h) + 2rem) var(--gutter) 2rem; }
+.greeting { position: relative; display: flex; flex-direction: column; justify-content: center; width: min(100%, 74rem, 118svh); aspect-ratio: 3 / 2; padding: clamp(1.25rem, 4vw, 4rem); border: clamp(0.6rem, 1.6vw, 1.5rem) solid #fff; background: var(--p-accento); color: var(--p-su-accento); rotate: -1.5deg; container-type: inline-size; }
+.contours { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28; }
+.hello { position: relative; font-size: clamp(min(2.2rem, 11vw), 9cqi, 6.5rem); line-height: 1; rotate: -5deg; transform-origin: left; }
+.name { position: relative; margin-top: 0.15em; font-family: var(--font-display); font-weight: 900; font-stretch: 100%; letter-spacing: var(--lettere-normali); font-size: calc(118cqi / var(--lettere)); line-height: 0.95; text-transform: uppercase; }
+.word { display: flex; }
+.letter { min-width: 0.24em; margin-right: 0.01em; white-space: pre; color: transparent; background-color: #fff; background-size: 60cqi auto; background-clip: text; -webkit-background-clip: text; -webkit-text-stroke: 0.035em #fff; paint-order: stroke fill; }
+.name { font-size: min(calc(142cqi / var(--lettere)), calc(42cqi / var(--righe))); }
+.where { position: relative; margin-top: 0.5rem; font-weight: 700; font-size: clamp(1rem, 2.4cqi, 1.6rem); }
+.stamp { position: absolute; top: 6%; right: 4%; display: grid; align-content: end; width: clamp(4.5rem, 14cqi, 9rem); aspect-ratio: 4 / 5; overflow: clip; border: 4px solid #fff; outline: 3px dotted #fff; outline-offset: 0; background: var(--p-tinta); color: #fff; rotate: 4deg; }
+.stamp b { position: absolute; top: 0.4rem; left: 0.5rem; color: var(--p-su-tinta); font-size: clamp(0.85rem, 1.8cqi, 1.1rem); line-height: 1.1; }
+.stampRidges { height: 70%; --r3: #fff; --r2: var(--p-accento); --r1: var(--p-inchiostro); }
+.postmark { position: absolute; top: 9%; right: 17%; display: grid; place-items: center; width: clamp(5rem, 15cqi, 9.5rem); aspect-ratio: 1; padding: 0.75rem; border: 3px double var(--p-inchiostro); border-radius: 50%; color: var(--p-inchiostro); font-weight: 800; font-size: clamp(0.8rem, 1.7cqi, 1.05rem); line-height: 1.15; text-align: center; rotate: -14deg; }
+.line { padding: 0.35rem 1.5rem; border-radius: 3rem; background: #fff; color: var(--p-inchiostro); }
+
+.globe { display: grid; align-items: center; background: var(--p-carta); color: var(--p-inchiostro); }
+.model { height: calc(100svh - var(--header-h)); max-height: 56rem; }
+.about { display: grid; gap: 1.25rem; padding: clamp(2rem, 5vw, 5rem) var(--gutter); font-size: 1.1rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.facts li { padding: 0.4rem 1.1rem; border-radius: 3rem; background: var(--p-tinta); color: var(--p-su-tinta); }
+
+.desk { display: grid; gap: clamp(1.5rem, 4vw, 3rem); justify-items: center; padding: clamp(4rem, 8vw, 7rem) var(--gutter); overflow: clip; }
+.card { display: grid; gap: 1.5rem; width: min(100%, 52rem); padding: clamp(1.5rem, 3vw, 2.5rem); background: #fff; color: var(--p-inchiostro); rotate: -2.2deg; }
+.card:nth-child(even) { rotate: 1.8deg; margin-left: auto; }
+.card:nth-child(odd) { margin-right: auto; }
+.card h2 { margin-bottom: 0.75rem; font-family: var(--font-display); font-weight: 900; font-size: clamp(min(1.6rem, 10.4vw), 2.6vw, 2.5rem); line-height: 1; letter-spacing: var(--lettere-normali); text-wrap: balance; }
+.address { position: relative; display: none; align-content: end; gap: 0.65rem; padding-left: 1.75rem; border-left: 2px solid var(--p-linea); }
+.address > span:not(.miniStamp) { padding-bottom: 0.2rem; border-bottom: 1px solid var(--p-linea); font-size: 1.05rem; }
+.address > .miniStamp + span { font-size: 1.7rem; line-height: 1.3; color: var(--p-accento); }
+.miniStamp { position: relative; justify-self: end; display: flex; align-items: flex-end; width: 5rem; aspect-ratio: 4 / 5; padding: 0.3rem; margin-bottom: 1rem; border: 2px dashed var(--p-linea); background: var(--p-tinta); --r3: #fff; --r2: var(--p-accento); --r1: var(--p-inchiostro); }
+.miniStamp svg { height: 70%; }
+.print { width: min(100%, 44rem); padding: 1rem 1rem 0.5rem; background: #fff; color: var(--p-inchiostro); rotate: 2.6deg; }
+.print img { width: 100%; height: auto; }
+.print figcaption { padding: 0.75rem 0.25rem; font-size: clamp(min(1.4rem, 9.1vw), 2.4vw, 2.1rem); line-height: 1.2; }
+
+.snow { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: var(--p-carta); color: var(--p-inchiostro); }
+.snowGrid { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.pass { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 7rem); padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: color-mix(in oklab, var(--p-tinta) 32%, var(--p-carta)); color: var(--p-inchiostro); }
+
+@media (min-width: 48rem) {
+  .card { grid-template-columns: 1.5fr 1fr; }
+  .address { display: grid; }
+}
+@media (min-width: 64rem) {
+  .globe { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .about { padding-left: 1rem; }
+  .snowGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .pass { grid-template-columns: 1fr 2fr; }
+}
+@media (max-width: 40rem) {
+  .greeting { aspect-ratio: 4 / 5; }
+}
+
+/* Sul telefono timbro e francobollo si coprirebbero: il timbro va a sinistra. */
+@media (max-width: 40rem) { .postmark { top: 3%; right: 32%; } }
+@container (max-width: 34rem) { .postmark { top: 3%; right: 32%; } }
+/* Telefono coricato: la cartolina è bassa, il nome scende sotto il timbro. */
+@media (max-height: 32.5rem) and (orientation: landscape) {
+  .greeting { justify-content: flex-end; }
+  .hello { font-size: min(clamp(2.2rem, 9cqi, 6.5rem), 10.5svh); }
+  .postmark { width: min(5rem, 21svh); padding: 0.4rem; font-size: min(0.8rem, 3.4svh); }
+}
+
+@media (max-width: 47.5rem) {
+  .model { height: 62svh; }
+}
+@media (max-width: 19.9rem) {
+  .greeting { aspect-ratio: auto; min-height: 118vw; justify-content: flex-end; }
+  .stamp { width: 21vw; }
+  .stamp b { top: 1vw; left: 1.5vw; font-size: 4vw; }
+  .postmark { width: 23vw; padding: 1vw; font-size: 3.6vw; }
+  .card, .print { rotate: none; }
+  .line { padding-inline: 1rem; border-radius: 1.5rem; line-height: 1.3; }
+}

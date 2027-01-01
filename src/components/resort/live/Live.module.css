@@ -1,0 +1,71 @@
+/* :where azzera la specificità: chi usa il componente può sempre sovrascrivere, qualunque sia l'ordine dei fogli nella build. */
+.waiting { font-weight: 600; }
+
+/* Adesso */
+:where(.now) { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); color: var(--p-inchiostro); }
+.sky { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
+.icon { flex: none; width: clamp(6rem, 11vw, 10rem); height: clamp(6rem, 11vw, 10rem); }
+.sky strong { display: block; font-size: clamp(min(3.5rem, 17.5vw), 8vw, 7rem); }
+.sky span { display: block; margin-top: 0.5rem; font-weight: 600; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.35; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.25rem 2rem; }
+.figures > div { padding-top: 0.7rem; border-top: 2px solid var(--p-linea); }
+.figures dt { font-size: 0.95rem; line-height: 1.3; }
+.figures dd { font-family: var(--font-display); font-weight: 900; font-size: clamp(min(1.7rem, 11vw), 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: var(--lettere-normali); }
+.figures small { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+
+:where(.nowLine) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; min-height: 2.75rem; font-size: 1.05rem; line-height: 1.3; }
+.lineIcon { width: 2.6rem; height: 2.6rem; }
+
+/* Sette giorni */
+:where(.forecast) { position: relative; display: grid; grid-template-columns: repeat(7, minmax(5.5rem, 1fr)); overflow-x: auto; color: var(--p-inchiostro); }
+.forecast > p { grid-column: 1 / -1; }
+.forecast li { display: grid; justify-items: center; gap: 0.5rem; padding: 0.75rem 0.35rem; text-align: center; border-left: 1px solid var(--p-linea); }
+.forecast li:first-child { border-left: 0; }
+.day { font-weight: 700; white-space: nowrap; }
+.dayIcon { width: 3.25rem; height: 3.25rem; }
+.range { font-size: 0.98rem; white-space: nowrap; }
+.range b { font-size: 1.15rem; }
+.snowfall { display: flex; align-items: flex-end; width: 1.6rem; height: 4.5rem; border-radius: 0.4rem; background: var(--p-linea); overflow: clip; }
+.snowfall i { width: 100%; background: var(--p-accento); }
+.snowText { font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+
+/* Skipass */
+:where(.skipass) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; color: var(--p-inchiostro); }
+.mainPrice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
+.mainPrice strong { font-size: clamp(min(3.5rem, 17.5vw), 6.6vw, 8rem); white-space: nowrap; }
+.mainPrice span { max-width: 18rem; font-weight: 600; font-size: 1.1rem; line-height: 1.35; }
+.noPrice { font-family: var(--font-display); font-weight: 800; font-size: clamp(min(1.6rem, 10.4vw), 3vw, 2.6rem); line-height: 1.1; letter-spacing: var(--lettere-normali); text-wrap: balance; }
+.prices li { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--p-linea); line-height: 1.35; }
+.prices li:last-child { border-bottom: 1px solid var(--p-linea); }
+.prices b { white-space: nowrap; font-size: 1.15rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+.links .buy { min-height: 3.75rem; padding: 0 2rem; border-radius: 4rem; background: var(--p-accento); color: var(--p-su-accento); font-size: 1.15rem; text-decoration: none; transition: background 0.3s, color 0.3s; }
+.links .buy:hover { background: var(--p-inchiostro); color: var(--p-carta); }
+.links a:focus-visible, .cam a:focus-visible, .cam button:focus-visible { outline-color: var(--p-inchiostro); }
+.notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; max-width: 62ch; font-size: 0.95rem; overflow-wrap: anywhere; line-height: 1.5; }
+.notes a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Webcam */
+:where(.webcams) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: clamp(1rem, 2vw, 2rem); color: var(--p-inchiostro); }
+.view { position: relative; aspect-ratio: 16 / 9; overflow: clip; border-radius: var(--p-raggio, 1rem); background: var(--p-tinta); }
+.view img, .view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.view button, .view > a { position: absolute; inset: auto auto 0.85rem 0.85rem; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 3rem; background: var(--neve); color: var(--inchiostro); font-weight: 700; transition: background 0.3s; }
+.view button:hover, .view > a:hover { background: var(--larice); }
+.cam figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.4; }
+.cam figcaption > * { max-width: 100%; overflow-wrap: anywhere; }
+.cam figcaption a { display: inline-block; padding-block: 0.35rem; margin-block: -0.35rem; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Sul telefono le immagini si sfogliano di lato, una alla volta. */
+@media (max-width: 47.5rem) {
+  .webcams.webcams { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 22rem); gap: 0.9rem; min-width: 0; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+  .webcams > .cam { scroll-snap-align: start; }
+}
+@media (max-width: 19.9rem) {
+  .icon { width: 24vw; height: 24vw; }
+  .sky { gap: 4vw; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .prices li { flex-wrap: wrap; gap: 0 1rem; }
+  .links .buy { padding: 0.5rem 1.25rem; text-align: center; line-height: 1.2; }
+  .view button, .view > a { inset: auto 0.5rem 0.5rem; justify-content: center; padding: 0.25rem 0.75rem; line-height: 1.15; text-align: center; }
+}

@@ -1,0 +1,25 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); min-height: 90svh; padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem)) var(--gutter) clamp(2.5rem, 6vw, 5rem); background: var(--segnale-scuro); color: #fff; }
+.intro { display: grid; gap: 1.25rem; font-size: 1.2rem; line-height: 1.45; }
+.intro p { max-width: 34rem; }
+.title { font-size: clamp(min(2.8rem, 15vw), 8vw, 9rem); line-height: 0.84; }
+.intro .privacy { font-size: 1rem; }
+.sheet { min-height: 27rem; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--radius); background: var(--neve); color: var(--inchiostro); }
+.form label { display: grid; align-content: start; gap: 0.35rem; font-weight: 700; line-height: 1.3; }
+.form :is(input, select) { width: 100%; min-width: 0; min-height: 3.1rem; padding: 0.3rem 0.8rem; border: 2px solid var(--inchiostro); border-radius: 0.7rem; background: #fff; color: inherit; font: inherit; font-size: 1.05rem; font-weight: 500; }
+.form input::placeholder { color: #566c75; opacity: 1; }
+.form :is(input, select, button):focus-visible { outline-color: var(--lago); }
+.form .wide, .form button, .optional, .problem { grid-column: 1 / -1; }
+.optional { font-size: 0.98rem; }
+.problem { font-weight: 700; color: var(--segnale-scuro); }
+.problem:empty { display: none; }
+.form button { min-height: 3.4rem; padding: 0.4rem 1.6rem; border-radius: 3rem; background: var(--larice); font-size: 1.1rem; font-weight: 800; line-height: 1.2; transition: background 0.3s, color 0.3s; }
+.form button:hover { background: var(--inchiostro); color: var(--neve); }
+
+@media (max-width: 64rem) {
+  .page { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .form { max-width: 40rem; }
+}
+@media (max-width: 24rem) {
+  .form { grid-template-columns: minmax(0, 1fr); }
+}

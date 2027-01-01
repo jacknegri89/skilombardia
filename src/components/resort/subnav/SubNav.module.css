@@ -1,0 +1,87 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  height: var(--header-h);
+  overflow: clip;
+  color: var(--neve);
+  background: var(--inchiostro);
+  transform: translateY(-101%);
+  transition: transform 0.5s var(--ease), visibility 0s 0.5s;
+  visibility: hidden;
+}
+.nav[data-visible="true"] { transform: none; visibility: visible; transition: transform 0.5s var(--ease); }
+
+.place { display: flex; align-items: center; gap: 0.875rem; min-width: 0; padding-inline: var(--gutter) 1.5rem; }
+.thumb { flex: none; width: 3rem; height: 3rem; object-fit: cover; border-radius: 50%; border: 3px solid var(--larice); }
+.label { display: grid; min-width: 0; }
+.hint { font-size: 0.875rem; line-height: 1.2; }
+.name { overflow: clip; font-size: 1.25rem; font-stretch: 100%; letter-spacing: var(--lettere-normali); line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+
+.track { position: relative; flex: 1; display: none; }
+.map { display: none; }
+
+.line, .fill { position: absolute; left: 10%; right: 10%; top: calc(34% - 2px); height: 4px; border-radius: 2px; }
+.line { background: var(--abete); }
+.fill { background: var(--larice); transform: scaleX(0); transform-origin: left; }
+
+.nodes { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; height: 100%; }
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  padding-top: calc(var(--header-h) * 0.34 - 0.5rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.node:focus-visible { outline-offset: -4px; }
+.dot {
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--neve-ombra);
+  border-radius: 50%;
+  background: var(--inchiostro);
+  transition: transform 0.3s var(--ease);
+}
+.node[data-passed="true"] .dot { border-color: var(--larice); background: var(--larice); }
+.node[aria-current="location"] .dot { transform: scale(1.3); background: var(--segnale); }
+.node:hover .dot { transform: scale(1.3); }
+
+.bar { position: absolute; inset: auto 0 0; height: 4px; background: var(--larice); transform: scaleX(0); transform-origin: left; }
+
+/* Sotto i 47.5rem la mappa si apre dalla barra in basso. */
+@media (min-width: 47.51rem) {
+  .map {
+    display: grid;
+    place-items: center;
+    padding-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+    color: var(--inchiostro);
+    background: var(--larice);
+    font-weight: 700;
+  }
+  .map:hover { background: var(--neve); }
+  .map:focus-visible { outline-color: var(--inchiostro); outline-offset: -6px; }
+}
+@media (min-width: 60rem) {
+  .track { display: flex; }
+  .bar { display: none; }
+}
+
+.nav .star { align-self: center; width: min(2.75rem, calc(var(--header-h) * 0.82)); height: min(2.75rem, calc(var(--header-h) * 0.82)); margin-inline: auto 0.75rem; background: none; color: var(--neve); }
+
+/* Su telefono e tablet la barra è un indice che scorre: il nome della tappa è già in cima alla pagina. */
+@media (max-width: 59.99rem) {
+  .place, .line, .fill, .dot { display: none; }
+  .track { display: flex; min-width: 0; }
+  .nodes { grid-auto-columns: max-content; gap: 0.25rem; align-items: center; padding-inline: 0.75rem; font-size: min(0.9375rem, 4.7vw, 4.7svh); overflow-x: auto; scrollbar-width: none; }
+  .node { justify-content: center; height: min(2.75rem, calc(var(--header-h) * 0.82)); padding: 0 0.9em; border-radius: 2rem; font-size: inherit; font-weight: 700; white-space: nowrap; }
+  .node[aria-current="location"] { background: var(--larice); color: var(--inchiostro); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav, .nav[data-visible="true"], .dot { transition: none; }
+}

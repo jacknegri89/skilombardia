@@ -1,0 +1,85 @@
+.page { background: var(--neve); }
+.ask { padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3.5rem)) var(--gutter) clamp(2rem, 4vw, 3.5rem); background: var(--larice); }
+.title { font-size: min(11.4vw, 15rem); line-height: 0.82; white-space: nowrap; }
+.sentence { max-width: 80rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); font-family: var(--font-display); font-weight: 600; font-size: clamp(min(1.45rem, 9.4vw), 3vw, 2.7rem); line-height: 1.45; letter-spacing: var(--lettere-normali); }
+
+.wishes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; padding: 0; border: 0; }
+.wishes legend { padding: 0; margin-bottom: 0.65rem; font-weight: 700; font-size: 1.1rem; }
+.wishes button { min-height: 2.9rem; padding: 0 1.35rem; border: 2px solid var(--inchiostro); border-radius: 3rem; font-weight: 700; font-size: 1.05rem; transition: background 0.25s, color 0.25s; }
+.wishes button:hover { background: rgb(255 255 255 / 0.45); }
+.wishes button[aria-pressed="true"] { background: var(--inchiostro); color: var(--neve); }
+.wishes button:focus-visible { outline-color: var(--inchiostro); }
+.problem { margin-top: 1rem; font-weight: 700; }
+
+.results { min-height: 60svh; }
+.state { padding: 4rem var(--gutter); font-weight: 600; font-size: 1.25rem; }
+.state button { text-decoration: underline; font-weight: 700; }
+
+.winner { position: relative; display: flex; align-items: flex-end; min-height: min(86svh, 52rem); overflow: clip; background: var(--abete); color: #fff; }
+.cover { object-fit: cover; }
+.winner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(20deg, rgb(8 24 32 / 0.92) 12%, transparent 68%); }
+.winnerText { position: relative; z-index: 1; display: grid; gap: 1.1rem; width: 100%; padding: clamp(2rem, 5vw, 4rem) var(--gutter); }
+.winnerText h2 { font-size: min(11vw, 11rem, calc(98vw / var(--lunga))); }
+.score { display: flex; align-items: baseline; gap: 0.75rem; font-weight: 600; }
+.score b { padding: 0.12em 0.3em; background: var(--segnale-scuro); font-size: clamp(min(2.5rem, 12.5vw), 5vw, 4.5rem); }
+.winnerText ul { display: flex; flex-wrap: wrap; gap: 0.35rem 2rem; font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 600; }
+.winnerText ul li::before { content: "+ "; color: var(--larice); font-weight: 900; }
+.sky { display: flex; align-items: center; gap: 0.75rem; }
+.icon { width: 3.25rem; height: 3.25rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+.actions .buy { min-height: 3.5rem; padding: 0 1.75rem; border-radius: 4rem; background: var(--larice); color: var(--inchiostro); font-size: 1.1rem; text-decoration: none; transition: background 0.3s; }
+.actions .buy:hover { background: var(--neve); }
+.actions a:focus-visible { outline-color: #fff; }
+
+.ranking { background: var(--neve); }
+.row > span { white-space: nowrap; }
+.row { display: grid; grid-template-columns: 3.5rem minmax(0, 2.2fr) 6.5rem minmax(0, 1fr) 7rem 6rem minmax(0, 1.6fr); align-items: center; gap: 0 1.25rem; padding: 0.7rem var(--gutter); border-bottom: 2px solid var(--inchiostro); background: var(--neve); font-weight: 600; transition: background 0.2s; }
+.row:hover, .row:focus-within { background: var(--neve-ombra); }
+.place { font-family: var(--font-display); font-weight: 900; font-size: 1.9rem; color: var(--segnale-scuro); }
+.name { display: flex; align-items: center; min-height: 3rem; font-family: var(--font-display); font-weight: 900; font-size: clamp(min(1.5rem, 9.8vw), 2.8vw, 2.7rem); line-height: 1; letter-spacing: var(--lettere-normali); }
+.name:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+.rowSky { display: flex; align-items: center; gap: 0.5rem; }
+.rowIcon { width: 2.4rem; height: 2.4rem; }
+.price { font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.row .open { grid-column: 2 / -1; font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+.points { position: relative; display: flex; align-items: center; height: 1.9rem; background: var(--neve-ombra); }
+.points i { height: 100%; background: var(--larice); transition: width 0.75s var(--ease); }
+.points b { position: absolute; left: 0.6rem; }
+.method { max-width: 78ch; padding: 2.5rem var(--gutter) 5rem; font-size: 1rem; }
+
+@media (max-width: 64rem) {
+  .row { grid-template-columns: 2.25rem 5.25rem 4.5rem minmax(0, 1fr) auto; gap: 0.1rem 0.75rem; padding-block: 0.8rem; }
+  .name { grid-column: 2 / 5; min-height: 2.75rem; }
+  .price { grid-area: 1 / 5; }
+  .place { grid-row: span 2; align-self: start; padding-top: 0.2rem; }
+  .rowSky { grid-column: 2; }
+  .road { grid-column: 4 / -1; }
+  .points { grid-column: 2 / -1; height: 1.35rem; margin-top: 0.35rem; }
+  .row .open { margin-top: 0.3rem; font-size: 0.9rem; }
+  .rowIcon { width: 1.8rem; height: 1.8rem; }
+  .wide { display: none; }
+}
+@media (max-width: 47.5rem) {
+  .sentence { margin-top: 1.1rem; font-size: 1.3rem; line-height: 1.55; }
+  .wishes { gap: 0.45rem; }
+  .wishes button { min-height: 2.75rem; padding: 0 1rem; font-size: 0.98rem; }
+  .winner { display: block; min-height: 0; }
+  .winner .cover { position: relative !important; height: 14rem !important; }
+  .winner::after { display: none; }
+  .winnerText { gap: 0.8rem; padding-block: 1.25rem 1.75rem; }
+  .winnerText h2 { font-size: min(11vw, calc(92vw / var(--lunga))); }
+  .actions .buy { min-height: 3rem; }
+  .method { padding-block: 1.75rem 2.5rem; }
+}
+@media (max-width: 22rem) { .place { font-size: 1.35rem; } .row { grid-template-columns: 1.75rem 4.6rem 4.1rem minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; } }
+@media (max-width: 19.9rem) {
+  .sentence { font-size: min(1.3rem, 9.2vw); }
+  .wishes button { padding: 0.3rem 1rem; line-height: 1.2; }
+  .row { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.2rem 0.5rem; }
+  .row > *, .row .open { grid-area: auto / 2; }
+  .row > span { white-space: normal; }
+  .row > .place { grid-area: 1 / 1; font-size: min(1.35rem, 7vw); }
+  .actions .buy { padding-block: 0.4rem; line-height: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) { .points i { transition: none; } }

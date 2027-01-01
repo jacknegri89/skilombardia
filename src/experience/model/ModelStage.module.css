@@ -1,0 +1,29 @@
+/* :where azzera la specificità: chi usa il componente può sempre sovrascrivere, qualunque sia l'ordine dei fogli nella build. */
+:where(.stage) { position: relative; min-height: 0; }
+.canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s 0.25s; touch-action: pan-y; }
+.stage[data-ready="true"] .canvas { opacity: 1; }
+.canvas[data-interactive="true"] { cursor: grab; }
+.canvas[data-interactive="true"]:active { cursor: grabbing; }
+.fallback { object-fit: cover; }
+
+/* --rientro: quanto il modello esce dal riquadro che lo ritaglia, o i pulsanti finirebbero fuori. */
+.tools { position: absolute; z-index: 4; top: var(--strumenti-su, auto); right: calc(1rem + var(--rientro, 0%)); bottom: var(--strumenti-giu, 1rem); display: flex; gap: 0.5rem; }
+.tools button { min-width: 2.75rem; height: 2.75rem; border-radius: 3rem; background: var(--p-inchiostro, var(--inchiostro)); color: var(--p-carta, var(--neve)); font-size: 1.3rem; line-height: 1; transition: background 0.3s, color 0.3s; }
+.tools button:hover { background: var(--p-accento, var(--larice)); color: var(--p-su-accento, var(--inchiostro)); }
+.tools .shake { padding: 0 1.25rem; font-size: 1rem; font-weight: 700; }
+
+.slider { position: absolute; z-index: 4; left: 1rem; bottom: 1rem; width: min(24rem, calc(100% - 9rem)); padding: 0.55rem 1rem 0.35rem; border-radius: 1rem; background: rgb(12 31 41 / 0.86); color: var(--neve); font-size: 0.9rem; font-weight: 600; }
+.dates { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.25; }
+.slider input { width: 100%; height: 1.75rem; margin: 0; accent-color: var(--larice); cursor: ew-resize; }
+
+@media (max-width: 40rem) {
+  .slider { left: 0.5rem; bottom: 0.5rem; width: calc(100% - 7.5rem); font-size: 0.8rem; }
+  .tools { right: calc(0.5rem + var(--rientro, 0%)); bottom: var(--strumenti-giu, 0.5rem); }
+}
+@media (max-width: 19.9rem) {
+  .slider { width: auto; right: 0.5rem; bottom: 3.75rem; }
+  .tools { left: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+  .tools button { font-size: 1.1rem; }
+  .tools .shake { padding: 0 1rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .canvas { transition: none; } }

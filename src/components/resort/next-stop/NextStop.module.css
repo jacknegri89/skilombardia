@@ -1,0 +1,37 @@
+.link {
+  /* La cresta più vicina ha il colore del piè di pagina. */
+  --r3: var(--inchiostro);
+  --r2: color-mix(in oklab, var(--campo) 30%, var(--inchiostro));
+  --r1: color-mix(in oklab, var(--campo) 55%, var(--inchiostro));
+  position: relative;
+  display: block;
+  overflow: clip;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0;
+  color: var(--su-campo);
+  background: var(--campo);
+}
+
+.lead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1rem, 2vw, 2rem); }
+.script { font-size: clamp(min(2rem, 13vw), 5vw, 4.5rem); line-height: 1.1; }
+.arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(3.5rem, 7vw, 6rem);
+  height: clamp(3.5rem, 7vw, 6rem);
+  border-radius: 50%;
+  color: var(--neve);
+  background: var(--inchiostro);
+  transition: transform 0.6s var(--ease);
+}
+.arrow svg { width: 45%; height: 45%; }
+.link:is(:hover, :focus-visible) .arrow { transform: translateX(-0.75rem) scale(1.12); }
+
+.ridges { height: clamp(9rem, 24vw, 24rem); margin-inline: calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); max-width: none; transform-origin: bottom; transition: transform 0.9s var(--ease); }
+.link:is(:hover, :focus-visible) .ridges { transform: scaleY(1.08); }
+.link:focus-visible { outline-offset: -8px; outline-color: var(--su-campo); }
+
+@media (max-width: 19.9rem) {
+  .arrow { width: 16vw; height: 16vw; }
+}
+@media (prefers-reduced-motion: reduce) { .arrow, .ridges { transition: none; } }

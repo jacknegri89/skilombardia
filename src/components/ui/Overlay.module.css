@@ -1,0 +1,44 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  overflow: clip;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.close {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--header-h);
+  height: var(--header-h);
+  color: var(--inchiostro);
+  background: var(--larice);
+}
+
+.close svg { width: 1.5rem; transition: transform 0.4s var(--ease); }
+.close:hover svg { transform: rotate(90deg); }
+.close:focus-visible { outline-color: var(--neve); outline-offset: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .close svg { transition: none; }
+}

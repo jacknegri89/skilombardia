@@ -1,0 +1,10 @@
+.page { padding: calc(var(--header-h) + clamp(2rem, 6vw, 5rem)) var(--gutter) clamp(4rem, 8vw, 8rem); }
+.title { font-size: min(calc((100vw - 2 * var(--gutter)) / 9.8), 12rem); font-stretch: 125%; letter-spacing: var(--lettere-larghe); line-height: 0.82; }
+.intro { max-width: 40rem; margin-top: 1.75rem; font-size: 1.25rem; line-height: 1.45; }
+.intro + * { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+
+@media (max-width: 47.5rem) {
+  .page { padding-top: calc(var(--header-h) + 1.5rem); }
+  .intro { margin-top: 0.9rem; font-size: 1.02rem; }
+  .intro + * { margin-top: 0.5rem; }
+}

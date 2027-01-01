@@ -1,0 +1,9 @@
+.page { display: grid; justify-items: start; align-content: start; gap: 1.25rem; min-height: 80svh; padding: calc(var(--header-h) + clamp(1.5rem, 5vw, 4.5rem)) var(--gutter) clamp(3rem, 7vw, 7rem); }
+.title { font-size: min(12vw, 11rem); line-height: 0.82; }
+.page p { max-width: 38rem; font-size: 1.2rem; line-height: 1.5; }
+.page a { display: inline-flex; align-items: center; min-height: 3.1rem; font-weight: 800; text-decoration: underline; text-underline-offset: 0.25em; }
+.page .main { display: inline-flex; align-items: center; min-height: 3.1rem; font-weight: 800; padding: 0 1.6rem; border-radius: 3rem; background: var(--larice); text-decoration: none; }
+.page .main:hover { background: var(--inchiostro); color: var(--neve); }
+@media (max-width: 19.9rem) {
+  .page .main { padding: 0.4rem 1.25rem; line-height: 1.2; }
+}

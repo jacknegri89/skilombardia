@@ -1,0 +1,37 @@
+.page { background: var(--neve); }
+.ask { padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3.5rem)) var(--gutter) clamp(2rem, 4vw, 3.5rem); background: #a9cbd6; }
+.title { max-width: 12em; font-size: min(max(2.1rem, 7.4vw), calc((100vw - 2 * var(--gutter)) / 9.1), 8rem); line-height: 0.86; }
+.sentence { max-width: 70rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); font-family: var(--font-display); font-weight: 600; font-size: clamp(min(1.45rem, 9.4vw), 3vw, 2.7rem); line-height: 1.45; letter-spacing: var(--lettere-normali); }
+.count { display: inline-block; min-width: 1.5em; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+.range { display: block; width: min(100%, 44rem); height: 2.75rem; margin: 0.75rem 0 0; accent-color: var(--segnale-scuro); cursor: pointer; }
+.range:focus-visible { outline-color: var(--inchiostro); }
+.headline { margin-top: 0.75rem; font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
+
+.list { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) clamp(2rem, 5vw, 4rem); }
+.row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 17rem) minmax(0, 1fr); align-items: center; gap: 0.5rem clamp(1rem, 3vw, 3rem); padding-block: 0.9rem; border-bottom: 2px solid var(--inchiostro); }
+.row h2 { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; line-height: 1.05; letter-spacing: var(--lettere-normali); }
+.row h2 a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.row h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+.price { font-size: 0.98rem; line-height: 1.4; }
+.price b { font-size: 1.15rem; }
+.answer { display: grid; gap: 0.5rem; min-width: 0; line-height: 1.35; }
+/* La fascia arriva al punto di pareggio; la tacca segna i giorni scelti: se lo supera, lo stagionale conviene. */
+.track { position: relative; display: block; height: 0.9rem; border-radius: 1rem; background: var(--neve-ombra); }
+.track::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #7fa3b0; transform-origin: 0 50%; clip-path: inset(0 calc(100% * (1 - var(--pari))) 0 0 round 1rem); }
+.row[data-worth="true"] .track::before { background: var(--larice); }
+.track i { position: absolute; top: -0.3rem; bottom: -0.3rem; left: calc(100% * var(--giorni)); width: 0.3rem; margin-left: -0.15rem; border-radius: 1rem; background: var(--segnale); transition: left 0.25s var(--ease); }
+.notes { display: grid; gap: 0.75rem; max-width: 72ch; margin-top: 1.75rem; font-size: 1rem; }
+.notes a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 64rem) {
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .answer { grid-column: 1 / -1; }
+}
+@media (max-width: 47.5rem) {
+  .sentence { margin-top: 1.1rem; font-size: 1.3rem; line-height: 1.55; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+}
+@media (max-width: 19.9rem) {
+  .sentence { font-size: min(1.3rem, 9.2vw); }
+}
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
