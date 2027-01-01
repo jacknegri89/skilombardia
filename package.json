@@ -49,7 +49,7 @@
     "react": "~19.3.1",
     "react-dom": "~19.3.1",
     "server-only": "^0.0.1",
-    "three": "0.187.0",
+    "three": "0.188.0",
     "web-push": "^4.0.0",
     "zustand": "^5.1.1"
   },
@@ -57,7 +57,7 @@
     "@types/node": "^26",
     "@types/react": "~19.3",
     "@types/react-dom": "~19.3",
-    "@types/three": "0.187.0",
+    "@types/three": "0.188.0",
     "@types/web-push": "^3.6.4",
     "geotiff": "^3.0.5",
     "oxlint": "^1.100.0",
