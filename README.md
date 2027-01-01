@@ -9,11 +9,12 @@
 [**Apri il sito**](https://skilombardia.vercel.app) · [Funzioni](#funzioni) · [Avvio rapido](#avvio-rapido) · [Documentazione](#documentazione) · [Segnala un errore](https://github.com/jacknegri89/skilombardia/issues/new/choose)
 
 [![Sito](https://img.shields.io/website?url=https%3A%2F%2Fskilombardia.vercel.app&label=sito&up_message=online&down_message=offline)](https://skilombardia.vercel.app)
+[![Controlli](https://github.com/jacknegri89/skilombardia/actions/workflows/controlli.yml/badge.svg?branch=main)](https://github.com/jacknegri89/skilombardia/actions/workflows/controlli.yml)
 [![Licenza MIT](https://img.shields.io/badge/licenza-MIT-e8402a)](LICENSE)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-12262d)
 ![React 19](https://img.shields.io/badge/React-19-12262d)
 ![TypeScript 7](https://img.shields.io/badge/TypeScript-7-12262d)
-![Three.js](https://img.shields.io/badge/Three.js-0.187-12262d)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-12262d)
 
 <img src="docs/mappa.webp" alt="Mappa 3D della Lombardia innevata, con il meteo in cima a ogni comprensorio e un gatto delle nevi sul percorso" width="100%">
 

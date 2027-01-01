@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Rome
+    # Una versione appena uscita può essere ritirata o compromessa: si aspetta una settimana.
+    # Le correzioni di sicurezza non aspettano.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: Librerie
+    # Ogni libreria va nel primo gruppo che la comprende.
+    groups:
+      # postprocessing accetta solo certe versioni di three: devono salire insieme.
+      mappa-3d:
+        patterns: [three, "@types/three", postprocessing, "@react-three/*"]
+      react:
+        patterns: [react, react-dom, "@types/react", "@types/react-dom"]
+      caratteri:
+        patterns: ["@fontsource/*", "@fontsource-variable/*"]
+      # Le altre versioni principali arrivano una alla volta.
+      minori:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/Rome
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: Controlli
+    groups:
+      azioni:
+        patterns: ["*"]
