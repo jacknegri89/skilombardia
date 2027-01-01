@@ -1,0 +1,107 @@
+name: Dati
+
+# Ogni giorno rilegge listini e date di apertura; il 2 del mese anche piste, tempi di guida e foto dal satellite.
+# Se qualcosa è cambiato e i controlli passano, salva su main: Vercel pubblica da solo.
+on:
+  schedule:
+    - cron: "20 4 * * *"
+    - cron: "40 2 2 * *"
+  workflow_dispatch:
+    inputs:
+      tutto:
+        description: Rileggi anche piste, tempi di guida e foto dal satellite
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dati
+  cancel-in-progress: false
+
+env:
+  MENSILE: ${{ github.event.schedule == '40 2 2 * *' || inputs.tutto == true }}
+
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Lettore di PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Listini e date di apertura
+        id: listini
+        run: |
+          links=""
+          if [ "$(date +%u)" = 1 ] || [ "$MENSILE" = true ]; then links="--links"; fi
+          node scripts/update-data.mjs $links --report "$RUNNER_TEMP/da-rivedere.md"
+
+      # Un servizio esterno fermo non deve bloccare gli altri dati: i file restano quelli di prima.
+      - name: Piste e impianti
+        if: env.MENSILE == 'true'
+        continue-on-error: true
+        run: node scripts/build-slopes.mjs
+      - name: Tempi di guida
+        if: env.MENSILE == 'true'
+        continue-on-error: true
+        run: node scripts/build-drive-times.mjs
+      - name: Foto dal satellite
+        if: env.MENSILE == 'true'
+        continue-on-error: true
+        run: |
+          case "$(date +%m)" in
+            12|01|02|03|04) node scripts/build-satellite.mjs --photos ;;
+            *) echo "Fuori stagione le foto restano quelle dell'inverno." ;;
+          esac
+
+      - name: C'è qualcosa di nuovo?
+        id: novita
+        run: |
+          git add -A public/mappa/piste.json public/sat src/data
+          if git diff --cached --quiet; then echo "si=false"; else echo "si=true"; fi >> "$GITHUB_OUTPUT"
+      - name: Controlli
+        if: steps.novita.outputs.si == 'true'
+        run: npm run check && npm run build
+      - name: Pubblica
+        if: steps.novita.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITOLO: ${{ steps.listini.outputs.titolo }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$MENSILE" = true ]; then TITOLO="$TITOLO; controllo mensile di piste, strade e foto"; fi
+          git commit -m "$TITOLO"
+          git restore .
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      # Una sola segnalazione, che si aggiorna e si chiude da sola.
+      - name: Segnala ciò che va rivisto a mano
+        if: always() && steps.listini.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITOLO: Dati da rivedere a mano
+        run: |
+          file="$RUNNER_TEMP/da-rivedere.md"
+          aperta="$(gh issue list --state open --label dati --search "in:title \"$TITOLO\"" --json number,title --jq "map(select(.title == \"$TITOLO\"))[0].number // empty")"
+          if [ -s "$file" ] && [ -n "$aperta" ]; then
+            gh issue edit "$aperta" --body-file "$file"
+          elif [ -s "$file" ]; then
+            gh issue create --title "$TITOLO" --label dati --body-file "$file"
+          elif [ -n "$aperta" ]; then
+            gh issue close "$aperta" --comment "Tutti i dati si leggono di nuovo."
+          fi

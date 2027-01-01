@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ModelStage } from "@/experience/model/ModelStage";
-import { PROVINCE_NAMES } from "@/data/resorts";
+import { PROVINCE_NAMES, SEASON } from "@/data/resorts";
 import { formatDate, formatNumber } from "@/lib/format";
 import { Forecast, Now, NowLine } from "../../live/Now";
 import { Skipass } from "../../live/Skipass";
@@ -19,7 +19,7 @@ function postmark({ opening, status }: LayoutProps["resort"]): string {
   if (opening) {
     return `Aperto dal ${formatDate(opening).replace(/ \d{4}$/, "")}`;
   }
-  return "Inverno 2026/27";
+  return `Inverno ${SEASON}`;
 }
 
 /** Le stazioni piccole: saluti a grandi lettere, una palla di neve e cartoline sparse sul tavolo. */

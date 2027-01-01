@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { TransitionLink } from "@/components/shell/TransitionLink";
 import { getResort } from "@/data/resorts";
 import { THRESHOLDS } from "@/lib/snow";
 import { usePreferences } from "@/store/experience";
@@ -115,7 +116,7 @@ export function SnowPush({ publishers }: SnowPushProps) {
           </label>
           <p id="nota-aperture" className={styles.small}>{coverage(favourites, publishers)}</p>
           <button type="button" disabled={busy} onClick={() => void toggle()}>{label}</button>
-          <p className={styles.small}>Per mandarli il sito conserva l&apos;indirizzo di notifica di questo browser, i tuoi preferiti e queste scelte, senza nome né email. Se li spegni, li cancella.</p>
+          <p className={styles.small}>Per mandarli il sito conserva l&apos;indirizzo di notifica di questo browser, i tuoi preferiti e queste scelte, senza nome né email. Se li spegni, li cancella. <TransitionLink href="/privacy">Privacy</TransitionLink></p>
         </>
       )}
       <output className={styles.saved}>{saved}</output>

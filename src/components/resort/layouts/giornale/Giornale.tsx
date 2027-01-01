@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ModelStage } from "@/experience/model/ModelStage";
-import { PROVINCE_NAMES } from "@/data/resorts";
+import { PROVINCE_NAMES, SEASON } from "@/data/resorts";
 import { formatDate, formatNumber } from "@/lib/format";
 import { Forecast, Now, NowLine } from "../../live/Now";
 import { Skipass } from "../../live/Skipass";
@@ -34,7 +34,7 @@ export function Giornale({ resort, content, photos, model, skipass, palette }: L
         <p className={styles.ear}><b>{openingNews(resort)}</b>{formatNumber(resort.min)}–{formatNumber(resort.max)} metri</p>
       </header>
       <div className={styles.dateline}>
-        <span>Inverno 2026/27</span>
+        <span>Inverno {SEASON}</span>
         <NowLine slug={resort.slug} />
         <span>{content.kicker}</span>
       </div>

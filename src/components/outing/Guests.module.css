@@ -10,5 +10,6 @@
 .mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-width: 0; overflow-wrap: anywhere; }
 .quiet { min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .note { font-size: 0.95rem; }
+.note a { text-decoration: underline; text-underline-offset: 0.2em; }
 .problem { padding: 0.5rem 0.9rem; border-radius: 0.6rem; background: var(--inchiostro); color: var(--neve); font-weight: 700; }
 .problem:empty { display: none; }

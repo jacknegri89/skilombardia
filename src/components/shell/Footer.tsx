@@ -19,7 +19,12 @@ export function Footer() {
         <div className={styles.note}>
           <Wordmark onDark />
           <InstallApp />
-          <p>Sito indipendente, non collegato ai gestori degli impianti. Dati raccolti il 31 dicembre 2026: prima di partire verifica aperture e quote con il comprensorio.</p>
+          <p>Sito indipendente, non collegato ai gestori degli impianti. I dati si aggiornano da soli ma possono essere in ritardo: prima di partire verifica con il comprensorio.</p>
+          <p>Meteo e neve di <a href="https://open-meteo.com/">Open-Meteo.com</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</p>
+          <nav className={styles.legal} aria-label="Regole del sito">
+            <TransitionLink href="/privacy">Privacy</TransitionLink>
+            <TransitionLink href="/note-legali">Note legali</TransitionLink>
+          </nav>
         </div>
       </footer>
     </>

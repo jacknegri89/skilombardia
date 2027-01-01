@@ -4,8 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { TransitionLink } from "@/components/shell/TransitionLink";
 import { Choice } from "@/components/ui/Choice";
 import { cx } from "@/components/ui/cx";
-import { formatEuro, SKIPASS_CHECKED } from "@/data/skipass";
-import { formatDate } from "@/lib/format";
+import { formatEuro } from "@/data/skipass";
 import { CROWDS, judgeSeason, seasonOffers, type Crowd, type SeasonVerdict } from "@/lib/season";
 import styles from "./SeasonPass.module.css";
 
@@ -84,7 +83,7 @@ export function SeasonPass() {
           {unpriced.map(({ resort, season }) => (
             <p key={resort.slug}><TransitionLink href={`/comprensori/${resort.slug}`}>{resort.short}</TransitionLink> vende lo stagionale a {formatEuro(season)} ma non pubblica il giornaliero: non si può confrontare.</p>
           ))}
-          <p>Prezzi di listino per adulti, controllati il {formatDate(SKIPASS_CHECKED)}: online il giornaliero può costare meno e lo stagionale cambiare con la data d&apos;acquisto. Restano fuori residenti e promozioni. Il Bormio Skipass è uno solo: vale a Bormio, Santa Caterina e Cima Piazzi. Gli altri comprensori non pubblicano uno stagionale.</p>
+          <p>Prezzi di listino per adulti: online il giornaliero può costare meno e lo stagionale cambiare con la data d&apos;acquisto. Restano fuori residenti e promozioni. Il Bormio Skipass è uno solo: vale a Bormio, Santa Caterina e Cima Piazzi. Gli altri comprensori non pubblicano uno stagionale.</p>
         </div>
       </section>
     </div>

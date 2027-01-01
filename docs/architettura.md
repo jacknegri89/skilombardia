@@ -57,6 +57,6 @@ I controlli automatici non guardano la grafica: per i gruppi `mappa-3d`, `react`
 
 ## Pubblicazione
 
-Vercel pubblica da solo: ogni push su `main` va in produzione, ogni pull request riceve un'anteprima. Regione (Francoforte) e lavori a orario sono in `vercel.json`. `.vercelignore` lascia fuori script, test e documenti.
+Vercel pubblica da solo: ogni push su `main` va in produzione, ogni pull request riceve un'anteprima. Su `main` scrive anche il lavoro che aggiorna i [dati](dati.md#cosa-aggiorna-github). Regione (Francoforte) e lavori a orario sono in `vercel.json`. `.vercelignore` lascia fuori script, test e documenti.
 
 L'indirizzo pubblico arriva da Vercel; per un dominio proprio si imposta `NEXT_PUBLIC_SITE_URL`.

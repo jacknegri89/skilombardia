@@ -1,6 +1,7 @@
 import { TransitionLink } from "@/components/shell/TransitionLink";
 import { cx } from "@/components/ui/cx";
-import { buyLink, formatEuro, getSkipass, SKIPASS_CHECKED } from "@/data/skipass";
+import { buyLink, formatEuro, getSkipass } from "@/data/skipass";
+import { SEASON } from "@/data/resorts";
 import type { Resort } from "@/data/types";
 import { formatDate } from "@/lib/format";
 import { directions } from "@/lib/maps";
@@ -8,7 +9,7 @@ import styles from "./Live.module.css";
 
 /** Listino del gestore e passaggio diretto alla sua cassa online. */
 export function Skipass({ resort, className }: { resort: Resort; className?: string }) {
-  const { prices, season, dynamic, note, statusUrl, website, pricesSource } = getSkipass(resort.slug);
+  const { prices, season, dynamic, note, statusUrl, website, pricesSource, checked } = getSkipass(resort.slug);
   const buy = buyLink(resort.slug);
   const [first, ...others] = prices.toSorted((a, b) => Number(b.kind === "giornaliero") - Number(a.kind === "giornaliero"));
   return (
@@ -19,7 +20,7 @@ export function Skipass({ resort, className }: { resort: Resort; className?: str
           <span>{first.label}</span>
         </div>
       )}
-      {!first && <p className={styles.noPrice}>Nessun listino 2026/27 pubblicato</p>}
+      {!first && <p className={styles.noPrice}>Nessun listino {SEASON} pubblicato</p>}
       {others.length > 0 && (
         <ul className={styles.prices}>
           {others.map(({ label, euro }) => (
@@ -38,7 +39,7 @@ export function Skipass({ resort, className }: { resort: Resort; className?: str
       <div className={styles.notes}>
         {dynamic && !note && <p>Online il prezzo cambia di giorno in giorno: questo è il listino.</p>}
         {note && <p>{note}</p>}
-        {first && <p>Listino {season}{pricesSource && <>, <a href={pricesSource} target="_blank" rel="noopener noreferrer">fonte</a></>}, controllato il {formatDate(SKIPASS_CHECKED)}.</p>}
+        {first && <p>Listino {season}{pricesSource && <>, <a href={pricesSource} target="_blank" rel="noopener noreferrer">fonte</a></>}{checked && `, controllato il ${formatDate(checked)}`}.</p>}
       </div>
     </div>
   );

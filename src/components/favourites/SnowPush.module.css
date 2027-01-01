@@ -15,6 +15,7 @@
 .opening { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; margin-top: 0.35rem; font-weight: 700; cursor: pointer; }
 .opening input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--larice); }
 .small { font-size: 0.95rem; }
+.small a { text-decoration: underline; text-underline-offset: 0.2em; }
 .saved { font-weight: 700; }
 .problem { font-weight: 700; color: var(--larice); }
 :is(.saved, .problem):empty { display: none; }

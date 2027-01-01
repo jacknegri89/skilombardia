@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { Footer } from "@/components/shell/Footer";
+import { TransitionLink } from "@/components/shell/TransitionLink";
 import { cx } from "@/components/ui/cx";
+import styles from "@/components/ui/Document.module.css";
 import photos from "@/data/photos.json";
-import { resorts } from "@/data/resorts";
-import { getSkipass, SKIPASS_CHECKED } from "@/data/skipass";
+import { resorts, SEASON } from "@/data/resorts";
+import { getSkipass } from "@/data/skipass";
+import { getModel } from "@/data/satellite";
 import type { PhotoMap, ResortPhoto } from "@/data/types";
 import { formatDate } from "@/lib/format";
-import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Fonti e crediti",
@@ -16,28 +19,37 @@ export const metadata: Metadata = {
 
 const photoMap = photos as PhotoMap;
 
+/** Anni di ripresa delle foto: la licenza Copernicus chiede di indicarli. */
+const photoYears = [...new Set(resorts.flatMap(({ slug }) => [getModel(slug).now, getModel(slug).before]).map(({ date }) => date.slice(0, 4)))].toSorted().join("-");
+
 const SOURCES = [
   { name: "skiresort.it", url: "https://www.skiresort.it", text: "Chilometri di pista, impianti e quote dei comprensori della Lombardia." },
-  { name: "panoramamontagna.com", url: "https://www.panoramamontagna.com/sci/regioni/lombardia", text: "Date di apertura annunciate per la stagione 2026/27." },
-  { name: "AWS Terrain Tiles (Mapzen)", url: "https://registry.opendata.aws/terrain-tiles/", text: "Altimetria usata per la mappa 3D, i modelli delle montagne e i profili sulle spille." },
-  { name: "Copernicus Sentinel-2", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/", text: "Contiene dati Copernicus Sentinel modificati (2026): la foto dal satellite stesa sui modelli 3D e sulla mappa. La data di ripresa è scritta in ogni scheda." },
-  { name: "Open-Meteo", url: "https://open-meteo.com/", text: "Meteo e altezza della neve, licenza CC BY 4.0. La neve è una stima del modello alla quota indicata, non una misura del gestore." },
+  { name: "panoramamontagna.com", url: "https://panoramamontagna.com/sci/regioni/lombardia", text: `Date di apertura annunciate per la stagione ${SEASON}, rilette ogni giorno.` },
+  { name: "AWS Terrain Tiles (Mapzen)", url: "https://registry.opendata.aws/terrain-tiles/", text: "Altimetria usata per la mappa 3D, i modelli delle montagne e i profili sulle spille. Il rilievo europeo è prodotto con dati e informazioni Copernicus finanziati dall'Unione europea, strati EU-DEM; SRTM e GMTED2010 per gentile concessione dello U.S. Geological Survey." },
+  { name: "Copernicus Sentinel-2", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/", text: `Contiene dati Copernicus Sentinel modificati (${photoYears}): la foto dal satellite stesa sui modelli 3D e sulla mappa. La data di ripresa è scritta in ogni scheda.` },
+  { name: "Open-Meteo", url: "https://open-meteo.com/", text: "Meteo e altezza della neve, licenza CC BY 4.0, elaborati per comprensorio. La neve è una stima del modello alla quota indicata, non una misura del gestore." },
   { name: "EAWS e avalanche.report", url: "https://avalanche.report/", text: "Grado di pericolo valanghe per zona. Prima di uscire dalle piste leggi il bollettino completo." },
   { name: "Siti dei gestori", url: "/comprensori", text: "Piste e impianti aperti oggi: li legge il sito, ogni venti minuti circa, dalle pagine di chi li pubblica. Ogni scheda riporta l'ora e il collegamento alla pagina originale, che fa fede." },
   { name: "Stato delle letture", url: "/stato", text: "Quali gestori il sito riesce a leggere adesso e quali no." },
-  { name: "OSRM e OpenStreetMap", url: "https://www.openstreetmap.org/copyright", text: "Tempi di guida di “Dove scio?”, calcolati una volta con OSRM sui dati dei collaboratori di OpenStreetMap (licenza ODbL): senza traffico e senza i valichi chiusi d'inverno." },
-  { name: "OpenStreetMap", url: "https://www.openstreetmap.org/copyright", text: "Tracciati di piste e impianti sulla mappa 3D, © collaboratori di OpenStreetMap, licenza ODbL: semplificati, raccolti il 31 dicembre 2026. Mostrano dove passano, non se oggi sono aperti." },
+  { name: "OSRM e OpenStreetMap", url: "https://www.openstreetmap.org/copyright", text: "Tempi di guida di “Dove scio?”, calcolati con OSRM sui dati dei collaboratori di OpenStreetMap (licenza ODbL): senza traffico e senza i valichi chiusi d'inverno." },
+  { name: "OpenStreetMap", url: "https://www.openstreetmap.org/copyright", text: "Tracciati di piste e impianti sulla mappa 3D, © collaboratori di OpenStreetMap, licenza ODbL: semplificati e riletti ogni mese. Mostrano dove passano, non se oggi sono aperti." },
   { name: "openpolis geojson-italy (ISTAT)", url: "https://github.com/openpolis/geojson-italy", text: "Confini della regione e delle province." },
+];
+
+const FONTS = [
+  { name: "Anybody", license: "/fonts/anybody-LICENSE.txt" },
+  { name: "Hanken Grotesk", license: "/fonts/hanken-grotesk-LICENSE.txt" },
+  { name: "Molle", license: "/fonts/molle-LICENSE.txt" },
 ];
 
 const credited = resorts.map(({ slug, name }) => ({ slug, name, items: photoMap[slug] ?? [] })).filter(({ items }) => items.length > 0);
 
 const priceSources = resorts.flatMap(({ slug, name }) => {
-  const url = getSkipass(slug).pricesSource;
-  if (!url) {
+  const { pricesSource: url, checked } = getSkipass(slug);
+  if (!url || !checked) {
     return [];
   }
-  return [{ slug, name, url }];
+  return [{ slug, name, url, checked }];
 });
 
 function License({ photo }: { photo: ResortPhoto }) {
@@ -53,7 +65,7 @@ export default function CreditsPage() {
       <div className={styles.page}>
         <h1 className={cx("display", styles.title)}>Crediti</h1>
         <p className={styles.notice}>
-          SkiLombardia è un sito indipendente, non collegato ai gestori degli impianti. I dati sono stati raccolti il 31 dicembre 2026 e possono cambiare: prima di partire verifica
+          SkiLombardia è un sito indipendente, non collegato ai gestori degli impianti. Quasi tutti i prezzi e le date si rileggono da soli ogni giorno, ma possono essere in ritardo o sbagliati: prima di partire verifica
           aperture, quote e piste con il comprensorio.
         </p>
 
@@ -70,27 +82,30 @@ export default function CreditsPage() {
         </dl>
         <h2 className={cx("display", styles.heading)}>Skipass</h2>
         <p className={styles.note}>
-          I prezzi vengono dai listini pubblicati dai gestori, letti il {formatDate(SKIPASS_CHECKED)}: dove la vendita online cambia prezzo ogni giorno vale quello mostrato alla cassa. Per
+          I prezzi vengono dai listini pubblicati dai gestori. Accanto a ogni fonte c&apos;è il giorno di una lettura riuscita, aggiornato ogni settimana o appena un prezzo cambia: dove la vendita online cambia prezzo ogni giorno vale quello mostrato alla cassa. Per
           Conca dell&apos;Alben la fonte è un portale locale. SkiLombardia non vende biglietti e non riceve commissioni.
         </p>
         <dl className={styles.sources}>
-          {priceSources.map(({ slug, name, url }) => (
+          {priceSources.map(({ slug, name, url, checked }) => (
             <div key={slug} className={styles.source}>
               <dt>
                 <a href={url}>{name}</a>
               </dt>
-              <dd>{new URL(url).hostname}</dd>
+              <dd>{new URL(url).hostname}, letto il {formatDate(checked)}</dd>
             </div>
           ))}
         </dl>
         <p className={styles.note}>Le webcam appartengono ai gestori: ogni immagine arriva direttamente dal loro server e porta alla loro pagina.</p>
         <p className={styles.note}>Il tracciato delle discese 3D è ricavato dal rilievo e non corrisponde a una pista reale: non usarlo per orientarti in montagna.</p>
 
-        <h2 className={cx("display", styles.heading)}>I tuoi dati</h2>
+        <h2 className={cx("display", styles.heading)}>Caratteri</h2>
         <p className={styles.note}>
-          Preferiti e spille restano nel tuo browser. Ora e ritrovo di un&apos;uscita stanno nel suo link e il sito non li riceve. Se rispondi «Ci sono» a un invito, un
-          archivio privato su Vercel conserva il giorno e il nome che scrivi: lo legge chi ha il link, puoi toglierlo quando vuoi e si cancella il giorno dopo l&apos;uscita. Se accendi gli avvisi,
-          lo stesso archivio conserva l&apos;indirizzo di notifica del browser, i comprensori che segui e le tue scelte, senza nome né email: li cancella quando li spegni o quando il browser revoca il permesso.
+          Testi e titoli usano tre caratteri con licenza SIL Open Font: {FONTS.map(({ name, license }, i) => <Fragment key={name}>{i > 0 && ", "}<a href={license}>{name}</a></Fragment>)}.
+        </p>
+
+        <h2 className={cx("display", styles.heading)}>Regole del sito</h2>
+        <p className={styles.note}>
+          Che cosa succede ai tuoi dati è scritto in <TransitionLink href="/privacy">Privacy</TransitionLink>, le condizioni d&apos;uso e come chiedere una rimozione nelle <TransitionLink href="/note-legali">note legali</TransitionLink>.
         </p>
 
         {credited.length > 0 && (

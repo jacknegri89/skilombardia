@@ -27,7 +27,7 @@ export interface Resort {
   /** null quando la fonte non pubblica il dato. */
   km: SlopeKm | null;
   lifts: number;
-  /** Data di apertura 2026/27 annunciata (ISO). null se non trovata. */
+  /** Data di apertura annunciata per questa stagione (ISO). null se non trovata. */
   opening: string | null;
   status: "attivo" | "fermo" | "estivo";
 }

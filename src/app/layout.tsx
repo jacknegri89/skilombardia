@@ -5,10 +5,11 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import { AppShell } from "@/components/shell/AppShell";
+import { SEASON } from "@/data/resorts";
 import { SITE_URL, shareMetadata } from "@/lib/site";
 
 const TITLE = "SkiLombardia | Tutti i comprensori sciistici della Lombardia in 3D";
-const DESCRIPTION = "Esplora i 35 comprensori sciistici della Lombardia su una mappa 3D costruita sul rilievo reale: piste, impianti, quote e aperture 2026/27.";
+const DESCRIPTION = `Esplora i 35 comprensori sciistici della Lombardia su una mappa 3D costruita sul rilievo reale: piste, impianti, quote e aperture ${SEASON}.`;
 const share = shareMetadata({
   title: "35 comprensori, una mappa",
   description: "Neve, meteo, skipass e webcam di tutta la Lombardia, su una mappa 3D.",

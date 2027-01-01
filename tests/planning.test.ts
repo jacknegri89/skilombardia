@@ -4,6 +4,7 @@ import { dayReasons, firstUsefulDay, freshOn, planWeek } from "@/lib/best-day";
 import { addDays, daysBetween, isDate, longDate, shortDate } from "@/lib/days";
 import type { DailyForecast, MeteoData, ResortMeteo } from "@/lib/meteo";
 import { MEETING_MAX, newCode, readOuting, writeOuting } from "@/lib/outing";
+import { getSkipass } from "@/data/skipass";
 import { judgeSeason, seasonOffers } from "@/lib/season";
 
 const TODAY = "2027-01-01";
@@ -75,8 +76,10 @@ describe("date", () => {
 describe("stagionale", () => {
   it("usa il prezzo pieno: niente residenti né promozioni", () => {
     const priceOf = (slug: string) => seasonOffers.find(({ resort }) => resort.slug === slug)?.season;
-    expect(priceOf("conca-dell-alben")).toBe(150);
-    expect(priceOf("pescegallo")).toBe(390);
+    for (const slug of ["conca-dell-alben", "pescegallo"]) {
+      const passes = getSkipass(slug).prices.filter(({ kind }) => kind === "stagionale").map(({ euro }) => euro);
+      expect(priceOf(slug)).toBe(Math.max(...passes));
+    }
   });
 
   it("dalla giornata indicata in poi conviene, da quella prima no", () => {

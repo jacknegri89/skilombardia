@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/shell/Footer";
 import { cx } from "@/components/ui/cx";
 import { ResortTable } from "@/components/ui/ResortTable";
-import { PROVINCE_NAMES, resorts } from "@/data/resorts";
+import { PROVINCE_NAMES, resorts, SEASON } from "@/data/resorts";
 import { shareMetadata } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -10,7 +10,7 @@ const provinceCount = new Set(resorts.map(({ province }) => province)).size;
 
 export const metadata: Metadata = {
   title: "Tutti i comprensori: neve, skipass, piste e quote",
-  description: `I ${resorts.length} comprensori sciistici della Lombardia a confronto: neve in quota, prezzo dello skipass, chilometri di pista, quote e aperture 2026/27 in ${provinceCount} province, da ${PROVINCE_NAMES.SO} a ${PROVINCE_NAMES.PV}.`,
+  description: `I ${resorts.length} comprensori sciistici della Lombardia a confronto: neve in quota, prezzo dello skipass, chilometri di pista, quote e aperture ${SEASON} in ${provinceCount} province, da ${PROVINCE_NAMES.SO} a ${PROVINCE_NAMES.PV}.`,
   ...shareMetadata({
     title: "Tutti i comprensori a confronto",
     description: "Neve, prezzo dello skipass, piste e quote dei comprensori lombardi in un solo elenco.",

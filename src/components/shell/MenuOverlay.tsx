@@ -115,6 +115,8 @@ function MenuContent({ onShow }: { onShow: (slug: string) => void }) {
         <TransitionLink href="/comprensori">Confronta neve e prezzi</TransitionLink>
         {TOOLS.map(({ href, name }) => <TransitionLink key={href} href={href}>{name}</TransitionLink>)}
         <TransitionLink href="/crediti">Fonti e crediti</TransitionLink>
+        <TransitionLink href="/privacy">Privacy</TransitionLink>
+        <TransitionLink href="/note-legali">Note legali</TransitionLink>
       </div>
     </div>
   );
