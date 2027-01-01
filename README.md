@@ -50,7 +50,7 @@ Progetto indipendente, non collegato ai gestori degli impianti. Struttura e movi
 
 ## Avvio rapido
 
-Serve [Node.js](https://nodejs.org) 20.9 o successivo.
+Serve [Node.js](https://nodejs.org) 22.12 o successivo, in una versione pari.
 
 ```bash
 git clone https://github.com/jacknegri89/skilombardia.git
