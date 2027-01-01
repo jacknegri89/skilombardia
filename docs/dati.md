@@ -27,7 +27,7 @@ Per ogni prezzo `scripts/lib/price-recipes.mjs` dice dove si trova nella pagina.
 
 Con la stagione nuova cambiano da soli anche il titolo «Inverno…» e le etichette, che perdono le date vecchie.
 
-`npm run data:update -- --dry` mostra che cosa cambierebbe senza scrivere nulla. Per i listini in PDF serve `pdftotext` (poppler).
+`npm run data:update -- --dry` mostra che cosa cambierebbe senza scrivere nulla. I listini in PDF si leggono con `pdfjs-dist`, uguale su ogni sistema.
 
 ## Cosa resta a mano
 

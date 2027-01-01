@@ -27,7 +27,7 @@ const BORMIO_PASS = { pdf: true, path: [/^\s*SKIPASS STAGIONALE/, /^\s*Adulto/] 
 const TONALE_TABLE = /^Inizio stagione - .*\n3 ore$/;
 const TONALE_HIGH = [TONALE_TABLE, /^2\d\.12\.\d{4} - \d\d\.01\.\d{4}$/];
 const TONALE_MID = [TONALE_TABLE, /^1\d\.01\.\d{4} - \d\d\.02\.\d{4}$/];
-const LIVIGNO = [/PROMOZIONALE.*STAGIONE.*ALTA STAGIONE/, /JUNIOR\s+YOUTH\s+ADULTO\s+JUNIOR\s+YOUTH\s+ADULTO\s+JUNIOR\s+YOUTH\s+ADULTO/];
+const livigno = (row) => [/^PROMOZIONALE.*STAGIONE.*ALTA STAGIONE$/, row];
 
 export const RECIPES = {
   "piani-di-bobbio": {
@@ -66,14 +66,14 @@ export const RECIPES = {
   livigno: {
     pdfLink: /TARIFFE-SKIPASS-LIVIGNO[^"/]*\.pdf$/i,
     season: /TARIFFE SKIPASS LIVIGNO (20\d\d)/,
-    // Nove colonne: junior, senior e adulto per le tre stagioni. La prima riga è la mezza giornata.
+    // Nove colonne: junior, senior e adulto per le tre stagioni. Una riga per durata.
     prices: [
-      { pdf: true, path: LIVIGNO, nth: 18 },
-      { pdf: true, path: LIVIGNO, nth: 15 },
-      { pdf: true, path: LIVIGNO, nth: 12 },
-      { pdf: true, path: LIVIGNO, nth: 9 },
-      { pdf: true, path: LIVIGNO, nth: 27 },
-      { pdf: true, path: LIVIGNO, nth: 63 },
+      { pdf: true, path: livigno(/^1(?= €)/), nth: 9 },
+      { pdf: true, path: livigno(/^1(?= €)/), nth: 6 },
+      { pdf: true, path: livigno(/^1(?= €)/), nth: 3 },
+      { pdf: true, path: livigno(/^½/), nth: 9 },
+      { pdf: true, path: livigno(/^2(?= €)/), nth: 9 },
+      { pdf: true, path: livigno(/^6(?= €)/), nth: 9 },
     ],
   },
   bormio: {

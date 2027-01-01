@@ -61,6 +61,7 @@
     "@types/web-push": "^3.6.4",
     "geotiff": "^3.0.5",
     "oxlint": "^1.100.0",
+    "pdfjs-dist": "^6.5.438",
     "playwright-core": "1.65.2",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
