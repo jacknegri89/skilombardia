@@ -1,4 +1,4 @@
-import { Color, ShaderMaterial, Vector3, type IUniform, type Texture } from "three";
+import { Color, DataTexture, ShaderMaterial, Vector3, type IUniform, type Texture } from "three";
 import { NOISE, noiseUniform } from "@/experience/map/glsl";
 import type { Mountain } from "./mountain";
 
@@ -19,6 +19,8 @@ const FRAGMENT = /* glsl */ `
 uniform sampler2D uNow;
 uniform sampler2D uBefore;
 uniform sampler2D uNormals;
+uniform sampler2D uWood;
+uniform float uExtent;
 uniform vec3 uHazeColor;
 uniform vec3 uSunColor;
 uniform vec3 uSun;
@@ -27,6 +29,7 @@ uniform float uSplit;
 uniform float uDay;
 uniform float uFade;
 uniform float uFeather;
+uniform float uRim;
 uniform float uDetail;
 uniform float uTime;
 uniform float uClouds;
@@ -72,24 +75,54 @@ vec3 floodlit(float bright, float lit) {
   return mix(tone, uAccent, contour(250.0) * 0.8);
 }
 
+/** Foto resa nitida: toglie la sfocatura dell'ingrandimento sottraendo una copia più morbida. */
+vec3 crisp(sampler2D map, vec2 at, float amount) {
+  vec3 tone = texture2D(map, at).rgb;
+  vec3 sharp = tone + (tone - textureLod(map, at, 2.2).rgb) * amount;
+  return clamp(sharp, tone * 0.72, tone * 1.3 + 0.02);
+}
+
+/** Pendenza delle asperità più piccole di ciò che il rilievo misura. */
+vec2 bumps(vec2 p) {
+  float here = fbm(p);
+  return vec2(fbm(p + vec2(0.07, 0.0)) - here, fbm(p + vec2(0.0, 0.07)) - here);
+}
+
 void main() {
   if (uRound > 0.0 && length(vUv - 0.5) > uRound) discard;
-  vec3 photo = texture2D(uNow, vUv).rgb;
+  float reach = distance(cameraPosition, vWorld);
+  float near = 1.0 - smoothstep(uDetail * 0.25, uDetail, reach);
+  vec2 metres = vUv * uExtent;
+
+  // Il satellite vede 10 metri per pixel: da vicino i contorni si frastagliano, così non sembrano macchie sfocate.
+  vec2 fray = vec2(vnoise(metres / 13.0), vnoise(metres / 13.0 + 11.7)) - 0.5 + (vec2(vnoise(metres / 4.5 + 3.1), vnoise(metres / 4.5 + 23.9)) - 0.5) * 0.6;
+  vec2 at = vUv + fray * near * 17.0 / uExtent;
+  vec3 photo = crisp(uNow, at, near * 0.8);
   if (uSplit < 1.0) {
-    vec3 before = texture2D(uBefore, vUv).rgb;
-    photo = mix(photo, before, step(vUv.x, 1.0 - uSplit));
+    photo = mix(photo, crisp(uBefore, at, near * 0.8), step(vUv.x, 1.0 - uSplit));
   }
   vec3 normal = normalize(texture2D(uNormals, vUv).rgb * 2.0 - 1.0);
-  float lit = dot(normal, normalize(uSun));
-  float reach = distance(cameraPosition, vWorld);
-
-  // Vicino alla camera i 10 metri per pixel del satellite non bastano: grana di neve e di chiome.
   float bright = dot(photo, vec3(0.3, 0.5, 0.2));
-  float near = 1.0 - smoothstep(uDetail * 0.25, uDetail, reach);
-  float fine = vnoise(vUv * 900.0) - 0.5;
-  float coarse = fbm(vUv * 260.0) - 0.5;
-  float rough = mix(0.75, 0.13, smoothstep(0.12, 0.6, bright));
-  photo *= 1.0 + (fine * 0.7 + coarse) * rough * near;
+  float snow = smoothstep(0.16, 0.5, bright);
+  float wood = texture2D(uWood, at).r;
+  float steep = smoothstep(0.1, 0.45, 1.0 - normal.y);
+  float rock = (1.0 - snow) * (1.0 - wood) * (0.35 + steep * 0.65);
+
+  // Gobbe della neve e spigoli di roccia: cambiano la luce, non la forma.
+  vec2 rough = bumps(metres / 46.0) * mix(1.1, 3.4, rock) + bumps(metres / 11.0 + 5.3) * mix(0.55, 2.6, rock);
+  normal = normalize(normal - vec3(rough.x, 0.0, rough.y) * near * 1.7);
+  float lit = dot(normal, normalize(uSun));
+
+  float fine = vnoise(metres / 6.0) - 0.5;
+  float coarse = fbm(metres / 30.0) - 0.5;
+  photo *= 1.0 + (fine * 0.7 + coarse) * mix(0.1, 0.55, 1.0 - snow) * near;
+  // Strati di roccia, a quota quasi costante.
+  float strata = vnoise(vec2(metres.x / 120.0 + metres.y / 160.0, vElevation / 9.0 + coarse * 2.0)) - 0.5;
+  photo *= 1.0 + strata * rock * 0.9 * near;
+  // Sotto gli alberi la neve è in ombra e a chiazze; il bosco ombreggia anche il prato accanto.
+  float shade = texture2D(uWood, at + uSun.xz * 26.0 / uExtent).r * (1.0 - wood);
+  photo *= 1.0 - wood * near * (0.3 + 0.35 * smoothstep(-0.15, 0.2, coarse));
+  photo *= mix(vec3(1.0), vec3(0.52, 0.62, 0.78), shade * near * 0.8);
 
   // La luce della foto è quella del mattino del passaggio: qui si aggiunge solo quella dell'ora scelta.
   vec3 light = mix(vec3(0.42, 0.54, 0.74), uSunColor, smoothstep(0.15, 0.98, lit));
@@ -113,7 +146,10 @@ void main() {
   float alpha = uFade;
   if (uFeather > 0.0) {
     vec2 edge = smoothstep(0.0, uFeather, vUv) * smoothstep(0.0, uFeather, 1.0 - vUv);
-    alpha *= smoothstep(0.0, 0.8, edge.x * edge.y);
+    float inside = edge.x * edge.y;
+    // Al bordo la resa torna quella della mappa attorno, così non si vede il riquadro.
+    tone = mix(texture2D(uNow, vUv).rgb * uRim * mix(vec3(0.24, 0.33, 0.55), vec3(1.0), uDay), tone, smoothstep(0.1, 1.0, inside));
+    alpha *= smoothstep(0.0, 0.7, inside);
   }
   gl_FragColor = vec4(tone, alpha);
   #include <colorspace_fragment>
@@ -138,6 +174,10 @@ export interface MountainMaterialOptions {
   before?: Texture;
   /** Bordo sfumato in uv, per fondere il riquadro con il terreno attorno. */
   feather?: number;
+  /** Luminosità della foto al bordo sfumato, per pareggiare il terreno attorno. */
+  rim?: number;
+  /** Quota di bosco in ogni punto: ombre e sottobosco. */
+  wood?: Texture | null;
   /** Distanza dalla camera entro cui si vede la grana. */
   detail: number;
   look?: Look;
@@ -147,15 +187,20 @@ export interface MountainMaterialOptions {
 }
 
 export type MountainUniforms = Record<
-  "uNow" | "uBefore" | "uNormals" | "uHazeColor" | "uSunColor" | "uSun" | "uHaze" | "uSplit" | "uDay" | "uFade" | "uFeather" | "uDetail" | "uTime" | "uClouds" | "uLook" | "uRound" | "uPaper" | "uInk" | "uTint" | "uAccent",
+  "uNow" | "uBefore" | "uNormals" | "uWood" | "uExtent" | "uHazeColor" | "uSunColor" | "uSun" | "uHaze" | "uSplit" | "uDay" | "uFade" | "uFeather" | "uRim" | "uDetail" | "uTime" | "uClouds" | "uLook" | "uRound" | "uPaper" | "uInk" | "uTint" | "uAccent",
   IUniform
 >;
 
-export function createMountainMaterial(mountain: Mountain, { now, before = now, feather = 0, detail, look = "satellite", inks = DEFAULT_INKS, round = 0 }: MountainMaterialOptions) {
+const noWood = new DataTexture(new Uint8Array(4), 1, 1);
+noWood.needsUpdate = true;
+
+export function createMountainMaterial(mountain: Mountain, { now, before = now, wood, feather = 0, rim = 1, detail, look = "satellite", inks = DEFAULT_INKS, round = 0 }: MountainMaterialOptions) {
   const uniforms: MountainUniforms = {
     uNow: { value: now },
     uBefore: { value: before },
     uNormals: { value: mountain.normals },
+    uWood: { value: wood ?? noWood },
+    uExtent: { value: mountain.model.extent },
     uHazeColor: { value: new Vector3(0.45, 0.62, 0.72) },
     uSunColor: { value: new Vector3(1.05, 1, 0.94) },
     uSun: { value: new Vector3(0.42, 0.55, 0.66) },
@@ -164,6 +209,7 @@ export function createMountainMaterial(mountain: Mountain, { now, before = now, 
     uDay: { value: 1 },
     uFade: { value: 1 },
     uFeather: { value: feather },
+    uRim: { value: rim },
     uDetail: { value: detail },
     uTime: { value: 0 },
     uClouds: { value: 0 },

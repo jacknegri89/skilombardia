@@ -6,22 +6,29 @@ import { MathUtils, MeshBasicMaterial, TubeGeometry, type CatmullRomCurve3, type
 import { getResort } from "@/data/resorts";
 import { getModel } from "@/data/satellite";
 import { buildRun, buildSurface, loadMountain, type Mountain } from "@/experience/model/mountain";
+import { Forest } from "@/experience/model/Forest";
 import { createMountainMaterial } from "@/experience/model/mountainMaterial";
+import { loadWood } from "@/experience/model/trees";
 import { loadPhoto } from "@/experience/shared/photoTexture";
 import { useExperience } from "@/store/experience";
 import { loadSlopes, patchSlopes, slopeMaterials, type SlopeLine } from "./slopes";
-import { mapDay, mapRelief, patchHole } from "./RegionTerrain";
+import { mapDay, mapRelief, patchHole, PHOTO_GAIN } from "./RegionTerrain";
 import { toWorld, VERTICAL_SCALE, worldPerMeter, type RegionData } from "./region";
 
 const SEGMENTS = 287;
 const FEATHER = 0.16;
 /** Metri sopra la mappa regionale: evita che le due superfici si intreccino. */
 const LIFT = 6;
+const NARROW = 760;
+/** Dalla mappa un albero in scala sarebbe un pixel: qui è più alto del vero. */
+const TREE_SCALE = 1.7;
 
 interface Loaded {
   slug: string;
   mountain: Mountain;
   photo: Texture;
+  /** Null quando la maschera non si legge: resta la foto, senza alberi. */
+  wood: Texture | null;
   /** Null quando il file non si legge: resta la discesa calcolata sul rilievo. */
   lines: SlopeLine[] | null;
 }
@@ -31,8 +38,10 @@ function edgeWeight(u: number, v: number): number {
   return MathUtils.smoothstep(border, 0, FEATHER);
 }
 
-function Patch({ slug, mountain, photo, lines, data }: Loaded & { data: RegionData }) {
+function Patch({ slug, mountain, photo, wood, lines, data }: Loaded & { data: RegionData }) {
   const group = useRef<Group>(null);
+  // Il bosco spunta a terreno posato: prepararli insieme fermerebbe la mappa sui telefoni.
+  const [settled, setSettled] = useState(false);
   const parts = useMemo(() => {
     const resort = getResort(slug)!;
     const centre = [(resort.base[0] + resort.top[0]) / 2, (resort.base[1] + resort.top[1]) / 2] as const;
@@ -44,7 +53,7 @@ function Patch({ slug, mountain, photo, lines, data }: Loaded & { data: RegionDa
       return MathUtils.lerp(region, elevation, edgeWeight(u, v)) + LIFT;
     };
     const surface = buildSurface(mountain, SEGMENTS, settle);
-    const { material, uniforms } = createMountainMaterial(mountain, { now: photo, feather: FEATHER, detail: 7 });
+    const { material, uniforms } = createMountainMaterial(mountain, { now: photo, wood, feather: FEATHER, rim: PHOTO_GAIN * 0.9, detail: 7 });
     uniforms.uFade.value = 0;
     const run: CatmullRomCurve3 = buildRun(mountain, 0, 160, settle);
     for (const point of run.points) {
@@ -55,8 +64,9 @@ function Patch({ slug, mountain, photo, lines, data }: Loaded & { data: RegionDa
     const slopePaints = slopeMaterials({ uHole: patchHole, uRelief: mapRelief, uDay: mapDay, uFade: fade }, "PATCH");
     const tube = new TubeGeometry(run, 240, 0.02, 6);
     const line = new MeshBasicMaterial({ color: "#ff5a3c", transparent: true, opacity: 0 });
-    return { x, z, width, surface, material, uniforms, tube, line, slopes, slopePaints, slopeFade: fade };
-  }, [slug, mountain, photo, lines, data]);
+    const groundAt = (u: number, v: number, elevation: number) => settle(u, v, elevation) * VERTICAL_SCALE;
+    return { x, z, width, groundAt, surface, material, uniforms, tube, line, slopes, slopePaints, slopeFade: fade, woodFade: { value: 0 } };
+  }, [slug, mountain, photo, wood, lines, data]);
 
   useEffect(() => {
     patchHole.value.set(parts.x, parts.z, parts.width / 2, 0);
@@ -74,6 +84,12 @@ function Patch({ slug, mountain, photo, lines, data }: Loaded & { data: RegionDa
   useFrame((_, delta) => {
     const fade = parts.uniforms.uFade;
     fade.value = Math.min(1, fade.value + delta * 1.6);
+    if (fade.value === 1 && !settled) {
+      setSettled(true);
+    }
+    if (settled) {
+      parts.woodFade.value = Math.min(1, parts.woodFade.value + Math.min(delta, 0.05) * 1.4);
+    }
     parts.uniforms.uTime.value += delta;
     parts.uniforms.uDay.value = mapDay.value;
     patchHole.value.w = fade.value;
@@ -85,10 +101,16 @@ function Patch({ slug, mountain, photo, lines, data }: Loaded & { data: RegionDa
     parts.tube.setDrawRange(0, Math.floor((parts.tube.index?.count ?? 0) * MathUtils.smoothstep(fade.value, 0.5, 1)));
   });
 
+  let trees = 26_000;
+  if (window.innerWidth < NARROW) {
+    trees = 9000;
+  }
+
   return (
     <>
       <group ref={group} position={[parts.x, 0, parts.z]}>
         <mesh geometry={parts.surface} material={parts.material} scale={[parts.width, VERTICAL_SCALE, parts.width]} renderOrder={1} />
+        {wood && settled && <Forest mountain={mountain} wood={wood} count={trees} dense={4500} tiers={3} width={parts.width} rise={VERTICAL_SCALE * TREE_SCALE} groundAt={parts.groundAt} day={mapDay} fade={parts.woodFade} />}
         {!parts.slopes && <mesh geometry={parts.tube} material={parts.line} renderOrder={2} />}
       </group>
       {parts.slopes && parts.slopePaints.map((paint, i) => <mesh key={paint.uuid} geometry={parts.slopes!} material={paint} renderOrder={2 + i * 0.1} frustumCulled={false} />)}
@@ -107,10 +129,10 @@ export function ResortPatch({ data }: { data: RegionData }) {
     }
     let current = true;
     const model = getModel(selected);
-    Promise.all([loadMountain(model), loadPhoto(model.now.src), loadSlopes().catch(() => null)])
-      .then(([mountain, photo, lines]) => {
+    Promise.all([loadMountain(model), loadPhoto(model.now.src), loadWood(selected), loadSlopes().catch(() => null)])
+      .then(([mountain, photo, wood, lines]) => {
         if (current) {
-          setLoaded({ slug: selected, mountain, photo, lines });
+          setLoaded({ slug: selected, mountain, photo, wood, lines });
         }
       })
       .catch((error: unknown) => console.error("Dettaglio del comprensorio non disponibile", error));

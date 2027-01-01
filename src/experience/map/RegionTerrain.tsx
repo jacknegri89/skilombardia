@@ -20,7 +20,10 @@ export const mapDay = { value: 1 };
 export const mapRelief = { value: 1 };
 
 /** La foto è scritta più scura per non bruciare la neve al sole: vedi scripts/build-satellite.mjs. */
-const PHOTO_GAIN = 1.25;
+export const PHOTO_GAIN = 1.25;
+
+/** Fin dove, dal centro al bordo, il dettaglio del comprensorio è del tutto opaco: lì sotto la mappa regionale non serve. */
+const COVERED = 0.72;
 
 /** Attorno alla tappa scelta le montagne si abbassano, o quelle vicine alla camera la coprirebbero. */
 const VERTEX = /* glsl */ `
@@ -41,6 +44,9 @@ void main() {
   #else
   vWorld = settle(position, position.y);
   #endif
+  // Sotto il dettaglio la mappa regionale si abbassa, o spunterebbe dove il suo rilievo è più grossolano.
+  vec2 toHole = abs(position.xz - uHole.xy) / max(uHole.z, 0.001);
+  vWorld.y -= (1.0 - smoothstep(${COVERED}, 0.98, max(toHole.x, toHole.y))) * uHole.w * 0.2 * uRelief;
   gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0);
 }
 `;
@@ -65,7 +71,7 @@ varying vec2 vTile;
 ${NOISE}
 void main() {
   vec2 toHole = abs(vWorld.xz - uHole.xy);
-  if (uHole.w > 0.98 && max(toHole.x, toHole.y) < uHole.z * 0.86) discard;
+  if (uHole.w > 0.98 && max(toHole.x, toHole.y) < uHole.z * ${COVERED}) discard;
 
   vec3 region = texture2D(uMask, vUv).rgb;
   vec3 tone = texture2D(uPhoto, vUv).rgb;
