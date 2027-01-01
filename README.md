@@ -85,7 +85,7 @@ I comandi `data:*`, che rigenerano rilievi, foto e percorsi, sono descritti in [
 | Documento | Contenuto |
 | --- | --- |
 | [Architettura](docs/architettura.md) | Cartelle, decisioni tecniche, copia offline, pubblicazione |
-| [Dati](docs/dati.md) | Da dove arriva ogni informazione e come si aggiorna a ogni stagione |
+| [Dati](docs/dati.md) | Da dove arriva ogni informazione e come si aggiorna da sola |
 | [Avvisi e inviti](docs/avvisi-e-inviti.md) | Notifiche, risposte «Ci sono», variabili e dati conservati |
 | [Contribuire](CONTRIBUTING.md) | Come proporre una modifica o correggere un dato |
 | [Sicurezza](SECURITY.md) | Come segnalare una vulnerabilità |
@@ -94,7 +94,7 @@ I comandi `data:*`, che rigenerano rilievi, foto e percorsi, sono descritti in [
 
 - I centimetri di neve sono una stima del modello meteo, non una misura del gestore.
 - Le discese 3D sono ricavate dal rilievo e non sono piste reali: non usarle per orientarti in montagna.
-- Prezzi e date di apertura si aggiornano a mano: fanno fede i siti dei gestori.
+- Prezzi e date di apertura si rileggono ogni giorno, tranne quattro listini che vanno controllati a mano: fanno fede i siti dei gestori.
 - Prima di uscire dalle piste leggi il [bollettino valanghe](https://avalanche.report/) completo.
 
 ## Licenza

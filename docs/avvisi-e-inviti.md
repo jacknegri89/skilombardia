@@ -30,6 +30,8 @@ Cambiando posto o giorno l'invito riparte da zero; cambiando solo ora o ritrovo 
 
 Chi ha il link di un invito vede i nomi. Ognuno può togliere solo il proprio, dal dispositivo da cui ha risposto. Preferiti e spille restano nel browser.
 
+La pagina `/privacy` descrive questi dati ai visitatori: se cambia qualcosa qui, va cambiata anche quella.
+
 ## Variabili
 
 Servono solo in produzione. Senza, il resto del sito funziona.

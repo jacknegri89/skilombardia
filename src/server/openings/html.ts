@@ -1,6 +1,6 @@
 /** Lettura minima dell'HTML dei gestori: righe di testo e righe di tabella, senza eseguire nulla. */
 
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", agrave: "à", egrave: "è", eacute: "é", igrave: "ì", ograve: "ò", ugrave: "ù" };
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", agrave: "à", egrave: "è", eacute: "é", igrave: "ì", ograve: "ò", ugrave: "ù", euro: "€" };
 const HIDDEN = /<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi;
 const BLOCK = /<\/?(p|div|li|ul|ol|tr|td|th|table|section|article|header|footer|h[1-6]|br|dt|dd|dl|figure|a|button)\b[^>]*>/gi;
 

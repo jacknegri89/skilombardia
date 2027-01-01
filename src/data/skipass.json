@@ -1,1 +1,1575 @@
-{"piani-di-bobbio":{"website":"https://pianidibobbio.com/it/","buyUrl":"https://shop.pianidibobbio.com/","ticketsUrl":"https://pianidibobbio.com/it/prezzi-orari/barzio-piani-di-bobbio","statusUrl":"https://pianidibobbio.com/it/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione (cassa, data fissa)","euro":49,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione (cassa, data fissa)","euro":41,"kind":"giornaliero"},{"label":"Giornaliero bambino 0-12, alta stagione","euro":27,"kind":"ridotto"},{"label":"4 ore adulto, alta stagione","euro":47,"kind":"mezza-giornata"},{"label":"2 giorni consecutivi adulto, alta stagione","euro":94,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":790,"kind":"stagionale"}],"pricesSource":"https://pianidibobbio.com/it/prezzi-orari/barzio-piani-di-bobbio","webcams":[{"name":"Panorama Piani di Bobbio","pageUrl":"https://pianidibobbio.com/it/ski-area/webcam","imageUrl":"https://live-image.panomax.com/cams/1390/recent_reduced.jpg","embedUrl":"https://pianidibobbio.panomax.com/"},{"name":"Chiavello","pageUrl":"https://pianidibobbio.com/it/ski-area/webcam","imageUrl":"https://live-image.panomax.com/cams/4650/recent_reduced.jpg","embedUrl":"https://pianidibobbio.panomax.com/chiavello/"},{"name":"Ceresola","pageUrl":"https://pianidibobbio.com/it/ski-area/webcam","imageUrl":"https://live-image.panomax.com/cams/4608/recent_reduced.jpg","embedUrl":"https://pianidibobbio.panomax.com/ceresola/"}],"note":"Lo skipass venduto a Barzio comprende la cabinovia andata e ritorno."},"foppolo-carona":{"website":"https://belmont-alpidibergamo.it/","buyUrl":"https://ticket.belmont-alpidibergamo.it/it/Inverno/negozio","ticketsUrl":"https://belmont-alpidibergamo.it/skipass","statusUrl":null,"season":"2026/27","dynamic":true,"prices":[{"label":"Giornaliero adulto, alta stagione (26/12-6/1 e 6-14/2)","euro":46,"kind":"giornaliero"},{"label":"Giornaliero adulto, weekend e festivi","euro":44,"kind":"giornaliero"},{"label":"Giornaliero adulto, feriale","euro":33,"kind":"giornaliero"},{"label":"Pomeridiano adulto dalle 12:30, non alta stagione","euro":35,"kind":"mezza-giornata"},{"label":"Giornaliero junior (2011-2019), alta stagione","euro":36,"kind":"ridotto"},{"label":"Stagionale adulto","euro":729,"kind":"stagionale"}],"pricesSource":"https://belmont-alpidibergamo.it/skipass","webcams":[],"note":"Foppolo e Carona sono un unico comprensorio; in cassa i prezzi sono questi, online sono previste tariffe scontate."},"madesimo":{"website":"https://www.skiareavalchiavenna.it/","buyUrl":"https://skiareavalchiavenna.axess.shop/it/Tickets","ticketsUrl":"https://www.skiareavalchiavenna.it/prezzi/","statusUrl":"https://www.skiareavalchiavenna.it/bollettino-neve-valanghe/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":59,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":56,"kind":"giornaliero"},{"label":"Mattiniero o pomeridiano adulto, alta stagione","euro":49,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":47,"kind":"ridotto"},{"label":"2 giorni adulto, alta stagione","euro":113,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":877,"kind":"stagionale"}],"pricesSource":"https://www.skiareavalchiavenna.it/prezzi/","webcams":[{"name":"Larici","pageUrl":"https://www.skiareavalchiavenna.it/webcams/","imageUrl":null,"embedUrl":"https://webcam.skiareavalchiavenna.it/embed/cam2-larici"},{"name":"Motta","pageUrl":"https://www.skiareavalchiavenna.it/webcams/","imageUrl":null,"embedUrl":"https://webcam.skiareavalchiavenna.it/embed/cam1-motta"},{"name":"Lago Azzurro","pageUrl":"https://www.skiareavalchiavenna.it/webcams/","imageUrl":null,"embedUrl":"https://webcam.skiareavalchiavenna.it/embed/cam4-lagoazzurro"},{"name":"Arlecchino","pageUrl":"https://www.skiareavalchiavenna.it/webcams/","imageUrl":null,"embedUrl":"https://webcam.skiareavalchiavenna.it/embed/cam3-arlecchino"}],"note":null},"valmalenco":{"website":"https://valmalencoskiresort.com/","buyUrl":"https://valmalencoskiresort.axess.shop/it/Tickets","ticketsUrl":"https://valmalencoskiresort.com/it/valmalenco-ski-resort/info-tariffe/tariffe-orari/","statusUrl":"https://valmalencoskiresort.com/sciare/piste-impianti-valmalenco/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":58,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":45,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":50,"kind":"mezza-giornata"},{"label":"3 ore adulto, alta stagione","euro":44,"kind":"mezza-giornata"},{"label":"Stagionale adulto","euro":950,"kind":"stagionale"}],"pricesSource":"https://valmalencoskiresort.com/it/valmalenco-ski-resort/info-tariffe/tariffe-orari/","webcams":[{"name":"Alpe Palù, ski area","pageUrl":"https://valmalencoskiresort.com/meteo-webcam-valmalenco/","imageUrl":"https://montagnaitalia.it/webcam/original/Skiarea%20Valmalenco%201.jpg","embedUrl":null},{"name":"Campo scuola","pageUrl":"https://valmalencoskiresort.com/meteo-webcam-valmalenco/","imageUrl":"https://www.montagnaitalia.it/webcam/original/valmalenco1.jpg","embedUrl":null},{"name":"Lago Palù","pageUrl":"https://valmalencoskiresort.com/meteo-webcam-valmalenco/","imageUrl":"https://montagnaitalia.it/webcam/original/LagoPalu.jpg","embedUrl":null}],"note":null},"livigno":{"website":"https://www.skipasslivigno.com/","buyUrl":"https://shop.skipasslivigno.com/it/winter/negozio","ticketsUrl":"https://www.skipasslivigno.com/it/tariffe-skipass-livigno/","statusUrl":"https://www.skipasslivigno.com/it/impianti-e-piste/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":74.5,"kind":"giornaliero"},{"label":"Giornaliero adulto, stagione","euro":66,"kind":"giornaliero"},{"label":"Giornaliero adulto, promozionale","euro":51.5,"kind":"giornaliero"},{"label":"Mattiniero o pomeridiano adulto, alta stagione","euro":59,"kind":"mezza-giornata"},{"label":"2 giorni adulto, alta stagione","euro":143.5,"kind":"plurigiornaliero"},{"label":"6 giorni adulto, alta stagione","euro":374.5,"kind":"plurigiornaliero"}],"pricesSource":"https://www.skipasslivigno.com/app/uploads/2020/06/TARIFFE-SKIPASS-LIVIGNO-2026_2027-Listino-Ufficiale.pdf","webcams":[{"name":"Carosello 3000, intermedia","pageUrl":"https://www.skipasslivigno.com/it/webcam/","imageUrl":"https://www.carosello3000.com/webcam/livignodaintermedia.jpg","embedUrl":null},{"name":"Mottolino, panoramica","pageUrl":"https://www.skipasslivigno.com/it/webcam/","imageUrl":"https://widgets.mottolino.com/media/webcam/panomax/hires.jpg","embedUrl":null}],"note":"Skipass valido su entrambi i versanti; esiste anche lo skipass Alta Valtellina."},"bormio":{"website":"https://www.bormioski.eu/","buyUrl":"https://shop.bormioski.eu/","ticketsUrl":"https://www.bormioski.eu/bormio-skipass/","statusUrl":"https://www.bormioski.eu/info-impianti-e-piste/","season":"2026/27","dynamic":true,"prices":[{"label":"Giornaliero adulto, alta stagione (26/12-8/1 e 30/1-29/3)","euro":65,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":59,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":60,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":33,"kind":"ridotto"},{"label":"6 giorni adulto, alta stagione","euro":342,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":830,"kind":"stagionale"}],"pricesSource":"https://www.bormioski.eu/bormio-skipass/","webcams":[{"name":"Ski area Bormio","pageUrl":"https://www.bormioski.eu/webcam-bormio/","imageUrl":"https://cdn.skylinewebcams.com/live386.jpg","embedUrl":null},{"name":"Pista Stelvio","pageUrl":"https://www.bormioski.eu/webcam-bormio/","imageUrl":"https://cdn.skylinewebcams.com/live565.jpg","embedUrl":null},{"name":"Bormio 2000","pageUrl":"https://www.bormioski.eu/webcam-bormio/","imageUrl":"https://cdn.skylinewebcams.com/live401.jpg","embedUrl":null},{"name":"Panorama Bormio (feratel)","pageUrl":"https://www.bormioski.eu/webcam-bormio/","imageUrl":null,"embedUrl":null}],"note":"Il Bormio Skipass vale anche a Santa Caterina e Cima Piazzi-San Colombano; online i prezzi sono dinamici, quelli indicati sono di listino."},"santa-caterina":{"website":"https://www.santacaterina.it/","buyUrl":"https://shop.bormioski.eu/","ticketsUrl":"https://www.bormioski.eu/bormio-skipass/","statusUrl":"https://www.santacaterinaimpianti.it/apertura-impianti-e-piste/","season":"2026/27","dynamic":true,"prices":[{"label":"Giornaliero adulto, alta stagione (26/12-8/1 e 30/1-29/3)","euro":65,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":59,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":60,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":33,"kind":"ridotto"},{"label":"2 giorni adulto, comprensorio Bormio, alta stagione","euro":124,"kind":"plurigiornaliero"},{"label":"Stagionale adulto Bormio Skipass","euro":830,"kind":"stagionale"}],"pricesSource":"https://www.bormioski.eu/bormio-skipass/","webcams":[{"name":"Sunny Valley","pageUrl":"https://www.santacaterina.it/webcam/santa-caterina-valfurva-sunny-valley.html","imageUrl":"https://live-image.panomax.com/cams/1029/recent_reduced.jpg","embedUrl":"https://sunnyvalley.panomax.com/"},{"name":"Santa Caterina, Plaghera","pageUrl":"https://www.santacaterina.it/webcam/santa-caterina-plaghera.html","imageUrl":"https://live-image.panomax.com/cams/2146/recent_reduced.jpg","embedUrl":"https://santacaterinavalfurva.panomax.com/"}],"note":"Skipass venduto da Bormio Ski; il plurigiornaliero vale anche a Bormio e Cima Piazzi. Il sito santacaterina.it è quello turistico della Pro Loco."},"ponte-di-legno-tonale":{"website":"https://www.pontedilegnotonale.com/it/","buyUrl":"https://shop.pontedilegnotonale.com/skipass","ticketsUrl":"https://www.pontedilegnotonale.com/it/skipass/prezzi-skipass/","statusUrl":"https://www.pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/impianti/","season":"2026/27","dynamic":true,"prices":[{"label":"Giornaliero adulto, alta stagione (26/12-10/1)","euro":70,"kind":"giornaliero"},{"label":"Giornaliero adulto, stagione (11/1-5/2)","euro":66,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione (26/12-10/1)","euro":58,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":56,"kind":"ridotto"},{"label":"2 giorni adulto, alta stagione","euro":128,"kind":"plurigiornaliero"}],"pricesSource":"https://www.pontedilegnotonale.com/it/skipass/prezzi-skipass/","webcams":[{"name":"Passo Tonale","pageUrl":"https://www.pontedilegnotonale.com/it/webcam/","imageUrl":"https://live-image.panomax.com/cams/10583/recent_reduced.jpg","embedUrl":"https://pontedilegnotonale.panomax.com/passodeltonale"},{"name":"Ponte di Legno","pageUrl":"https://www.pontedilegnotonale.com/it/webcam/","imageUrl":"https://live-image.panomax.com/cams/10524/recent_reduced.jpg","embedUrl":"https://pontedilegnotonale.panomax.com/pontedilegno"},{"name":"Ghiacciaio Presena","pageUrl":"https://www.pontedilegnotonale.com/it/webcam/","imageUrl":"https://www.pontedilegnotonale.com/api/webcams/proxy/2033","embedUrl":null},{"name":"Lago Valbiolo","pageUrl":"https://www.pontedilegnotonale.com/it/webcam/","imageUrl":"https://www.pontedilegnotonale.com/api/webcams/proxy/2079","embedUrl":null}],"note":"Prezzi di listino; con Smart Skipass online sconto dinamico fino al 25%."},"aprica":{"website":"https://www.apricaonline.com/","buyUrl":"https://shop.apricaonline.com/","ticketsUrl":"https://www.apricaonline.com/it/vivere-la-montagna/vivere-la-montagna-inverno/impianti","statusUrl":"https://www.apricaonline.com/it/situazione-neve-e-piste","season":"2026/27","dynamic":true,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":59,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":53,"kind":"giornaliero"},{"label":"Giornaliero junior, alta stagione","euro":46,"kind":"ridotto"},{"label":"6 giorni adulto, alta stagione","euro":286,"kind":"plurigiornaliero"},{"label":"Stagionale adulto, listino","euro":930,"kind":"stagionale"}],"pricesSource":"https://www.apricaonline.com/it/vivere-la-montagna/vivere-la-montagna-inverno/impianti","webcams":[{"name":"Panoramica","pageUrl":"https://www.apricaonline.com/it/webcam","imageUrl":"https://embed.skylinewebcams.com/img/4632.jpg","embedUrl":null},{"name":"Valletta","pageUrl":"https://www.apricaonline.com/it/webcam","imageUrl":"https://www.apricaonline.com/apricawebcam_now/?f=aprica2.jpg","embedUrl":null},{"name":"Pian di Gembro","pageUrl":"https://www.apricaonline.com/it/webcam","imageUrl":"https://webcam.cmtirano.so.it/webcam2.jpg","embedUrl":null},{"name":"Campetti","pageUrl":"https://www.apricaonline.com/it/webcam","imageUrl":null,"embedUrl":"https://www.liveincam.com/?w=465"}],"note":"Online tariffe dinamiche, scontate fino al 30% rispetto al listino."},"colere":{"website":"https://www.colere.it/","buyUrl":"https://skipass.colere.it/","ticketsUrl":"https://www.colere.it/skipass","statusUrl":"https://www.colere.it/impianti","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":49,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":38,"kind":"giornaliero"},{"label":"5 ore adulto, alta stagione","euro":45,"kind":"mezza-giornata"},{"label":"Giornaliero junior 9-14, alta stagione","euro":37,"kind":"ridotto"},{"label":"2 giorni consecutivi adulto, bassa stagione","euro":72,"kind":"plurigiornaliero"}],"pricesSource":"https://www.colere.it/skipass","webcams":[{"name":"Cima Bianca","pageUrl":"https://www.colere.it/webcam","imageUrl":null,"embedUrl":null},{"name":"Ferrantino","pageUrl":"https://www.colere.it/webcam","imageUrl":null,"embedUrl":null},{"name":"Polzone","pageUrl":"https://www.colere.it/webcam","imageUrl":null,"embedUrl":null}],"note":"La pagina inglese riporta date e prezzi vecchi: fa fede quella italiana."},"monte-pora":{"website":"https://www.montepora.com/","buyUrl":"https://montepora.axess.shop/it/Tickets","ticketsUrl":"https://www.montepora.com/skipass/","statusUrl":"https://www.montepora.com/impianti/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":44,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":31,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":39,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":33,"kind":"ridotto"},{"label":"2 giorni adulto (Monte Pora e Presolana)","euro":76,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":649,"kind":"stagionale"}],"pricesSource":"https://www.montepora.com/skipass/","webcams":[{"name":"Cima Pora","pageUrl":"https://www.montepora.com/webcam/","imageUrl":"https://live-image.panomax.com/cams/3642/recent_reduced.jpg","embedUrl":"https://montepora.panomax.com/cimapora"},{"name":"Pian del Termen","pageUrl":"https://www.montepora.com/webcam/","imageUrl":"https://live-image.panomax.com/cams/3651/recent_reduced.jpg","embedUrl":"https://montepora.panomax.com/piandeltermen"},{"name":"Pian de l'Asen","pageUrl":"https://www.montepora.com/webcam/","imageUrl":null,"embedUrl":"https://montepora.panomax.com/piandelasen"},{"name":"Valzelli","pageUrl":"https://www.montepora.com/webcam/","imageUrl":null,"embedUrl":"https://montepora.panomax.com/valzelli"}],"note":"Acquistando online lo sconto minimo è del 7%."},"montecampione":{"website":"https://www.visitmontecampione.it/","buyUrl":null,"ticketsUrl":"https://www.visitmontecampione.it/ski-area-montecampione","statusUrl":"https://www.visitmontecampione.it/ski-area-montecampione","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto/junior, promo di Capodanno","euro":25,"kind":"promozione"},{"label":"Giornaliero baby, promo di Capodanno","euro":20,"kind":"ridotto"},{"label":"Stagionale adulto","euro":280,"kind":"stagionale"},{"label":"Stagionale junior","euro":230,"kind":"ridotto"}],"pricesSource":"https://www.visitmontecampione.it/ski-area-montecampione","webcams":[],"note":"Nessun acquisto online: giornalieri in biglietteria, stagionale con modulo sul sito del gestore, da cui viene il prezzo. Il listino giornaliero ordinario non è pubblicato come testo."},"cima-piazzi":{"website":"https://www.bormioski.eu/","buyUrl":"https://shop.bormioski.eu/","ticketsUrl":"https://www.bormioski.eu/bormio-skipass/","statusUrl":"https://www.bormioski.eu/info-impianti-e-piste/","season":"2026/27","dynamic":true,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":62,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":54,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":53,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":31,"kind":"ridotto"},{"label":"2 giorni adulto, alta stagione (3 ski area)","euro":124,"kind":"plurigiornaliero"},{"label":"Stagionale adulto Bormio Skipass","euro":830,"kind":"stagionale"}],"pricesSource":"https://www.bormioski.eu/wp-content/uploads/2026/09/Tariffario-Bormio-Skipass-26-27_ITA.pdf","webcams":[],"note":"Fa parte di Bormio Skipass; i prezzi indicati sono quelli in biglietteria, online variano di giorno in giorno."},"passo-stelvio":{"website":"https://www.passostelvio.eu/","buyUrl":null,"ticketsUrl":"https://pirovano.it/it/piste-impianti-stelvio/prezzi-skipass/","statusUrl":"https://pirovano.it/it/piste-impianti-stelvio/","season":"2026","dynamic":false,"prices":[{"label":"Giornaliero adulto, estate/autunno","euro":61,"kind":"giornaliero"},{"label":"Giornaliero fino a 12 anni e over 60","euro":52,"kind":"ridotto"},{"label":"2 giorni adulto","euro":116,"kind":"plurigiornaliero"},{"label":"3 giorni adulto","euro":166,"kind":"plurigiornaliero"},{"label":"6 giorni adulto","euro":267,"kind":"plurigiornaliero"}],"pricesSource":"https://pirovano.it/it/piste-impianti-stelvio/prezzi-skipass/","webcams":[{"name":"Il valico","pageUrl":"https://pirovano.it/it/webcam-stelvio/","imageUrl":"https://www.pirovano.it/webcams/stelviolive_11.jpg","embedUrl":null},{"name":"Impianti dal passo","pageUrl":"https://pirovano.it/it/webcam-stelvio/","imageUrl":"https://www.pirovano.it/webcams/stelviolive_01.jpg","embedUrl":null},{"name":"Vista dal Pirovano","pageUrl":"https://pirovano.it/it/webcam-stelvio/","imageUrl":"https://www.pirovano.it/webcams/stelviolive_05.jpg","embedUrl":null}],"note":"Sci estivo: chiuso in inverno. Listino estate/autunno 2026 (30 maggio - 1 novembre 2026)."},"lizzola":{"website":"https://nuovalizzola.it/","buyUrl":null,"ticketsUrl":"https://nuovalizzola.it/tariffe-skipass-lizzola/","statusUrl":"https://nuovalizzola.it/impianti-sciistici-bergamo/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, festivo","euro":40,"kind":"giornaliero"},{"label":"Giornaliero adulto, feriale","euro":30,"kind":"giornaliero"},{"label":"4 ore adulto, festivo","euro":34,"kind":"mezza-giornata"},{"label":"Giornaliero ragazzi 10-17, festivo","euro":30,"kind":"ridotto"},{"label":"2 giorni adulto, festivo","euro":70,"kind":"plurigiornaliero"},{"label":"Stagionale adulto (prima fascia di vendita)","euro":399,"kind":"stagionale"}],"pricesSource":"https://nuovalizzola.it/tariffe-skipass-lizzola/","webcams":[{"name":"Quota 2000","pageUrl":"https://nuovalizzola.it/webcam-lizzola/?stagione=inverno","imageUrl":"https://www.rifugiocampel.it/images/webcam/quota2000.jpg","embedUrl":null},{"name":"Campetto","pageUrl":"https://nuovalizzola.it/webcam-lizzola/?stagione=inverno","imageUrl":"https://www.rifugiocampel.it/images/webcam/campetto.jpg","embedUrl":null},{"name":"Rambasi","pageUrl":"https://nuovalizzola.it/webcam-lizzola/?stagione=inverno","imageUrl":"https://www.rifugiocampel.it/images/webcam/rambasi.jpg","embedUrl":null},{"name":"Casa","pageUrl":"https://nuovalizzola.it/webcam-lizzola/?stagione=inverno","imageUrl":"https://www.rifugiocampel.it/images/webcam/casa.jpg","embedUrl":null}],"note":null},"borno":{"website":"https://www.bornomontealtissimo.it/","buyUrl":"https://bornomontealtissimo.dahu.online/","ticketsUrl":"https://www.bornomontealtissimo.it/tariffe","statusUrl":"https://www.bornomontealtissimo.it/esplora-borno-monte-altissimo/situazione-piste","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":38,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":34,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":34,"kind":"mezza-giornata"},{"label":"Giornaliero junior, alta stagione","euro":33,"kind":"ridotto"},{"label":"2 giorni adulto, alta stagione","euro":75,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":520,"kind":"stagionale"}],"pricesSource":"https://www.bornomontealtissimo.it/tariffe","webcams":[{"name":"Rifugio Monte Altissimo","pageUrl":"https://www.bornomontealtissimo.it/webcam","imageUrl":"https://www.bornomontealtissimo.it/webcamuploadftp/webcam01/webcam.jpg","embedUrl":null},{"name":"Partenza Ogne","pageUrl":"https://www.bornomontealtissimo.it/webcam","imageUrl":"https://www.bornomontealtissimo.it/webcamuploadftp/webcam02/webcam.jpg","embedUrl":null},{"name":"Direttissima","pageUrl":"https://www.bornomontealtissimo.it/webcam","imageUrl":"https://www.bornomontealtissimo.it/webcamuploadftp/webcam03/webcam.jpg","embedUrl":null},{"name":"Plai","pageUrl":"https://www.bornomontealtissimo.it/webcam","imageUrl":"https://www.bornomontealtissimo.it/webcamuploadftp/webcam04/webcam.jpg","embedUrl":null}],"note":null},"piazzatorre":{"website":"https://www.piazzatorreskiarea.com/","buyUrl":null,"ticketsUrl":"https://www.piazzatorreskiarea.com/approfondimento/MjA/Listino-Skipass-","statusUrl":"https://www.piazzatorreskiarea.com/piste_impianti.php","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, festivo/alta stagione","euro":30,"kind":"giornaliero"},{"label":"Giornaliero adulto, feriale","euro":20,"kind":"giornaliero"},{"label":"4 ore adulto, festivo","euro":25,"kind":"mezza-giornata"},{"label":"Giornaliero junior/senior, festivo","euro":25,"kind":"ridotto"},{"label":"2 giorni adulto consecutivi","euro":56,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":390,"kind":"stagionale"}],"pricesSource":"https://www.piazzatorreskiarea.com/backoffice/system/mod/news/file/739716.jpeg","webcams":[{"name":"Torcole, camera 1","pageUrl":"https://www.piazzatorreskiarea.com/meteo_webcam.php","imageUrl":"https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/008.jpg","embedUrl":null},{"name":"Torcole, camera 2","pageUrl":"https://www.piazzatorreskiarea.com/meteo_webcam.php","imageUrl":"https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/015.jpg","embedUrl":null},{"name":"Torcole, camera 3","pageUrl":"https://www.piazzatorreskiarea.com/meteo_webcam.php","imageUrl":"https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/019.jpg","embedUrl":null},{"name":"Torcole, camera 4","pageUrl":"https://www.piazzatorreskiarea.com/meteo_webcam.php","imageUrl":"https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/018.jpg","embedUrl":null}],"note":"Apertura annunciata dal 26 dicembre 2026."},"teglio":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Impianti di Prato Valentino indicati come fermi; nessun sito ufficiale del gestore né listino 2026/27 trovato."},"bagolino":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Impianti del Gaver fermi (restano fondo, ciaspole e scialpinismo); nessun sito ufficiale di un gestore degli impianti."},"maniva":{"website":"https://www.manivaski.it/","buyUrl":"https://manivaski.skiperformance.com/","ticketsUrl":"https://www.manivaski.it/ski-area/skipass/index.php?season=winter","statusUrl":"https://www.manivaski.it/ski-area/piste-impianti/index.php?season=winter","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, alta stagione","euro":40,"kind":"giornaliero"},{"label":"Giornaliero adulto, bassa stagione","euro":34,"kind":"giornaliero"},{"label":"4 ore adulto, alta stagione","euro":37,"kind":"mezza-giornata"},{"label":"Giornaliero ragazzo, alta stagione","euro":34,"kind":"ridotto"},{"label":"2 giorni adulto, alta stagione","euro":69,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":480,"kind":"stagionale"}],"pricesSource":"https://www.manivaski.it/ski-area/skipass/index.php?season=winter","webcams":[{"name":"Panoramica Chalet Maniva","pageUrl":"https://www.manivaski.it/webcam/index.php","imageUrl":null,"embedUrl":null},{"name":"Panoramica Hotel Bonardi","pageUrl":"https://www.manivaski.it/webcam/index.php","imageUrl":null,"embedUrl":null},{"name":"Dasdana","pageUrl":"https://www.manivaski.it/webcam/index.php","imageUrl":null,"embedUrl":null},{"name":"Maniva Igloo","pageUrl":"https://www.manivaski.it/webcam/index.php","imageUrl":null,"embedUrl":null}],"note":"Il gestore segnala apertura parziale con tariffe ridotte e consiglia l'acquisto in biglietteria."},"pescegallo":{"website":"https://www.pescegallovalgerola.it/fupes/","buyUrl":null,"ticketsUrl":"https://www.pescegallovalgerola.it/fupes/inverno/tariffe-skipass/","statusUrl":"https://www.pescegallovalgerola.it/fupes/servizi/servizi-utili/impianti-fupes/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, festivo","euro":36,"kind":"giornaliero"},{"label":"Giornaliero adulto, feriale","euro":26,"kind":"giornaliero"},{"label":"4 ore adulto, festivo","euro":33,"kind":"mezza-giornata"},{"label":"Giornaliero ragazzi, festivo","euro":30,"kind":"ridotto"},{"label":"Stagionale adulto","euro":390,"kind":"stagionale"},{"label":"Stagionale adulto promo entro 31/12/2026","euro":310,"kind":"stagionale"}],"pricesSource":"https://www.pescegallovalgerola.it/fupes/inverno/tariffe-skipass/","webcams":[{"name":"Salmurano","pageUrl":"https://www.pescegallovalgerola.it/fupes/webcam-salmurano/","imageUrl":"https://www.pescegallovalgerola.it/webcam/webcam/fupeswc1.jpg","embedUrl":null},{"name":"Pescegallo","pageUrl":"https://www.pescegallovalgerola.it/fupes/webcam-pescegallo/","imageUrl":"https://www.pescegallovalgerola.it/webcam/webcam/fupeswc2.jpg","embedUrl":null},{"name":"Gallopark","pageUrl":"https://www.pescegallovalgerola.it/fupes/webcam-gallopark/","imageUrl":"https://www.pescegallovalgerola.it/webcam/webcam/fupeswc3.jpg","embedUrl":null}],"note":null},"spiazzi-di-gromo":{"website":"https://www.spiazzidigromo.it/","buyUrl":"https://spiazzidigromo.dahu.online/","ticketsUrl":"https://www.spiazzidigromo.it/tariffe.html","statusUrl":"https://www.spiazzidigromo.it/","season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto, festivo","euro":35,"kind":"giornaliero"},{"label":"Giornaliero adulto, feriale","euro":23,"kind":"giornaliero"},{"label":"4 ore adulto, festivo","euro":27,"kind":"mezza-giornata"},{"label":"Giornaliero ragazzi 9-16, festivo","euro":23,"kind":"ridotto"},{"label":"2 giorni adulto, periodo festivo","euro":64,"kind":"plurigiornaliero"},{"label":"Stagionale adulto","euro":449,"kind":"stagionale"}],"pricesSource":"https://www.spiazzidigromo.it/tariffe.html","webcams":[{"name":"Rifugio Vodala (1650 m)","pageUrl":"https://www.spiazzidigromo.it/webcam.html","imageUrl":"https://www.spiazzidigromo.it/joomla/webcam/current2.jpg","embedUrl":null},{"name":"Piazzale Avert (1120 m)","pageUrl":"https://www.spiazzidigromo.it/webcam.html","imageUrl":"https://www.spiazzidigromo.it/joomla/webcam/current.jpg","embedUrl":null}],"note":"Impianti aperti tutti i giorni dal 26 dicembre 2026."},"san-simone":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Seggiovie ferme (al 30 novembre 2026 ancora chiuse); nessun sito ufficiale di un gestore né listino."},"pian-del-poggio":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Nessun sito ufficiale del gestore degli impianti né listino 2026/27 trovato."},"val-palot":{"website":"https://www.valpalotski.com/","buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Impianti chiusi allo sci alpino dalla stagione 2025/26: società di gestione in liquidazione e attrezzature vendute (fonte: neveitalia.it); il sito indicato è quello dello sci club."},"pian-delle-betulle":{"website":"https://www.pianibetulle.com/it/prezzi-e-orari-pian-delle-betulle","buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[{"name":"Pian delle Betulle","pageUrl":"https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Pian-delle-Betulle.html","imageUrl":null,"embedUrl":"https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Pian-delle-Betulle.html"},{"name":"Cimone di Margno e impianti","pageUrl":"https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Cimone1.html","imageUrl":null,"embedUrl":"https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Cimone1.html"}],"note":"Stagione avviata a Natale 2026 con seggiovia ferma al 27/12 (Valsassinanews); listino skipass 2026/27 non trovato. La funivia Margno–Betulle si paga a parte (8 € a corsa)."},"monte-poieto":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Chiuso: bidonvia ferma dal gennaio 2024 e smontata nell'agosto 2025, rifugio chiuso (L'Eco di Bergamo); il dominio montepoieto.it non risponde più."},"presolana":{"website":"https://www.presolana.family/","buyUrl":null,"ticketsUrl":"https://www.presolana.family/ski-pass","statusUrl":"https://www.presolana.family/","season":"2025/26","dynamic":false,"prices":[{"label":"Giornaliero adulto, festivi e alta stagione","euro":32,"kind":"giornaliero"},{"label":"Giornaliero adulto, feriale","euro":24,"kind":"giornaliero"},{"label":"4 ore adulto, festivo","euro":25,"kind":"mezza-giornata"},{"label":"3 ore adulto, festivo","euro":22,"kind":"mezza-giornata"},{"label":"Giornaliero junior 8-15 anni, festivo","euro":21,"kind":"ridotto"},{"label":"Giornaliero baby 3-7 anni, festivo","euro":17,"kind":"ridotto"}],"pricesSource":"https://www.presolana.family/ski-pass","webcams":[{"name":"Donico 1200 m","pageUrl":"https://www.presolana.family/","imageUrl":"https://www.presolana.family/webcam/presolanadonico.jpg","embedUrl":null},{"name":"Giogo 1250 m","pageUrl":"https://www.presolana.family/","imageUrl":"https://www.presolana.family/webcam/presolanagiogo.jpg","embedUrl":null}],"note":"Il listino pubblicato è ancora quello 2025/26; skipass in biglietteria, nessuna vendita online. Esiste uno stagionale unico con Monte Pora."},"selvino":{"website":"https://www.selvinosport.it/","buyUrl":null,"ticketsUrl":"https://www.selvinosport.it/impianti-e-noleggio-sci/","statusUrl":null,"season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero adulto","euro":18,"kind":"giornaliero"},{"label":"Mattiniero (9-13)","euro":12,"kind":"mezza-giornata"},{"label":"Pomeridiano","euro":12,"kind":"mezza-giornata"},{"label":"Solo tappeto pista didattica, giornaliero","euro":9,"kind":"ridotto"},{"label":"Solo tappeto, mezza giornata","euro":6,"kind":"mezza-giornata"}],"pricesSource":"https://www.selvinosport.it/impianti-e-noleggio-sci/","webcams":[],"note":"Quota bassa: apertura legata alla neve (nessuna sciata di fatto nell'inverno 2025/26). Gestione degli impianti messa a bando nel 2026."},"passo-forcora":{"website":"https://www.forcoraski.it/","buyUrl":null,"ticketsUrl":"https://www.forcoraski.it/sci-alpino/","statusUrl":"https://www.forcoraski.it/","season":"2025/26","dynamic":false,"prices":[{"label":"Giornaliero adulto","euro":20,"kind":"giornaliero"},{"label":"Mattiniero o pomeridiano adulto","euro":12,"kind":"mezza-giornata"},{"label":"Giornaliero ragazzi 6-14 anni","euro":12,"kind":"ridotto"},{"label":"Mezza giornata ragazzi 6-14 anni","euro":10,"kind":"ridotto"}],"pricesSource":"https://www.forcoraski.it/sci-alpino/","webcams":[],"note":"Apre nei weekend e festivi solo con neve naturale; il sito riporta ancora 'impianto chiuso per chiusura stagionale'."},"schilpario":{"website":"https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/","buyUrl":null,"ticketsUrl":"https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/","statusUrl":"https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/","season":"2025/26","dynamic":false,"prices":[{"label":"Giornaliero","euro":22,"kind":"giornaliero"},{"label":"4 ore","euro":15,"kind":"mezza-giornata"},{"label":"2 ore","euro":9,"kind":"mezza-giornata"}],"pricesSource":"https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/","webcams":[{"name":"Schilpario, Pista degli Abeti","pageUrl":"https://www.valdiscalve.it/webcam/","imageUrl":"https://webcam-pista.up.railway.app/uploads/latest.jpg","embedUrl":null}],"note":"Serve la tessera ricaricabile ALFI (2 €); valido anche lo skipass regionale Ski'n Lombardia. Aggiornamenti sull'apertura sulla pagina Facebook del gestore."},"lanzo-intelvi":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Sighignola: gestore Società Monte Sighignola (tel. 348 5657192), senza sito ufficiale trovato; apre solo se ci sono neve o condizioni per innevare. Listino 2026/27 non trovato."},"alpe-cainallo":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":null,"dynamic":false,"prices":[],"pricesSource":null,"webcams":[],"note":"Chiuso: skilift dismessi da anni e tapis roulant fermo dallo scioglimento dell'associazione Esino 2000 (ottobre 2024)."},"conca-dell-alben":{"website":null,"buyUrl":null,"ticketsUrl":null,"statusUrl":null,"season":"2026/27","dynamic":false,"prices":[{"label":"Giornaliero sciovia","euro":20,"kind":"giornaliero"},{"label":"Mattino o pomeriggio","euro":15,"kind":"mezza-giornata"},{"label":"Stagionale sciovia","euro":150,"kind":"stagionale"},{"label":"Stagionale residenti Oltre il Colle e Serina","euro":130,"kind":"stagionale"}],"pricesSource":"https://www.visitoltreilcolle.it/cosa-fare/impianti-risalita-zambla","webcams":[],"note":"Skilift aperto dal 26/12/2026, gestito dallo Sci Club Valserina (il vecchio sito non va usato). Tariffe da portale locale non ufficiale che cita la delibera comunale n. 43 del 10/11/2026."},"piani-di-artavaggio":{"website":"https://www.pianidiartavaggio.it/","buyUrl":null,"ticketsUrl":"https://www.pianidiartavaggio.it/funivia-piani-artavaggio/","statusUrl":"https://www.pianibetulle.com/it/prezzi-orari/artavaggio","season":"2026/27","dynamic":false,"prices":[{"label":"Tapis roulant, giornaliero","euro":17,"kind":"giornaliero"}],"pricesSource":"https://www.pianidiartavaggio.it/funivia-piani-artavaggio/","webcams":[{"name":"Rifugio Casari, piste da sci","pageUrl":"https://www.pianidiartavaggio.it/webcam/","imageUrl":"https://embed.skylinewebcams.com/media.php?id=4627","embedUrl":null},{"name":"Rifugio Sassi Castelli, area bob","pageUrl":"https://www.pianidiartavaggio.it/webcam/","imageUrl":"https://rifugiosassicastelli.it/webcam01-artavaggio-sassi-castelli.jpg","embedUrl":null},{"name":"Rifugio Nicola, Resegone","pageUrl":"https://www.pianidiartavaggio.it/webcam/","imageUrl":"https://www.tlmservice.it/meteo/webcam-nicola.jpg","embedUrl":null},{"name":"Rifugio Nicola, Sodadura","pageUrl":"https://www.pianidiartavaggio.it/webcam/","imageUrl":"https://www.tlmservice.it/meteo/webcam-nicola2.jpg","embedUrl":null}],"note":"Tapis roulant aperti dal 26/12/2026. Si sale con la funivia Moggio–Artavaggio (9 € a corsa), pagata a parte."}}
+{
+ "piani-di-bobbio": {
+  "website": "https://pianidibobbio.com/it/",
+  "buyUrl": "https://shop.pianidibobbio.com/",
+  "ticketsUrl": "https://pianidibobbio.com/it/prezzi-orari/barzio-piani-di-bobbio",
+  "statusUrl": "https://pianidibobbio.com/it/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione (cassa, data fissa)",
+    "euro": 49,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione (cassa, data fissa)",
+    "euro": 41,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero bambino 0-12, alta stagione",
+    "euro": 27,
+    "kind": "ridotto"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 47,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "2 giorni consecutivi adulto, alta stagione",
+    "euro": 94,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 790,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://pianidibobbio.com/it/prezzi-orari/barzio-piani-di-bobbio",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Panorama Piani di Bobbio",
+    "pageUrl": "https://pianidibobbio.com/it/ski-area/webcam",
+    "imageUrl": "https://live-image.panomax.com/cams/1390/recent_reduced.jpg",
+    "embedUrl": "https://pianidibobbio.panomax.com/"
+   },
+   {
+    "name": "Chiavello",
+    "pageUrl": "https://pianidibobbio.com/it/ski-area/webcam",
+    "imageUrl": "https://live-image.panomax.com/cams/4650/recent_reduced.jpg",
+    "embedUrl": "https://pianidibobbio.panomax.com/chiavello/"
+   },
+   {
+    "name": "Ceresola",
+    "pageUrl": "https://pianidibobbio.com/it/ski-area/webcam",
+    "imageUrl": "https://live-image.panomax.com/cams/4608/recent_reduced.jpg",
+    "embedUrl": "https://pianidibobbio.panomax.com/ceresola/"
+   }
+  ],
+  "note": "Lo skipass venduto a Barzio comprende la cabinovia andata e ritorno."
+ },
+ "foppolo-carona": {
+  "website": "https://belmont-alpidibergamo.it/",
+  "buyUrl": "https://ticket.belmont-alpidibergamo.it/it/Inverno/negozio",
+  "ticketsUrl": "https://belmont-alpidibergamo.it/skipass",
+  "statusUrl": null,
+  "season": "2026/27",
+  "dynamic": true,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione (26/12-6/1 e 6-14/2)",
+    "euro": 46,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, weekend e festivi",
+    "euro": 44,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, feriale",
+    "euro": 33,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Pomeridiano adulto dalle 12:30, non alta stagione",
+    "euro": 35,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior (2011-2019), alta stagione",
+    "euro": 36,
+    "kind": "ridotto"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 729,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://belmont-alpidibergamo.it/skipass",
+  "checked": "2026-12-31",
+  "webcams": [],
+  "note": "Foppolo e Carona sono un unico comprensorio; in cassa i prezzi sono questi, online sono previste tariffe scontate."
+ },
+ "madesimo": {
+  "website": "https://www.skiareavalchiavenna.it/",
+  "buyUrl": "https://skiareavalchiavenna.axess.shop/it/Tickets",
+  "ticketsUrl": "https://www.skiareavalchiavenna.it/prezzi/",
+  "statusUrl": "https://www.skiareavalchiavenna.it/bollettino-neve-valanghe/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 59,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 56,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Mattiniero o pomeridiano adulto, alta stagione",
+    "euro": 49,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 47,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, alta stagione",
+    "euro": 113,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 877,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.skiareavalchiavenna.it/prezzi/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Larici",
+    "pageUrl": "https://www.skiareavalchiavenna.it/webcams/",
+    "imageUrl": null,
+    "embedUrl": "https://webcam.skiareavalchiavenna.it/embed/cam2-larici"
+   },
+   {
+    "name": "Motta",
+    "pageUrl": "https://www.skiareavalchiavenna.it/webcams/",
+    "imageUrl": null,
+    "embedUrl": "https://webcam.skiareavalchiavenna.it/embed/cam1-motta"
+   },
+   {
+    "name": "Lago Azzurro",
+    "pageUrl": "https://www.skiareavalchiavenna.it/webcams/",
+    "imageUrl": null,
+    "embedUrl": "https://webcam.skiareavalchiavenna.it/embed/cam4-lagoazzurro"
+   },
+   {
+    "name": "Arlecchino",
+    "pageUrl": "https://www.skiareavalchiavenna.it/webcams/",
+    "imageUrl": null,
+    "embedUrl": "https://webcam.skiareavalchiavenna.it/embed/cam3-arlecchino"
+   }
+  ],
+  "note": null
+ },
+ "valmalenco": {
+  "website": "https://valmalencoskiresort.com/",
+  "buyUrl": "https://valmalencoskiresort.axess.shop/it/Tickets",
+  "ticketsUrl": "https://valmalencoskiresort.com/it/valmalenco-ski-resort/info-tariffe/tariffe-orari/",
+  "statusUrl": "https://valmalencoskiresort.com/sciare/piste-impianti-valmalenco/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 58,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 45,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 50,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "3 ore adulto, alta stagione",
+    "euro": 44,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 950,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://valmalencoskiresort.com/it/valmalenco-ski-resort/info-tariffe/tariffe-orari/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Alpe Palù, ski area",
+    "pageUrl": "https://valmalencoskiresort.com/meteo-webcam-valmalenco/",
+    "imageUrl": "https://montagnaitalia.it/webcam/original/Skiarea%20Valmalenco%201.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Campo scuola",
+    "pageUrl": "https://valmalencoskiresort.com/meteo-webcam-valmalenco/",
+    "imageUrl": "https://www.montagnaitalia.it/webcam/original/valmalenco1.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Lago Palù",
+    "pageUrl": "https://valmalencoskiresort.com/meteo-webcam-valmalenco/",
+    "imageUrl": "https://montagnaitalia.it/webcam/original/LagoPalu.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": null
+ },
+ "livigno": {
+  "website": "https://www.skipasslivigno.com/",
+  "buyUrl": "https://shop.skipasslivigno.com/it/winter/negozio",
+  "ticketsUrl": "https://www.skipasslivigno.com/it/tariffe-skipass-livigno/",
+  "statusUrl": "https://www.skipasslivigno.com/it/impianti-e-piste/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 74.5,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, stagione",
+    "euro": 66,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, promozionale",
+    "euro": 51.5,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Mattiniero o pomeridiano adulto, alta stagione",
+    "euro": 59,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "2 giorni adulto, alta stagione",
+    "euro": 143.5,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "6 giorni adulto, alta stagione",
+    "euro": 374.5,
+    "kind": "plurigiornaliero"
+   }
+  ],
+  "pricesSource": "https://www.skipasslivigno.com/app/uploads/2020/06/TARIFFE-SKIPASS-LIVIGNO-2026_2027-Listino-Ufficiale.pdf",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Carosello 3000, intermedia",
+    "pageUrl": "https://www.skipasslivigno.com/it/webcam/",
+    "imageUrl": "https://www.carosello3000.com/webcam/livignodaintermedia.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Mottolino, panoramica",
+    "pageUrl": "https://www.skipasslivigno.com/it/webcam/",
+    "imageUrl": "https://widgets.mottolino.com/media/webcam/panomax/hires.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Skipass valido su entrambi i versanti; esiste anche lo skipass Alta Valtellina."
+ },
+ "bormio": {
+  "website": "https://www.bormioski.eu/",
+  "buyUrl": "https://shop.bormioski.eu/",
+  "ticketsUrl": "https://www.bormioski.eu/bormio-skipass/",
+  "statusUrl": "https://www.bormioski.eu/info-impianti-e-piste/",
+  "season": "2026/27",
+  "dynamic": true,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione (26/12-8/1 e 30/1-29/3)",
+    "euro": 65,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 59,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 60,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 33,
+    "kind": "ridotto"
+   },
+   {
+    "label": "6 giorni adulto, alta stagione",
+    "euro": 342,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 830,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.bormioski.eu/bormio-skipass/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Ski area Bormio",
+    "pageUrl": "https://www.bormioski.eu/webcam-bormio/",
+    "imageUrl": "https://cdn.skylinewebcams.com/live386.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Pista Stelvio",
+    "pageUrl": "https://www.bormioski.eu/webcam-bormio/",
+    "imageUrl": "https://cdn.skylinewebcams.com/live565.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Bormio 2000",
+    "pageUrl": "https://www.bormioski.eu/webcam-bormio/",
+    "imageUrl": "https://cdn.skylinewebcams.com/live401.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Panorama Bormio (feratel)",
+    "pageUrl": "https://www.bormioski.eu/webcam-bormio/",
+    "imageUrl": null,
+    "embedUrl": null
+   }
+  ],
+  "note": "Il Bormio Skipass vale anche a Santa Caterina e Cima Piazzi-San Colombano; online i prezzi sono dinamici, quelli indicati sono di listino."
+ },
+ "santa-caterina": {
+  "website": "https://www.santacaterina.it/",
+  "buyUrl": "https://shop.bormioski.eu/",
+  "ticketsUrl": "https://www.bormioski.eu/bormio-skipass/",
+  "statusUrl": "https://www.santacaterinaimpianti.it/apertura-impianti-e-piste/",
+  "season": "2026/27",
+  "dynamic": true,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione (26/12-8/1 e 30/1-29/3)",
+    "euro": 65,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 59,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 60,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 33,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, comprensorio Bormio, alta stagione",
+    "euro": 124,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto Bormio Skipass",
+    "euro": 830,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.bormioski.eu/bormio-skipass/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Sunny Valley",
+    "pageUrl": "https://www.santacaterina.it/webcam/santa-caterina-valfurva-sunny-valley.html",
+    "imageUrl": "https://live-image.panomax.com/cams/1029/recent_reduced.jpg",
+    "embedUrl": "https://sunnyvalley.panomax.com/"
+   },
+   {
+    "name": "Santa Caterina, Plaghera",
+    "pageUrl": "https://www.santacaterina.it/webcam/santa-caterina-plaghera.html",
+    "imageUrl": "https://live-image.panomax.com/cams/2146/recent_reduced.jpg",
+    "embedUrl": "https://santacaterinavalfurva.panomax.com/"
+   }
+  ],
+  "note": "Skipass venduto da Bormio Ski; il plurigiornaliero vale anche a Bormio e Cima Piazzi. Il sito santacaterina.it è quello turistico della Pro Loco."
+ },
+ "ponte-di-legno-tonale": {
+  "website": "https://www.pontedilegnotonale.com/it/",
+  "buyUrl": "https://shop.pontedilegnotonale.com/skipass",
+  "ticketsUrl": "https://www.pontedilegnotonale.com/it/skipass/prezzi-skipass/",
+  "statusUrl": "https://www.pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/impianti/",
+  "season": "2026/27",
+  "dynamic": true,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione (26/12-10/1)",
+    "euro": 70,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, stagione (11/1-5/2)",
+    "euro": 66,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione (26/12-10/1)",
+    "euro": 58,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 56,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, alta stagione",
+    "euro": 128,
+    "kind": "plurigiornaliero"
+   }
+  ],
+  "pricesSource": "https://www.pontedilegnotonale.com/it/skipass/prezzi-skipass/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Passo Tonale",
+    "pageUrl": "https://www.pontedilegnotonale.com/it/webcam/",
+    "imageUrl": "https://live-image.panomax.com/cams/10583/recent_reduced.jpg",
+    "embedUrl": "https://pontedilegnotonale.panomax.com/passodeltonale"
+   },
+   {
+    "name": "Ponte di Legno",
+    "pageUrl": "https://www.pontedilegnotonale.com/it/webcam/",
+    "imageUrl": "https://live-image.panomax.com/cams/10524/recent_reduced.jpg",
+    "embedUrl": "https://pontedilegnotonale.panomax.com/pontedilegno"
+   },
+   {
+    "name": "Ghiacciaio Presena",
+    "pageUrl": "https://www.pontedilegnotonale.com/it/webcam/",
+    "imageUrl": "https://www.pontedilegnotonale.com/api/webcams/proxy/2033",
+    "embedUrl": null
+   },
+   {
+    "name": "Lago Valbiolo",
+    "pageUrl": "https://www.pontedilegnotonale.com/it/webcam/",
+    "imageUrl": "https://www.pontedilegnotonale.com/api/webcams/proxy/2079",
+    "embedUrl": null
+   }
+  ],
+  "note": "Prezzi di listino; con Smart Skipass online sconto dinamico fino al 25%."
+ },
+ "aprica": {
+  "website": "https://www.apricaonline.com/",
+  "buyUrl": "https://shop.apricaonline.com/",
+  "ticketsUrl": "https://www.apricaonline.com/it/vivere-la-montagna/vivere-la-montagna-inverno/impianti",
+  "statusUrl": "https://www.apricaonline.com/it/situazione-neve-e-piste",
+  "season": "2026/27",
+  "dynamic": true,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 59,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 53,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 46,
+    "kind": "ridotto"
+   },
+   {
+    "label": "6 giorni adulto, alta stagione",
+    "euro": 286,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto, listino",
+    "euro": 930,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.apricaonline.com/it/vivere-la-montagna/vivere-la-montagna-inverno/impianti",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Panoramica",
+    "pageUrl": "https://www.apricaonline.com/it/webcam",
+    "imageUrl": "https://embed.skylinewebcams.com/img/4632.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Valletta",
+    "pageUrl": "https://www.apricaonline.com/it/webcam",
+    "imageUrl": "https://www.apricaonline.com/apricawebcam_now/?f=aprica2.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Pian di Gembro",
+    "pageUrl": "https://www.apricaonline.com/it/webcam",
+    "imageUrl": "https://webcam.cmtirano.so.it/webcam2.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Campetti",
+    "pageUrl": "https://www.apricaonline.com/it/webcam",
+    "imageUrl": null,
+    "embedUrl": "https://www.liveincam.com/?w=465"
+   }
+  ],
+  "note": "Online tariffe dinamiche, scontate fino al 30% rispetto al listino."
+ },
+ "colere": {
+  "website": "https://www.colere.it/",
+  "buyUrl": "https://skipass.colere.it/",
+  "ticketsUrl": "https://www.colere.it/skipass",
+  "statusUrl": "https://www.colere.it/impianti",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 49,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 38,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "5 ore adulto, alta stagione",
+    "euro": 45,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior 9-14, alta stagione",
+    "euro": 37,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni consecutivi adulto, bassa stagione",
+    "euro": 72,
+    "kind": "plurigiornaliero"
+   }
+  ],
+  "pricesSource": "https://www.colere.it/skipass",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Cima Bianca",
+    "pageUrl": "https://www.colere.it/webcam",
+    "imageUrl": null,
+    "embedUrl": null
+   },
+   {
+    "name": "Ferrantino",
+    "pageUrl": "https://www.colere.it/webcam",
+    "imageUrl": null,
+    "embedUrl": null
+   },
+   {
+    "name": "Polzone",
+    "pageUrl": "https://www.colere.it/webcam",
+    "imageUrl": null,
+    "embedUrl": null
+   }
+  ],
+  "note": "La pagina inglese riporta date e prezzi vecchi: fa fede quella italiana."
+ },
+ "monte-pora": {
+  "website": "https://www.montepora.com/",
+  "buyUrl": "https://montepora.axess.shop/it/Tickets",
+  "ticketsUrl": "https://www.montepora.com/skipass/",
+  "statusUrl": "https://www.montepora.com/impianti/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 44,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 31,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 39,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 33,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto (Monte Pora e Presolana)",
+    "euro": 76,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 649,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.montepora.com/skipass/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Cima Pora",
+    "pageUrl": "https://www.montepora.com/webcam/",
+    "imageUrl": "https://live-image.panomax.com/cams/3642/recent_reduced.jpg",
+    "embedUrl": "https://montepora.panomax.com/cimapora"
+   },
+   {
+    "name": "Pian del Termen",
+    "pageUrl": "https://www.montepora.com/webcam/",
+    "imageUrl": "https://live-image.panomax.com/cams/3651/recent_reduced.jpg",
+    "embedUrl": "https://montepora.panomax.com/piandeltermen"
+   },
+   {
+    "name": "Pian de l'Asen",
+    "pageUrl": "https://www.montepora.com/webcam/",
+    "imageUrl": null,
+    "embedUrl": "https://montepora.panomax.com/piandelasen"
+   },
+   {
+    "name": "Valzelli",
+    "pageUrl": "https://www.montepora.com/webcam/",
+    "imageUrl": null,
+    "embedUrl": "https://montepora.panomax.com/valzelli"
+   }
+  ],
+  "note": "Acquistando online lo sconto minimo è del 7%."
+ },
+ "montecampione": {
+  "website": "https://www.visitmontecampione.it/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.visitmontecampione.it/ski-area-montecampione",
+  "statusUrl": "https://www.visitmontecampione.it/ski-area-montecampione",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto/junior, promo di Capodanno",
+    "euro": 25,
+    "kind": "promozione"
+   },
+   {
+    "label": "Giornaliero baby, promo di Capodanno",
+    "euro": 20,
+    "kind": "ridotto"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 280,
+    "kind": "stagionale"
+   },
+   {
+    "label": "Stagionale junior",
+    "euro": 230,
+    "kind": "ridotto"
+   }
+  ],
+  "pricesSource": "https://www.visitmontecampione.it/ski-area-montecampione",
+  "checked": "2026-12-31",
+  "webcams": [],
+  "note": "Nessun acquisto online: giornalieri in biglietteria, stagionale con modulo sul sito del gestore, da cui viene il prezzo. Il listino giornaliero ordinario non è pubblicato come testo."
+ },
+ "cima-piazzi": {
+  "website": "https://www.bormioski.eu/",
+  "buyUrl": "https://shop.bormioski.eu/",
+  "ticketsUrl": "https://www.bormioski.eu/bormio-skipass/",
+  "statusUrl": "https://www.bormioski.eu/info-impianti-e-piste/",
+  "season": "2026/27",
+  "dynamic": true,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 62,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 54,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 53,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 31,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, alta stagione (3 ski area)",
+    "euro": 124,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto Bormio Skipass",
+    "euro": 830,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.bormioski.eu/wp-content/uploads/2026/09/Tariffario-Bormio-Skipass-26-27_ITA.pdf",
+  "checked": "2026-12-31",
+  "webcams": [],
+  "note": "Fa parte di Bormio Skipass; i prezzi indicati sono quelli in biglietteria, online variano di giorno in giorno."
+ },
+ "passo-stelvio": {
+  "website": "https://www.passostelvio.eu/",
+  "buyUrl": null,
+  "ticketsUrl": "https://pirovano.it/it/piste-impianti-stelvio/prezzi-skipass/",
+  "statusUrl": "https://pirovano.it/it/piste-impianti-stelvio/",
+  "season": "2026",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, estate/autunno",
+    "euro": 61,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero fino a 12 anni e over 60",
+    "euro": 52,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto",
+    "euro": 116,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "3 giorni adulto",
+    "euro": 166,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "6 giorni adulto",
+    "euro": 267,
+    "kind": "plurigiornaliero"
+   }
+  ],
+  "pricesSource": "https://pirovano.it/it/piste-impianti-stelvio/prezzi-skipass/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Il valico",
+    "pageUrl": "https://pirovano.it/it/webcam-stelvio/",
+    "imageUrl": "https://www.pirovano.it/webcams/stelviolive_11.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Impianti dal passo",
+    "pageUrl": "https://pirovano.it/it/webcam-stelvio/",
+    "imageUrl": "https://www.pirovano.it/webcams/stelviolive_01.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Vista dal Pirovano",
+    "pageUrl": "https://pirovano.it/it/webcam-stelvio/",
+    "imageUrl": "https://www.pirovano.it/webcams/stelviolive_05.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Sci estivo: chiuso in inverno. Listino estate/autunno 2026 (30 maggio - 1 novembre 2026)."
+ },
+ "lizzola": {
+  "website": "https://nuovalizzola.it/",
+  "buyUrl": null,
+  "ticketsUrl": "https://nuovalizzola.it/tariffe-skipass-lizzola/",
+  "statusUrl": "https://nuovalizzola.it/impianti-sciistici-bergamo/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, festivo",
+    "euro": 40,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, feriale",
+    "euro": 30,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, festivo",
+    "euro": 34,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero ragazzi 10-17, festivo",
+    "euro": 30,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, festivo",
+    "euro": 70,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto (prima fascia di vendita)",
+    "euro": 399,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://nuovalizzola.it/tariffe-skipass-lizzola/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Quota 2000",
+    "pageUrl": "https://nuovalizzola.it/webcam-lizzola/?stagione=inverno",
+    "imageUrl": "https://www.rifugiocampel.it/images/webcam/quota2000.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Campetto",
+    "pageUrl": "https://nuovalizzola.it/webcam-lizzola/?stagione=inverno",
+    "imageUrl": "https://www.rifugiocampel.it/images/webcam/campetto.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Rambasi",
+    "pageUrl": "https://nuovalizzola.it/webcam-lizzola/?stagione=inverno",
+    "imageUrl": "https://www.rifugiocampel.it/images/webcam/rambasi.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Casa",
+    "pageUrl": "https://nuovalizzola.it/webcam-lizzola/?stagione=inverno",
+    "imageUrl": "https://www.rifugiocampel.it/images/webcam/casa.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": null
+ },
+ "borno": {
+  "website": "https://www.bornomontealtissimo.it/",
+  "buyUrl": "https://bornomontealtissimo.dahu.online/",
+  "ticketsUrl": "https://www.bornomontealtissimo.it/tariffe",
+  "statusUrl": "https://www.bornomontealtissimo.it/esplora-borno-monte-altissimo/situazione-piste",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 38,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 34,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 34,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior, alta stagione",
+    "euro": 33,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, alta stagione",
+    "euro": 75,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 520,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.bornomontealtissimo.it/tariffe",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Rifugio Monte Altissimo",
+    "pageUrl": "https://www.bornomontealtissimo.it/webcam",
+    "imageUrl": "https://www.bornomontealtissimo.it/webcamuploadftp/webcam01/webcam.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Partenza Ogne",
+    "pageUrl": "https://www.bornomontealtissimo.it/webcam",
+    "imageUrl": "https://www.bornomontealtissimo.it/webcamuploadftp/webcam02/webcam.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Direttissima",
+    "pageUrl": "https://www.bornomontealtissimo.it/webcam",
+    "imageUrl": "https://www.bornomontealtissimo.it/webcamuploadftp/webcam03/webcam.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Plai",
+    "pageUrl": "https://www.bornomontealtissimo.it/webcam",
+    "imageUrl": "https://www.bornomontealtissimo.it/webcamuploadftp/webcam04/webcam.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": null
+ },
+ "piazzatorre": {
+  "website": "https://www.piazzatorreskiarea.com/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.piazzatorreskiarea.com/approfondimento/MjA/Listino-Skipass-",
+  "statusUrl": "https://www.piazzatorreskiarea.com/piste_impianti.php",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, festivo/alta stagione",
+    "euro": 30,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, feriale",
+    "euro": 20,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, festivo",
+    "euro": 25,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior/senior, festivo",
+    "euro": 25,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto consecutivi",
+    "euro": 56,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 390,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.piazzatorreskiarea.com/backoffice/system/mod/news/file/739716.jpeg",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Torcole, camera 1",
+    "pageUrl": "https://www.piazzatorreskiarea.com/meteo_webcam.php",
+    "imageUrl": "https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/008.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Torcole, camera 2",
+    "pageUrl": "https://www.piazzatorreskiarea.com/meteo_webcam.php",
+    "imageUrl": "https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/015.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Torcole, camera 3",
+    "pageUrl": "https://www.piazzatorreskiarea.com/meteo_webcam.php",
+    "imageUrl": "https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/019.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Torcole, camera 4",
+    "pageUrl": "https://www.piazzatorreskiarea.com/meteo_webcam.php",
+    "imageUrl": "https://foto.valbrembanaweb.com/webcam/webcam/CamTorcole/018.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Apertura annunciata dal 26 dicembre 2026."
+ },
+ "teglio": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Impianti di Prato Valentino indicati come fermi; nessun sito ufficiale del gestore né listino 2026/27 trovato."
+ },
+ "bagolino": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Impianti del Gaver fermi (restano fondo, ciaspole e scialpinismo); nessun sito ufficiale di un gestore degli impianti."
+ },
+ "maniva": {
+  "website": "https://www.manivaski.it/",
+  "buyUrl": "https://manivaski.skiperformance.com/",
+  "ticketsUrl": "https://www.manivaski.it/ski-area/skipass/index.php?season=winter",
+  "statusUrl": "https://www.manivaski.it/ski-area/piste-impianti/index.php?season=winter",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, alta stagione",
+    "euro": 40,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, bassa stagione",
+    "euro": 34,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, alta stagione",
+    "euro": 37,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero ragazzo, alta stagione",
+    "euro": 34,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, alta stagione",
+    "euro": 69,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 480,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.manivaski.it/ski-area/skipass/index.php?season=winter",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Panoramica Chalet Maniva",
+    "pageUrl": "https://www.manivaski.it/webcam/index.php",
+    "imageUrl": null,
+    "embedUrl": null
+   },
+   {
+    "name": "Panoramica Hotel Bonardi",
+    "pageUrl": "https://www.manivaski.it/webcam/index.php",
+    "imageUrl": null,
+    "embedUrl": null
+   },
+   {
+    "name": "Dasdana",
+    "pageUrl": "https://www.manivaski.it/webcam/index.php",
+    "imageUrl": null,
+    "embedUrl": null
+   },
+   {
+    "name": "Maniva Igloo",
+    "pageUrl": "https://www.manivaski.it/webcam/index.php",
+    "imageUrl": null,
+    "embedUrl": null
+   }
+  ],
+  "note": "Il gestore segnala apertura parziale con tariffe ridotte e consiglia l'acquisto in biglietteria."
+ },
+ "pescegallo": {
+  "website": "https://www.pescegallovalgerola.it/fupes/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.pescegallovalgerola.it/fupes/inverno/tariffe-skipass/",
+  "statusUrl": "https://www.pescegallovalgerola.it/fupes/servizi/servizi-utili/impianti-fupes/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, festivo",
+    "euro": 36,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, feriale",
+    "euro": 26,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, festivo",
+    "euro": 33,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero ragazzi, festivo",
+    "euro": 30,
+    "kind": "ridotto"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 390,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.pescegallovalgerola.it/fupes/inverno/tariffe-skipass/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Salmurano",
+    "pageUrl": "https://www.pescegallovalgerola.it/fupes/webcam-salmurano/",
+    "imageUrl": "https://www.pescegallovalgerola.it/webcam/webcam/fupeswc1.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Pescegallo",
+    "pageUrl": "https://www.pescegallovalgerola.it/fupes/webcam-pescegallo/",
+    "imageUrl": "https://www.pescegallovalgerola.it/webcam/webcam/fupeswc2.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Gallopark",
+    "pageUrl": "https://www.pescegallovalgerola.it/fupes/webcam-gallopark/",
+    "imageUrl": "https://www.pescegallovalgerola.it/webcam/webcam/fupeswc3.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": null
+ },
+ "spiazzi-di-gromo": {
+  "website": "https://www.spiazzidigromo.it/",
+  "buyUrl": "https://spiazzidigromo.dahu.online/",
+  "ticketsUrl": "https://www.spiazzidigromo.it/tariffe.html",
+  "statusUrl": "https://www.spiazzidigromo.it/",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, festivo",
+    "euro": 35,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, feriale",
+    "euro": 23,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, festivo",
+    "euro": 27,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero ragazzi 9-16, festivo",
+    "euro": 23,
+    "kind": "ridotto"
+   },
+   {
+    "label": "2 giorni adulto, periodo festivo",
+    "euro": 64,
+    "kind": "plurigiornaliero"
+   },
+   {
+    "label": "Stagionale adulto",
+    "euro": 449,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.spiazzidigromo.it/tariffe.html",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Rifugio Vodala (1650 m)",
+    "pageUrl": "https://www.spiazzidigromo.it/webcam.html",
+    "imageUrl": "https://www.spiazzidigromo.it/joomla/webcam/current2.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Piazzale Avert (1120 m)",
+    "pageUrl": "https://www.spiazzidigromo.it/webcam.html",
+    "imageUrl": "https://www.spiazzidigromo.it/joomla/webcam/current.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Impianti aperti tutti i giorni dal 26 dicembre 2026."
+ },
+ "san-simone": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Seggiovie ferme (al 30 novembre 2026 ancora chiuse); nessun sito ufficiale di un gestore né listino."
+ },
+ "pian-del-poggio": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Nessun sito ufficiale del gestore degli impianti né listino 2026/27 trovato."
+ },
+ "val-palot": {
+  "website": "https://www.valpalotski.com/",
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Impianti chiusi allo sci alpino dalla stagione 2025/26: società di gestione in liquidazione e attrezzature vendute (fonte: neveitalia.it); il sito indicato è quello dello sci club."
+ },
+ "pian-delle-betulle": {
+  "website": "https://www.pianibetulle.com/it/prezzi-e-orari-pian-delle-betulle",
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [
+   {
+    "name": "Pian delle Betulle",
+    "pageUrl": "https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Pian-delle-Betulle.html",
+    "imageUrl": null,
+    "embedUrl": "https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Pian-delle-Betulle.html"
+   },
+   {
+    "name": "Cimone di Margno e impianti",
+    "pageUrl": "https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Cimone1.html",
+    "imageUrl": null,
+    "embedUrl": "https://www.relivecam.it/it/webcam/Italia/Lombardia/Lecco/Margno/Cimone1.html"
+   }
+  ],
+  "note": "Stagione avviata a Natale 2026 con seggiovia ferma al 27/12 (Valsassinanews); listino skipass 2026/27 non trovato. La funivia Margno–Betulle si paga a parte (8 € a corsa)."
+ },
+ "monte-poieto": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Chiuso: bidonvia ferma dal gennaio 2024 e smontata nell'agosto 2025, rifugio chiuso (L'Eco di Bergamo); il dominio montepoieto.it non risponde più."
+ },
+ "presolana": {
+  "website": "https://www.presolana.family/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.presolana.family/ski-pass",
+  "statusUrl": "https://www.presolana.family/",
+  "season": "2025/26",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto, festivi e alta stagione",
+    "euro": 32,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Giornaliero adulto, feriale",
+    "euro": 24,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore adulto, festivo",
+    "euro": 25,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "3 ore adulto, festivo",
+    "euro": 22,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero junior 8-15 anni, festivo",
+    "euro": 21,
+    "kind": "ridotto"
+   },
+   {
+    "label": "Giornaliero baby 3-7 anni, festivo",
+    "euro": 17,
+    "kind": "ridotto"
+   }
+  ],
+  "pricesSource": "https://www.presolana.family/ski-pass",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Donico 1200 m",
+    "pageUrl": "https://www.presolana.family/",
+    "imageUrl": "https://www.presolana.family/webcam/presolanadonico.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Giogo 1250 m",
+    "pageUrl": "https://www.presolana.family/",
+    "imageUrl": "https://www.presolana.family/webcam/presolanagiogo.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Il listino pubblicato è ancora quello 2025/26; skipass in biglietteria, nessuna vendita online. Esiste uno stagionale unico con Monte Pora."
+ },
+ "selvino": {
+  "website": "https://www.selvinosport.it/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.selvinosport.it/impianti-e-noleggio-sci/",
+  "statusUrl": null,
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto",
+    "euro": 18,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Mattiniero (9-13)",
+    "euro": 12,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Pomeridiano",
+    "euro": 12,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Solo tappeto pista didattica, giornaliero",
+    "euro": 9,
+    "kind": "ridotto"
+   },
+   {
+    "label": "Solo tappeto, mezza giornata",
+    "euro": 6,
+    "kind": "mezza-giornata"
+   }
+  ],
+  "pricesSource": "https://www.selvinosport.it/impianti-e-noleggio-sci/",
+  "checked": "2026-12-31",
+  "webcams": [],
+  "note": "Quota bassa: apertura legata alla neve (nessuna sciata di fatto nell'inverno 2025/26). Gestione degli impianti messa a bando nel 2026."
+ },
+ "passo-forcora": {
+  "website": "https://www.forcoraski.it/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.forcoraski.it/sci-alpino/",
+  "statusUrl": "https://www.forcoraski.it/",
+  "season": "2025/26",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero adulto",
+    "euro": 20,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Mattiniero o pomeridiano adulto",
+    "euro": 12,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Giornaliero ragazzi 6-14 anni",
+    "euro": 12,
+    "kind": "ridotto"
+   },
+   {
+    "label": "Mezza giornata ragazzi 6-14 anni",
+    "euro": 10,
+    "kind": "ridotto"
+   }
+  ],
+  "pricesSource": "https://www.forcoraski.it/sci-alpino/",
+  "checked": "2026-12-31",
+  "webcams": [],
+  "note": "Apre nei weekend e festivi solo con neve naturale; il sito riporta ancora 'impianto chiuso per chiusura stagionale'."
+ },
+ "schilpario": {
+  "website": "https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/",
+  "statusUrl": "https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/",
+  "season": "2025/26",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero",
+    "euro": 22,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "4 ore",
+    "euro": 15,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "2 ore",
+    "euro": 9,
+    "kind": "mezza-giornata"
+   }
+  ],
+  "pricesSource": "https://www.valdiscalve.it/sport-e-divertimento/skilift-paradiso/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Schilpario, Pista degli Abeti",
+    "pageUrl": "https://www.valdiscalve.it/webcam/",
+    "imageUrl": "https://webcam-pista.up.railway.app/uploads/latest.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Serve la tessera ricaricabile ALFI (2 €); valido anche lo skipass regionale Ski'n Lombardia. Aggiornamenti sull'apertura sulla pagina Facebook del gestore."
+ },
+ "lanzo-intelvi": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Sighignola: gestore Società Monte Sighignola (tel. 348 5657192), senza sito ufficiale trovato; apre solo se ci sono neve o condizioni per innevare. Listino 2026/27 non trovato."
+ },
+ "alpe-cainallo": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": null,
+  "dynamic": false,
+  "prices": [],
+  "pricesSource": null,
+  "checked": null,
+  "webcams": [],
+  "note": "Chiuso: skilift dismessi da anni e tapis roulant fermo dallo scioglimento dell'associazione Esino 2000 (ottobre 2024)."
+ },
+ "conca-dell-alben": {
+  "website": null,
+  "buyUrl": null,
+  "ticketsUrl": null,
+  "statusUrl": null,
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Giornaliero sciovia",
+    "euro": 20,
+    "kind": "giornaliero"
+   },
+   {
+    "label": "Mattino o pomeriggio",
+    "euro": 15,
+    "kind": "mezza-giornata"
+   },
+   {
+    "label": "Stagionale sciovia",
+    "euro": 150,
+    "kind": "stagionale"
+   },
+   {
+    "label": "Stagionale residenti Oltre il Colle e Serina",
+    "euro": 130,
+    "kind": "stagionale"
+   }
+  ],
+  "pricesSource": "https://www.visitoltreilcolle.it/cosa-fare/impianti-risalita-zambla",
+  "checked": "2026-12-31",
+  "webcams": [],
+  "note": "Skilift aperto dal 26/12/2026, gestito dallo Sci Club Valserina (il vecchio sito non va usato). Tariffe da portale locale non ufficiale che cita la delibera comunale n. 43 del 10/11/2026."
+ },
+ "piani-di-artavaggio": {
+  "website": "https://www.pianidiartavaggio.it/",
+  "buyUrl": null,
+  "ticketsUrl": "https://www.pianidiartavaggio.it/funivia-piani-artavaggio/",
+  "statusUrl": "https://www.pianibetulle.com/it/prezzi-orari/artavaggio",
+  "season": "2026/27",
+  "dynamic": false,
+  "prices": [
+   {
+    "label": "Tapis roulant, giornaliero",
+    "euro": 17,
+    "kind": "giornaliero"
+   }
+  ],
+  "pricesSource": "https://www.pianidiartavaggio.it/funivia-piani-artavaggio/",
+  "checked": "2026-12-31",
+  "webcams": [
+   {
+    "name": "Rifugio Casari, piste da sci",
+    "pageUrl": "https://www.pianidiartavaggio.it/webcam/",
+    "imageUrl": "https://embed.skylinewebcams.com/media.php?id=4627",
+    "embedUrl": null
+   },
+   {
+    "name": "Rifugio Sassi Castelli, area bob",
+    "pageUrl": "https://www.pianidiartavaggio.it/webcam/",
+    "imageUrl": "https://rifugiosassicastelli.it/webcam01-artavaggio-sassi-castelli.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Rifugio Nicola, Resegone",
+    "pageUrl": "https://www.pianidiartavaggio.it/webcam/",
+    "imageUrl": "https://www.tlmservice.it/meteo/webcam-nicola.jpg",
+    "embedUrl": null
+   },
+   {
+    "name": "Rifugio Nicola, Sodadura",
+    "pageUrl": "https://www.pianidiartavaggio.it/webcam/",
+    "imageUrl": "https://www.tlmservice.it/meteo/webcam-nicola2.jpg",
+    "embedUrl": null
+   }
+  ],
+  "note": "Tapis roulant aperti dal 26/12/2026. Si sale con la funivia Moggio–Artavaggio (9 € a corsa), pagata a parte."
+ }
+}

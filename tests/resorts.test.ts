@@ -22,7 +22,7 @@ describe("elenco dei comprensori", () => {
       expect(resort.km.easy + resort.km.medium + resort.km.hard).toBeCloseTo(resort.km.total, 0);
     }
     if (resort.opening) {
-      expect(resort.opening).toMatch(/^202[67]-\d{2}-\d{2}$/);
+      expect(resort.opening).toMatch(/^20\d{2}-\d{2}-\d{2}$/);
     }
   });
 });

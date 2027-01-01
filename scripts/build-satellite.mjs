@@ -6,6 +6,7 @@
  *   node scripts/build-satellite.mjs --detail-index       (elenco dei riquadri in src/data/map-detail.json)
  *   node scripts/build-satellite.mjs --resorts            (tutti)
  *   node scripts/build-satellite.mjs --resorts bormio,livigno
+ *   node scripts/build-satellite.mjs --photos             (solo le foto più recenti di quelle già pubblicate)
  *   node scripts/build-satellite.mjs --index              (riunisce i dati in src/data/satellite.json)
  *
  * Fonte: Copernicus Sentinel-2 L2A. Per ogni comprensorio sceglie l'ultimo passaggio senza nuvole ("adesso")
@@ -18,6 +19,7 @@ import { deflateSync } from "node:zlib";
 import sharp from "sharp";
 import { resorts } from "../src/data/resorts.ts";
 import { createSampler, metersPerPixel, toLatLon, toPixel } from "./lib/elevation.mjs";
+import { seasonOn } from "./lib/price-reader.mjs";
 import { readWindow, searchScenes, toUtm32 } from "./lib/sentinel.mjs";
 
 const OUT = "public/sat";
@@ -48,6 +50,13 @@ const BANDS = ["red", "green", "blue"];
 /** Classi SCL: nuvole medie, alte e cirri. Le ombre sono escluse, in montagna sono quasi sempre dei versanti. */
 const CLOUD = new Set([8, 9, 10]);
 const MAX_CLOUD = 0.05;
+/** "Adesso" è l'ultimo passaggio limpido di queste settimane; "prima" uno di inizio stagione. */
+const RECENT_DAYS = 24;
+const TODAY = new Date().toISOString().slice(0, 10);
+const RECENT_FROM = new Date(Date.now() - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10);
+const SEASON_YEAR = seasonOn(TODAY).slice(0, 4);
+const EARLY = { from: `${SEASON_YEAR}-11-24`, to: `${SEASON_YEAR}-12-06` };
+const PHOTO_QUALITY = { adesso: 84, prima: 78 };
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 /** Curva filmica: tiene insieme versanti in ombra e neve al sole. */
@@ -193,13 +202,55 @@ async function pickClear(groups, project) {
   return best;
 }
 
-async function buildResort(resort, patch) {
+/** Il riquadro del modello 3D: le foto devono combaciare con il rilievo. */
+function frameOf(resort, patch) {
   const lat = (resort.base[0] + resort.top[0]) / 2;
   const lon = (resort.base[1] + resort.top[1]) / 2;
   const extent = clamp(patch.extent * 1.6, 9000, 16000);
   const [cx, cy] = toPixel(lat, lon, MODEL_ZOOM);
   const half = extent / metersPerPixel(lat, MODEL_ZOOM) / 2;
   const frame = [cx - half, cy - half, cx + half, cy + half];
+  return { extent, half, frame, project: projectGrid(PHOTO, PHOTO, MODEL_ZOOM, ...frame), bbox: [lon - 0.01, lat - 0.01, lon + 0.01, lat + 0.01] };
+}
+
+async function findRecent({ bbox, project }) {
+  const scenes = await searchScenes({ bbox, from: RECENT_FROM, to: TODAY });
+  return pickClear(groupByDate(scenes).sort((a, b) => b.date.localeCompare(a.date)), project);
+}
+
+async function findEarly({ bbox, project }) {
+  const scenes = await searchScenes({ bbox, ...EARLY });
+  return pickClear(groupByDate(scenes).sort((a, b) => a.date.localeCompare(b.date)), project);
+}
+
+async function savePhoto(slug, name, { scenes, date }, project) {
+  const src = `/sat/${slug}-${name}.webp`;
+  const { rgb } = await compose(scenes, project, PHOTO, PHOTO, 10);
+  await sharp(rgb, { raw: { width: PHOTO, height: PHOTO, channels: 3 } }).sharpen({ sigma: 0.8, m1: 0.6, m2: 1.4 }).webp({ quality: PHOTO_QUALITY[name] }).toFile(path.join("public", src));
+  return { src, date };
+}
+
+/** Sostituisce solo le foto superate e solo con una limpida: una nuvola sulle piste è peggio di una foto vecchia. */
+async function refreshPhotos(resort, patch, model) {
+  const place = frameOf(resort, patch);
+  const next = { ...model };
+  const recent = await findRecent(place);
+  if (recent && recent.cloud <= MAX_CLOUD && recent.date > model.now.date) {
+    next.now = await savePhoto(resort.slug, "adesso", recent, place.project);
+  }
+  if (model.before.date < EARLY.from && TODAY > EARLY.to) {
+    const early = await findEarly(place);
+    if (early && early.cloud <= MAX_CLOUD) {
+      next.before = await savePhoto(resort.slug, "prima", early, place.project);
+    }
+  }
+  console.log(`${resort.slug}: adesso ${model.now.date} → ${next.now.date}, prima ${model.before.date} → ${next.before.date}`);
+  return next;
+}
+
+async function buildResort(resort, patch) {
+  const place = frameOf(resort, patch);
+  const { extent, half, frame, project } = place;
 
   const sample = await createSampler(MODEL_ZOOM, ...frame);
   const grid = new Uint16Array(MODEL_SIZE ** 2);
@@ -210,23 +261,11 @@ async function buildResort(resort, patch) {
   }
   await writeFile(path.join(OUT, `${resort.slug}.bin`), Buffer.from(grid.buffer));
 
-  const project = projectGrid(PHOTO, PHOTO, MODEL_ZOOM, ...frame);
-  const bbox = [lon - 0.01, lat - 0.01, lon + 0.01, lat + 0.01];
-  const [recent, early] = await Promise.all([
-    searchScenes({ bbox, from: "2026-12-10", to: "2026-12-31" }),
-    searchScenes({ bbox, from: "2026-11-24", to: "2026-12-06" }),
-  ]);
-  const now = await pickClear(groupByDate(recent).sort((a, b) => b.date.localeCompare(a.date)), project);
-  const before = await pickClear(groupByDate(early).sort((a, b) => a.date.localeCompare(b.date)), project);
+  const [now, before] = await Promise.all([findRecent(place), findEarly(place)]);
   if (!now || !before) {
     throw new Error("nessun passaggio utile");
   }
-  const files = {};
-  await Promise.all([["adesso", now, 84], ["prima", before, 78]].map(async ([name, pick, quality]) => {
-    const { rgb } = await compose(pick.scenes, project, PHOTO, PHOTO, 10);
-    files[name] = `/sat/${resort.slug}-${name}.webp`;
-    await sharp(rgb, { raw: { width: PHOTO, height: PHOTO, channels: 3 } }).sharpen({ sigma: 0.8, m1: 0.6, m2: 1.4 }).webp({ quality }).toFile(path.join("public", files[name]));
-  }));
+  const [nowPhoto, beforePhoto] = await Promise.all([savePhoto(resort.slug, "adesso", now, project), savePhoto(resort.slug, "prima", before, project)]);
   let low = Infinity;
   let high = 0;
   for (const value of grid) {
@@ -240,8 +279,8 @@ async function buildResort(resort, patch) {
     extent: Math.round(extent),
     min: Math.round(low),
     max: Math.round(high),
-    now: { src: files.adesso, date: now.date },
-    before: { src: files.prima, date: before.date },
+    now: nowPhoto,
+    before: beforePhoto,
     path: patch.path.map(([x, y, z]) => [Number(((x - 0.5) * scale + 0.5).toFixed(5)), Number(((y - 0.5) * scale + 0.5).toFixed(5)), z]),
   };
   await writeFile(path.join(META, `${resort.slug}.json`), JSON.stringify(meta));
@@ -421,6 +460,20 @@ if (args.includes("--resorts")) {
       process.exitCode = 1;
     }
   }
+}
+if (args.includes("--photos")) {
+  const patches = JSON.parse(await readFile("src/data/resort-terrain.json", "utf8"));
+  const index = JSON.parse(await readFile(INDEX, "utf8"));
+  const only = args[args.indexOf("--photos") + 1];
+  for (const resort of resorts.filter(({ slug }) => !only || only.split(",").includes(slug))) {
+    try {
+      index[resort.slug] = await refreshPhotos(resort, patches[resort.slug], index[resort.slug]);
+    } catch (error) {
+      // Resta la foto di prima: si riprova al giro successivo.
+      console.error(`${resort.slug}: non aggiornato, ${error.message}`);
+    }
+  }
+  await writeFile(INDEX, JSON.stringify(index));
 }
 if (args.includes("--index")) {
   const index = {};

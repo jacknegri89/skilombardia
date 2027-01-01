@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type SubmitEvent } from "react";
+import { TransitionLink } from "@/components/shell/TransitionLink";
 import { answerKey, cleanName, NAME_MAX, newCode, type Group } from "@/lib/outing";
 import { usePreferences } from "@/store/experience";
 import { useSavedReady } from "@/store/useSavedReady";
@@ -138,7 +139,7 @@ export function Guests({ group: { date, group } }: { group: Group }) {
         </p>
       )}
       <p id="problema-risposte" role="alert" className={styles.problem}>{problem}</p>
-      <p id="nota-risposte" className={styles.note}>I nomi li vede chi ha questo link e si cancellano il giorno dopo l&apos;uscita.</p>
+      <p id="nota-risposte" className={styles.note}>I nomi li vede chi ha questo link e si cancellano il giorno dopo l&apos;uscita. <TransitionLink href="/privacy">Privacy</TransitionLink></p>
     </section>
   );
 }

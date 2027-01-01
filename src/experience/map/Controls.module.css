@@ -16,6 +16,7 @@
 .time input::-webkit-slider-thumb { appearance: none; width: 1.25rem; height: 1.25rem; margin-top: -7px; border-radius: 50%; background: var(--neve); }
 .time input::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border: 0; border-radius: 50%; background: var(--neve); }
 .legend { padding: 0.55rem 0.6rem 0.4rem; font-size: 0.88rem; line-height: 1.4; color: #cfdde2; }
+.legend a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .dangers { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
 .dangers li { display: flex; align-items: center; gap: 0.4rem; }
 .dangers i { width: 0.8rem; height: 0.8rem; border-radius: 50%; }

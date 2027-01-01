@@ -2,7 +2,7 @@
  * Piste da discesa e impianti di OpenStreetMap attorno ai comprensori, semplificati per la mappa 3D.
  * Una sola richiesta a Overpass. Il risultato resta sotto licenza ODbL.
  */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { distanceKm, resorts } from "../src/data/resorts.ts";
 
 const OUTPUT = new URL("../public/mappa/piste.json", import.meta.url);
@@ -25,6 +25,8 @@ const LIFT = 4;
 const REACH_KM = 9;
 const SLOPE_NEAR_KM = 1.2;
 const TOLERANCE_M = 6;
+/** Da un mese all'altro OpenStreetMap perde pochi tracciati: se ne mancano molti è la risposta a essere monca. */
+const MIN_SHARE = 0.9;
 /** Un decimillesimo di grado diviso dieci: circa un metro. */
 const UNITS = 1e5;
 
@@ -124,8 +126,9 @@ for (const [i, { slug }] of resorts.entries()) {
     console.warn(`${slug}: ${around.length - lifts} piste, ${lifts} impianti`);
   }
 }
-if (lines.length < 800) {
-  throw new Error(`Solo ${lines.length} tracciati: la risposta non è completa, il file resta com'era`);
+const published = JSON.parse(await readFile(OUTPUT, "utf8")).lines.length;
+if (lines.length < published * MIN_SHARE) {
+  throw new Error(`Solo ${lines.length} tracciati su ${published}: la risposta non è completa, il file resta com'era`);
 }
 await writeFile(OUTPUT, JSON.stringify({ source: "© OpenStreetMap contributors, ODbL 1.0", updated: osm3s.timestamp_osm_base.slice(0, 10), units: UNITS, lines }));
 const tally = [0, 0, 0, 0, 0];

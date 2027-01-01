@@ -19,15 +19,20 @@ const PLAY_STEP_MS = 420;
 
 const hourFormat = new Intl.DateTimeFormat("it-IT", { weekday: "long", hour: "2-digit", minute: "2-digit" });
 
+/** La licenza chiede il collegamento accanto ai dati. */
+function WeatherCredit() {
+  return <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dati Open-Meteo<span className="sr-only"> (nuova scheda)</span></a>;
+}
+
 export function Legend({ layer }: { layer: Layer }) {
   if (layer === "tappe") {
     return <p>I numeri rossi sono le 12 tappe della linea, i triangoli le 23 deviazioni.</p>;
   }
   if (layer === "meteo") {
-    return <p>Temperatura e cielo in cima agli impianti. Nuvole, neve e pioggia seguono la previsione ora per ora.</p>;
+    return <p>Temperatura e cielo in cima agli impianti. Nuvole, neve e pioggia seguono la previsione ora per ora. <WeatherCredit /></p>;
   }
   if (layer === "neve") {
-    return <p>Neve al suolo in cima, stimata dal modello meteo: più alta la colonna, più neve c&apos;è.</p>;
+    return <p>Neve al suolo in cima, stimata dal modello meteo: più alta la colonna, più neve c&apos;è. <WeatherCredit /></p>;
   }
   if (layer === "skipass") {
     return <p>Giornaliero adulto nei giorni di festa, dal listino del gestore. Il trattino indica un prezzo non trovato.</p>;

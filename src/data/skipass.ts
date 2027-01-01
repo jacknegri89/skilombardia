@@ -29,12 +29,11 @@ export interface Skipass {
   dynamic: boolean;
   prices: SkipassPrice[];
   pricesSource: string | null;
+  /** Giorno dell'ultima lettura riuscita del listino (ISO). */
+  checked: string | null;
   webcams: Webcam[];
   note: string | null;
 }
-
-/** Giorno in cui listini, negozi e webcam sono stati controllati. */
-export const SKIPASS_CHECKED = "2026-12-31";
 
 const skipass = data as Record<string, Skipass>;
 
