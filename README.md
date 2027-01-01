@@ -25,7 +25,7 @@ Progetto indipendente, non collegato ai gestori degli impianti. Struttura e movi
 
 ## Funzioni
 
-| | |
+| Funzione | Cosa fa |
 | --- | --- |
 | **Mappa 3D** | Rilievo reale e foto Sentinel-2, meteo animato con 48 ore di previsione, piste e impianti da vicino, giro guidato delle 12 tappe |
 | **Schede** | Una montagna 3D per ogni comprensorio, con neve, valanghe, webcam, prezzi e collegamento alla cassa del gestore |
