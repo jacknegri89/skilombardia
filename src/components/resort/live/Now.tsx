@@ -77,7 +77,7 @@ export function NowLine({ slug, className }: { slug: string; className?: string 
     <p className={cx(styles.nowLine, className)}>
       <WeatherIcon code={code} night={isNight(hour)} className={styles.lineIcon} />
       <span><b>{meteo.top.temperature[0]}°</b> {skyLabel(code)}</span>
-      <span><b>{meteo.depthTop} cm</b> di neve in cima</span>
+      <span><b>{meteo.depthTop} cm</b> di neve<span className={styles.where}> in cima</span></span>
     </p>
   );
 }

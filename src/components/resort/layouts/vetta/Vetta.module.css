@@ -40,7 +40,8 @@
 
 @media (max-width: 47.5rem) {
   .live, .pass { padding-block: 3.25rem; }
-  .story { min-height: 74svh; }
+  /* Una sotto l'altra: impilate, ogni foto coprirebbe il titolo della precedente. */
+  .story { position: relative; min-height: 66svh; }
   .storyText { padding-block: 4rem 2rem; }
 }
 @media (max-width: 19.9rem) {

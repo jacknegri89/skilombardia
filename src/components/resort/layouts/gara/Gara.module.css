@@ -62,4 +62,5 @@
   .board :is(th, td) { padding: 0; border: 0; }
   .board :is(th, td):first-child { flex-basis: 100%; }
 }
-@media (max-height: 32.5rem) and (orientation: landscape) { .bib { padding-block: 0.3rem; } .bib b { font-size: min(3rem, 11svh); } }
+/* Coricato il pettorale finirebbe sotto la testata. */
+@media (max-height: 32.5rem) and (orientation: landscape) { .bib { display: none; } }

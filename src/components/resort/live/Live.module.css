@@ -58,8 +58,14 @@
 
 /* Sul telefono le immagini si sfogliano di lato, una alla volta. */
 @media (max-width: 47.5rem) {
+  :where(.nowLine) { gap: 0 0.8rem; }
+  .where { display: none; }
   .webcams.webcams { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 22rem); gap: 0.9rem; min-width: 0; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
   .webcams > .cam { scroll-snap-align: start; }
+}
+@media (max-width: 22.5rem) {
+  :where(.nowLine) { gap: 0 0.6rem; font-size: 0.94rem; }
+  .lineIcon { width: 2rem; height: 2rem; }
 }
 @media (max-width: 19.9rem) {
   .icon { width: 24vw; height: 24vw; }

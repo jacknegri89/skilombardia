@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, InstancedBufferAttribute, InstancedMesh, Object3D, ShaderMaterial, type IUniform } from "three";
+import { BufferAttribute, BufferGeometry, Color, CustomBlending, DoubleSide, InstancedBufferAttribute, InstancedMesh, Object3D, OneFactor, OneMinusSrcAlphaFactor, Points, ShaderMaterial, type IUniform } from "three";
 import type { LiftLine } from "./lifts";
 import type { Inks, Look } from "./mountainMaterial";
 
@@ -98,6 +98,13 @@ function buildHouse(): BufferGeometry {
   return geometry;
 }
 
+/** 1 a notte fatta, 0 di giorno: la notte del sito resta chiara, quindi uDay non scende mai a zero. */
+const DARK = /* glsl */ `
+uniform float uDay;
+uniform float uInked;
+float dark() { return max(uInked, 1.0 - smoothstep(0.45, 0.85, uDay)); }
+`;
+
 const VERTEX = /* glsl */ `
 attribute float aRoof;
 /** Quota della gronda sul colmo, seme e neve; poi lunghezza, altezza e larghezza in metri. */
@@ -124,10 +131,9 @@ void main() {
 `;
 
 const FRAGMENT = /* glsl */ `
+${DARK}
 uniform vec3 uSun;
-uniform float uDay;
 uniform float uFade;
-uniform float uInked;
 uniform vec3 uWallInk;
 uniform vec3 uRoofInk;
 uniform vec3 uGlow;
@@ -165,11 +171,50 @@ void main() {
   pane = mix(pane, 0.18, blur) * (1.0 - vRoof) * step(0.0, vWall.y);
   on = mix(on, 0.55, blur);
   tone = mix(tone, vec3(0.05, 0.07, 0.09), pane * 0.7 * uDay * (1.0 - uInked));
-  tone += uGlow * pane * on * (1.0 - uDay * (1.0 - uInked)) * 1.6;
+  tone += uGlow * pane * on * dark() * 1.6;
   gl_FragColor = vec4(tone, 1.0);
   #include <colorspace_fragment>
 }
 `;
+
+/** Chiarore attorno alle case abitate: dall'alto i muri quasi non si vedono, e con loro le finestre. */
+const LIGHT_VERTEX = /* glsl */ `
+${DARK}
+uniform float uFade;
+uniform float uPixels;
+/** Diametro nella scena e seme. */
+attribute vec2 aLight;
+varying float vPower;
+void main() {
+  vec4 view = viewMatrix * modelMatrix * vec4(position, 1.0);
+  // Un passo verso la camera, o il tetto della casa taglierebbe il suo stesso chiarore.
+  view.xyz *= 1.0 - aLight.x * 0.4 / max(length(view.xyz), 0.001);
+  gl_Position = projectionMatrix * view;
+  float size = uPixels * projectionMatrix[1][1] * aLight.x / gl_Position.w;
+  gl_PointSize = clamp(size, 2.0, 64.0);
+  // Sotto i due pixel il punto non rimpicciolisce più: si affievolisce.
+  vPower = dark() * uFade * (0.45 + 0.55 * fract(aLight.y * 7.31)) * clamp(size / 2.0, 0.35, 1.0);
+}
+`;
+
+const LIGHT_FRAGMENT = /* glsl */ `
+uniform vec3 uGlow;
+varying float vPower;
+void main() {
+  float away = length(gl_PointCoord - 0.5) * 2.0;
+  float halo = pow(max(0.0, 1.0 - away), 2.2);
+  gl_FragColor = vec4(uGlow, 1.0);
+  #include <colorspace_fragment>
+  // Somma luce ma copre anche un po' ciò che ha sotto: solo sommando, le case fitte diventerebbero bianche.
+  float amount = vPower * halo * 0.9;
+  gl_FragColor = vec4(gl_FragColor.rgb * amount, amount * 0.74);
+}
+`;
+
+/** Una casa su tre è spenta: molte sono seconde case, stalle e box. */
+const LIT_SHARE = 0.67;
+/** Diametro del chiarore rispetto alla casa. */
+const HALO = 2.1;
 
 /** Le rese a inchiostro usano i colori della scheda; di notte le finestre prendono l'accento. */
 function inksOf(look: Look, { paper, ink, tint, accent }: Inks): Record<"uWallInk" | "uRoofInk" | "uGlow", IUniform<Color>> {
@@ -228,6 +273,8 @@ export function buildVillage(all: House[], { width, extent, rise, groundAt, elev
   const data = new Float32Array(houses.length * 3);
   const sizes = new Float32Array(houses.length * 3);
   const dummy = new Object3D();
+  const lamps: number[] = [];
+  const halos: number[] = [];
   houses.forEach(({ u, v, length, width: breadth, angle, height }, i) => {
     // I capannoni hanno tetti quasi piani: la falda non cresce oltre una casa normale.
     const roof = Math.min((breadth / 2) * PITCH, height * 0.42, 4);
@@ -239,9 +286,33 @@ export function buildVillage(all: House[], { width, extent, rise, groundAt, elev
     mesh.setMatrixAt(i, dummy.matrix);
     data.set([1 - roof / height, (i * 0.618034) % 1, snow], i * 3);
     sizes.set([length, height, breadth], i * 3);
+    if ((i * 0.381966) % 1 < LIT_SHARE) {
+      lamps.push(dummy.position.x, dummy.position.y + height * rise * swell * 0.5, dummy.position.z);
+      halos.push(Math.min(length, 30) * perMeter * HALO, (i * 0.618034) % 1);
+    }
   });
   geometry.setAttribute("aHouse", new InstancedBufferAttribute(data, 3));
   geometry.setAttribute("aSize", new InstancedBufferAttribute(sizes, 3));
   mesh.frustumCulled = false;
-  return { mesh, uniforms };
+  const glow = new BufferGeometry();
+  glow.setAttribute("position", new BufferAttribute(new Float32Array(lamps), 3));
+  glow.setAttribute("aLight", new BufferAttribute(new Float32Array(halos), 2));
+  const lights = new Points(glow, new ShaderMaterial({
+    vertexShader: LIGHT_VERTEX,
+    fragmentShader: LIGHT_FRAGMENT,
+    uniforms: { uDay: uniforms.uDay, uInked: uniforms.uInked, uFade: uniforms.uFade, uGlow: uniforms.uGlow, uPixels: { value: 1 } },
+    blending: CustomBlending,
+    blendSrc: OneFactor,
+    blendDst: OneMinusSrcAlphaFactor,
+    transparent: true,
+    depthWrite: false,
+  }));
+  lights.frustumCulled = false;
+  lights.renderOrder = 3;
+  /** Di giorno, e nelle rese a inchiostro chiaro, non c'è niente da accendere. */
+  const light = (day: number, pixels: number) => {
+    lights.visible = look === "notte" || (look === "satellite" && day < 0.85);
+    lights.material.uniforms.uPixels!.value = pixels;
+  };
+  return { mesh, lights, light, uniforms };
 }

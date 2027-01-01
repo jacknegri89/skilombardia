@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { resorts } from "@/data/resorts";
 import { clampDistance, clampFocus, createRig } from "@/experience/map/rig";
 import { buildLifts, supportsOf } from "@/experience/model/lifts";
-import { thinOut, unpackVillage, type House } from "@/experience/model/houses";
+import { buildVillage, thinOut, unpackVillage, type House } from "@/experience/model/houses";
 import { DEFAULT_INKS } from "@/experience/model/mountainMaterial";
 
 const house = (u: number, v: number): House => ({ u, v, length: 20, width: 10, angle: 0, height: 9 });
@@ -41,6 +41,21 @@ describe("paesi e impianti dei modelli 3D", () => {
     expect(supportsOf({ kind: 0, points: ends }, 10_000)).toHaveLength(2);
     const known = [ends[0]!, { u: 0.05, v: 0, pylon: true }, ends[1]!];
     expect(supportsOf({ kind: 2, points: known }, 10_000).map(({ at }) => Math.round(at))).toEqual([0, 500, 1400]);
+  });
+
+  it("le luci dei paesi si accendono col buio, e nelle rese a inchiostro chiaro mai", () => {
+    const row = Array.from({ length: 30 }, (_, i) => house(0.2 + i * 0.02, 0.5));
+    const real = buildVillage(row, setting, 1, "satellite", DEFAULT_INKS);
+    const count = real.lights.geometry.getAttribute("position").count;
+    expect(count).toBeGreaterThan(10);
+    expect(count).toBeLessThan(row.length);
+    real.light(1, 450);
+    expect(real.lights.visible).toBe(false);
+    real.light(0.3, 450);
+    expect(real.lights.visible).toBe(true);
+    const drawn = buildVillage(row, setting, 1, "carta", DEFAULT_INKS);
+    drawn.light(0.3, 450);
+    expect(drawn.lights.visible).toBe(false);
   });
 
   it("le funivie vanno e tornano, gli altri veicoli girano", () => {

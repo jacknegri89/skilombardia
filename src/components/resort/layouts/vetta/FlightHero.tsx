@@ -23,7 +23,7 @@ interface FlightHeroProps {
 
 const TITLE_END = 0.07;
 const CHAPTERS_START = 0.13;
-const CHAPTERS_END = 0.93;
+const CHAPTERS_END = 0.9;
 
 /** Lo scorrimento della pagina porta la camera dalla cima alla base, dietro lo sciatore. */
 export function FlightHero({ slug, name, look, palette, title, chapters, top, base, className }: FlightHeroProps) {
@@ -43,6 +43,7 @@ export function FlightHero({ slug, name, look, palette, title, chapters, top, ba
         timeline.fromTo("[data-flight=scrim]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, TITLE_END);
         timeline.to("[data-flight=scrim]", { autoAlpha: 0, duration: 0.05 }, CHAPTERS_END);
         timeline.fromTo("[data-flight=gauge]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, TITLE_END);
+        timeline.to("[data-flight=gauge]", { autoAlpha: 0, duration: 0.05 }, CHAPTERS_END);
         timeline.fromTo("[data-flight=needle]", { yPercent: 0, y: 0 }, { y: () => gaugeHeight(root.current), duration: 0.76 }, 0.14);
         panels.forEach((panel, i) => {
           const from = CHAPTERS_START + span * i;

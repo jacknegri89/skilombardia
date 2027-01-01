@@ -71,6 +71,8 @@ export function Village({ slug, mountain, village, count, swell, width, rise, gr
         houses.mesh.geometry.dispose();
         houses.mesh.material.dispose();
         houses.mesh.dispose();
+        houses.lights.geometry.dispose();
+        houses.lights.material.dispose();
       }
     },
     [houses],
@@ -88,12 +90,13 @@ export function Village({ slug, mountain, village, count, swell, width, rise, gr
     [lifts],
   );
 
-  useFrame((_, delta) => {
+  useFrame(({ gl }, delta) => {
     const step = Math.min(delta, 0.05) / APPEAR_S;
     if (houses) {
       shown.current.houses = Math.min(1, shown.current.houses + step);
       houses.uniforms.uDay.value = day.value;
       houses.uniforms.uFade.value = shown.current.houses;
+      houses.light(day.value, gl.domElement.height / 2);
     }
     if (!lifts) {
       return;
@@ -111,7 +114,12 @@ export function Village({ slug, mountain, village, count, swell, width, rise, gr
 
   return (
     <>
-      {houses && <primitive object={houses.mesh} />}
+      {houses && (
+        <>
+          <primitive object={houses.mesh} />
+          <primitive object={houses.lights} />
+        </>
+      )}
       {lifts && (
         <>
           <primitive object={lifts.poles} />

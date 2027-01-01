@@ -119,7 +119,7 @@ export function HomeExperience({ covers }: { covers: Record<string, ResortPhoto 
                   </div>
                 </>
               )}
-              {!(narrow && touring) && <LayerSwitch />}
+              {!(narrow && touring) && <LayerSwitch brief={narrow} />}
             </div>
             {!narrow && (
               <div className={styles.hudRight}>

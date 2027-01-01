@@ -28,8 +28,8 @@ Progetto indipendente, non collegato ai gestori degli impianti. Struttura e movi
 
 | Funzione | Cosa fa |
 | --- | --- |
-| **Mappa 3D** | Rilievo reale e foto Sentinel-2, meteo animato con 48 ore di previsione, piste e impianti da vicino, giro guidato delle 12 tappe |
-| **Schede** | Una montagna 3D per ogni comprensorio, con neve, valanghe, webcam, prezzi e collegamento alla cassa del gestore |
+| **Mappa 3D** | Rilievo reale e foto Sentinel-2, meteo animato con 48 ore di previsione, piste, impianti, boschi e paesi in 3D da vicino, giro guidato delle 12 tappe |
+| **Schede** | Una montagna 3D per ogni comprensorio, con case e impianti che di notte si illuminano, neve, valanghe, webcam, prezzi e collegamento alla cassa del gestore |
 | **Aperture di oggi** | Impianti e piste aperti, letti dalle pagine di 16 gestori |
 | **[Quando vado?](https://skilombardia.vercel.app/quando)** | Il giorno migliore della settimana, con un voto da 0 a 100 |
 | **[Dove scio?](https://skilombardia.vercel.app/dove-scio)** | Il comprensorio più adatto per livello, budget e distanza da casa |
@@ -40,12 +40,16 @@ Progetto indipendente, non collegato ai gestori degli impianti. Struttura e movi
 | **Offline** | Si installa come un'app e conserva pagine aperte e preferiti |
 
 <p align="center">
-  <img src="docs/scheda.webp" alt="Scheda di Livigno con la montagna in 3D, temperatura e neve in cima" width="49%">
+  <img src="docs/scheda.webp" alt="Volo sopra Livigno nella sua scheda: case, boschi, piloni e funi degli impianti in 3D" width="49%">
+  <img src="docs/notte.webp" alt="Lo stesso volo di notte, con le luci del paese accese" width="49%">
+</p>
+<p align="center">
+  <img src="docs/comprensorio.webp" alt="Livigno aperto sulla mappa 3D, con piste, impianti e case e il pannello con neve, aperture e prezzi" width="49%">
   <img src="docs/quando.webp" alt="Pagina Quando vado con il giorno migliore della settimana" width="49%">
 </p>
 <p align="center">
   <img src="docs/mappa-telefono.webp" alt="La mappa 3D sul telefono" width="24%">
-  <img src="docs/scheda-telefono.webp" alt="La scheda di Bormio sul telefono" width="24%">
+  <img src="docs/scheda-telefono.webp" alt="La scheda di Livigno sul telefono, con il paese in 3D" width="24%">
   <img src="docs/invito-telefono.webp" alt="Un invito a sciare sul telefono" width="24%">
 </p>
 

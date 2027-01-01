@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FavouriteButton } from "@/components/favourites/FavouriteButton";
 import { TransitionLink } from "@/components/shell/TransitionLink";
+import { cx } from "@/components/ui/cx";
+import { useNarrow } from "@/components/ui/useMediaQuery";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { getNeighbours, getResort } from "@/data/resorts";
 import { buyLink, dayPrice, formatEuro, getSkipass } from "@/data/skipass";
@@ -61,6 +63,26 @@ function NowAt({ slug }: { slug: string }) {
   );
 }
 
+/** Sul telefono bastano tre dati: il resto sta nei dettagli. */
+function Brief({ slug }: { slug: string }) {
+  const data = useMeteo((state) => state.data);
+  const hour = useExperience((state) => state.hour);
+  const lifts = useOpenings((state) => state.data?.resorts[slug]?.lifts);
+  const weather = data?.resorts[slug];
+  return (
+    <ul className={styles.brief}>
+      {weather && (
+        <li>
+          <WeatherIcon code={weather.top.code[hour] ?? 0} night={isNight(data.hours[hour])} />
+          <b>{weather.top.temperature[hour]}°</b><span className="sr-only"> in cima</span>
+        </li>
+      )}
+      {weather && <li><b>{weather.depthTop} cm</b> di neve</li>}
+      {lifts && <li><b>{lifts.open} su {lifts.total}</b> impianti</li>}
+    </ul>
+  );
+}
+
 function OpenAt({ resort: { slug, status } }: { resort: Resort }) {
   const data = useOpenings((state) => state.data);
   const opening = data?.resorts[slug];
@@ -84,15 +106,20 @@ function OpenAt({ resort: { slug, status } }: { resort: Resort }) {
   );
 }
 
-function Actions({ resort }: { resort: Resort }) {
+function Actions({ resort, brief, narrow }: { resort: Resort; brief: boolean; narrow: boolean }) {
   const price = dayPrice(resort.slug);
   const buy = buyLink(resort.slug);
   const { season } = getSkipass(resort.slug);
+  const priced = brief && buy && price !== null;
+  let label = buy?.label;
+  if (priced) {
+    label = `Skipass ${formatEuro(price)}`;
+  }
   return (
     <div className={styles.actions}>
-      {price !== null && <p className={styles.price}><span>Adulti, un giorno di festa, {season}</span><b>{formatEuro(price)}</b></p>}
-      {buy && <a href={buy.href} target="_blank" rel="noopener noreferrer" className={styles.buy}>{buy.label}<span className="sr-only"> di {resort.short} (nuova scheda)</span></a>}
-      <TransitionLink href={`/comprensori/${resort.slug}`} className={styles.explore}>Esplora {resort.short}</TransitionLink>
+      {price !== null && !priced && <p className={styles.price}><span>Adulti, un giorno di festa, {season}</span><b>{formatEuro(price)}</b></p>}
+      {buy && <a href={buy.href} target="_blank" rel="noopener noreferrer" className={styles.buy}>{label}<span className="sr-only"> di {resort.short} (nuova scheda)</span></a>}
+      <TransitionLink href={`/comprensori/${resort.slug}`} className={styles.explore}>Esplora<span className={cx(narrow && "sr-only")}> {resort.short}</span></TransitionLink>
     </div>
   );
 }
@@ -102,6 +129,9 @@ function Panel({ resort, cover }: { resort: Resort; cover: ResortPhoto | null })
   const closeButton = useRef<HTMLButtonElement>(null);
   const select = useExperience((state) => state.select);
   const neighbours = getNeighbours(resort.slug)!;
+  const narrow = useNarrow();
+  const [open, setOpen] = useState(false);
+  const brief = narrow && !open;
 
   useGSAP(
     () => {
@@ -121,22 +151,24 @@ function Panel({ resort, cover }: { resort: Resort; cover: ResortPhoto | null })
   return (
     <div ref={root} className={styles.sheet}>
       <div className={styles.scroll}>
-        <div className={styles.photo}>
-          {cover && <Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 56.19rem) 100vw, 27rem" priority />}
+        <div className={cx(narrow && styles.plain, !narrow && styles.photo)}>
+          {cover && !narrow && <Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 56.19rem) 100vw, 27rem" priority />}
           <header>
             <h2 className="display" style={{ "--chars": Math.max(resort.short.length, 8) } as React.CSSProperties}>{resort.short}</h2>
-            <p>{resort.area}, {formatNumber(resort.min)}–{formatNumber(resort.max)} m, {kindLabel(resort)}</p>
+            {narrow && <p>{resort.area}, {kindLabel(resort)}</p>}
+            {!narrow && <p>{resort.area}, {formatNumber(resort.min)}–{formatNumber(resort.max)} m, {kindLabel(resort)}</p>}
           </header>
           <FavouriteButton slug={resort.slug} className={styles.star} />
           <button ref={closeButton} type="button" className={styles.close} onClick={() => select(null)} aria-label="Chiudi e torna alla mappa">×</button>
         </div>
-        <NowAt slug={resort.slug} />
-        <OpenAt resort={resort} />
-        <Actions resort={resort} />
+        {brief && <Brief slug={resort.slug} />}
+        {!brief && <div id="dettagli-tappa"><NowAt slug={resort.slug} /><OpenAt resort={resort} /></div>}
+        <Actions resort={resort} brief={brief} narrow={narrow} />
       </div>
-      <div className={styles.stops}>
-        <button type="button" onClick={() => select(neighbours.prev.slug)} aria-label={`Tappa precedente: ${neighbours.prev.short}`}>← {neighbours.prev.short}</button>
-        <button type="button" onClick={() => select(neighbours.next.slug)} aria-label={`Tappa successiva: ${neighbours.next.short}`}>{neighbours.next.short} →</button>
+      <div className={styles.stops} data-brief={narrow}>
+        <button type="button" onClick={() => select(neighbours.prev.slug)} aria-label={`Tappa precedente: ${neighbours.prev.short}`}>←{!narrow && ` ${neighbours.prev.short}`}</button>
+        {narrow && <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open && "Meno dettagli"}{!open && "Più dettagli"}</button>}
+        <button type="button" onClick={() => select(neighbours.next.slug)} aria-label={`Tappa successiva: ${neighbours.next.short}`}>{!narrow && `${neighbours.next.short} `}→</button>
       </div>
     </div>
   );

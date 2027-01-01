@@ -3,7 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { MathUtils, PerspectiveCamera, Vector3 } from "three";
-import { LOW_LANDSCAPE, useMediaQuery } from "@/components/ui/useMediaQuery";
+import { LOW_LANDSCAPE, useMediaQuery, useNarrow } from "@/components/ui/useMediaQuery";
 import { gsap, MOTION_REDUCED } from "@/lib/gsap";
 import { useExperience } from "@/store/experience";
 import { mapRelief } from "./RegionTerrain";
@@ -26,6 +26,8 @@ const STOP_VIEW = { distance: 9.6, pitch: 0.6 };
 const STOP_ORBIT = 0.045;
 const STOP_RELIEF = 0.68;
 const PANEL_SHIFT = 0.17;
+/** Sul telefono la scheda è bassa: il paese resta visibile sopra. */
+const BRIEF_SHIFT = 0.1;
 /** Quanto la camera resta sopra il terreno di un comprensorio. */
 const CLEARANCE = 0.45;
 /** Avvicinandosi lo sguardo si alza, o i dossi davanti coprirebbero il paese. */
@@ -74,6 +76,7 @@ export function CameraRig({ rig, stops, track, heightAt }: { rig: Rig; stops: St
   const selected = useExperience((state) => state.selected);
   const touring = useExperience((state) => state.tour !== null);
   const beside = useMediaQuery(PANEL_BESIDE);
+  const narrow = useNarrow();
   const previousPhase = useRef<string | null>(null);
   const previousSelected = useRef<string | null>(null);
   const position = useRef(new Vector3());
@@ -193,6 +196,8 @@ export function CameraRig({ rig, stops, track, heightAt }: { rig: Rig; stops: St
     let shiftY = 0;
     if (selected && beside) {
       shiftX = PANEL_SHIFT;
+    } else if (selected && narrow) {
+      shiftY = BRIEF_SHIFT;
     } else if (selected) {
       shiftY = PANEL_SHIFT;
     } else if (touring && !beside) {

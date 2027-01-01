@@ -13,6 +13,7 @@ let seen = false;
 export function MapHints() {
   const [visible, setVisible] = useState(false);
   const selected = useExperience((state) => state.selected);
+  const zoomed = useExperience((state) => state.slopesShown);
   // Chi ha già dei preferiti sa usare la mappa: gli spetta l'avviso neve, non il suggerimento.
   const expert = usePreferences((state) => state.favourites.length > 0);
 
@@ -25,21 +26,21 @@ export function MapHints() {
   }, []);
 
   useEffect(() => {
-    if (selected || visible) {
+    if (selected || zoomed || visible) {
       seen = true;
     }
-  }, [selected, visible]);
+  }, [selected, zoomed, visible]);
 
-  if (!visible || selected || expert) {
+  if (!visible || selected || zoomed || expert) {
     return null;
   }
-  const close = () => setVisible(false);
+  const dismiss = () => setVisible(false);
 
   return (
     <aside className={styles.hint} style={{ "--hint-time": `${HINT_SECONDS}s` } as CSSProperties}>
-      <p><strong>Tocca una tappa</strong> per vederla in 3D con piste, neve e skipass. Trascina la mappa e il mezzo ti raggiunge.</p>
-      <button type="button" onClick={close} aria-label="Chiudi il suggerimento">×</button>
-      <span className={styles.hintBar} onAnimationEnd={close} />
+      <p><strong>Tocca una tappa</strong> per vederla da vicino.</p>
+      <button type="button" onClick={dismiss} aria-label="Chiudi il suggerimento">×</button>
+      <span className={styles.hintBar} onAnimationEnd={dismiss} />
     </aside>
   );
 }
