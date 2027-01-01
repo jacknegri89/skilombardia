@@ -22,7 +22,7 @@ tests/                   coerenza dei dati, calcoli, server
 ## Decisioni
 
 - **Terreno.** Il rilievo è diviso in 16 x 16 riquadri; da vicino si caricano solo gli 82 di montagna. La luce è già stampata nelle foto.
-- **Three.js sotto la 0.188.** `postprocessing` non supporta ancora le versioni successive.
+- **Three.js a versione fissa.** `postprocessing` accetta solo certe versioni di `three`: le due librerie si aggiornano insieme, guardando la mappa prima di unire.
 - **Punti di svolta in `rem`.** Con il testo ingrandito un tablet passa all'impaginato da telefono. Il passaggio fra telefono e computer è a 47.5rem.
 - **Spazio fra le lettere.** Dipende dalla larghezza del carattere (`--lettere-*` in `globals.css`).
 - **Dato mancante = «n.d.».** Mai una stima al posto di un prezzo o di un'apertura.
@@ -48,6 +48,12 @@ npm run check:layout -- --parte 1/3                   # un terzo, per lavorare i
 ```
 
 Finisce con errore se trova difetti. Il motore di Safari su computer non sostituisce la prova su un iPhone.
+
+## Aggiornamenti
+
+Ogni lunedì Dependabot propone le nuove versioni delle librerie, ogni mese quelle delle azioni di GitHub (`.github/dependabot.yml`). Le correzioni di sicurezza arrivano appena disponibili. Su ogni pull request GitHub esegue tipi, lint, test e build; nessuna si unisce da sola.
+
+I controlli automatici non guardano la grafica: per i gruppi `mappa-3d`, `react` e `caratteri` apri l'anteprima di Vercel ed esegui `npm run check:layout`.
 
 ## Pubblicazione
 

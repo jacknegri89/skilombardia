@@ -10,7 +10,7 @@ Apri una segnalazione con il modello **Dato sbagliato** e indica la pagina del g
 
 1. Per un cambiamento grande apri prima una segnalazione, così se ne parla.
 2. Crea un ramo da `main`.
-3. Prima della pull request esegui `npm run check` e `npm run build`. Se tocchi l'aspetto, anche `npm run check:layout`.
+3. Prima della pull request esegui `npm run check` e `npm run build`. Se tocchi l'aspetto, anche `npm run check:layout`. GitHub ripete i primi due su ogni pull request.
 4. Descrivi cosa cambia e perché; per l'aspetto allega una schermata da telefono e una da computer.
 
 ## Convenzioni
